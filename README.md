@@ -114,8 +114,10 @@ Preset changes blend smoothly (eased, real-time based so it stays correct at low
 - `lowEnd` mode: pixel ratio 1, post-processing off, 2 stacks, no haze/particles/lamp cones,
   simplified materials — toggle in the panel or preset.
 - Measured (headless SwiftShader, same rig as Phase 1):
-  * **Full** (4 stacks, postfx, particles): **177 draw calls / 67 775 tris** (Phase 2 v1: 179 / 48 103; Phase 1: 198 / 56 143)
-  * **Low-end** (2 stacks, no postfx): **114 draw calls / 30 602 tris** (Phase 1: 163 / 50 306)
+  * **Full** (4 stacks, postfx, particles): **154–177 draw calls / 58.8–67.8k tris** depending on
+    camera (frustum culling; wide = 177 / 67 775, film = 154 / 58 755). Phase 2 v1: 179 / 48 103;
+    Phase 1: 198 / 56 143.
+  * **Low-end** (2 stacks bank, no postfx): **80 draw calls / 34 386 tris** (Phase 2 v1: 114 / 30 602)
   * draw calls stay flat (instancing); the higher tri count vs. Phase 2 v1 is the added
     reference detail (ears, bolts, corner shells, braced ports, driver variants).
 - No textures on cabinets or dancers → tiny VRAM footprint, WebGL2 + WebGL1 fallback available.

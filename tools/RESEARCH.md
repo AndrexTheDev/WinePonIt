@@ -134,10 +134,10 @@ stage layouts to them: `classic` (soundsystem+dub), `arena` (yard+festival),
   material is vertex-colour PBR with a soft vertex-tinted emissive floor
   (`onBeforeCompile`, 0.32) so the rasta blocking stays readable under the neon
   lighting; front + side wash lights raised to 1.45 / 0.7.
-* **Measured frame cost** (headless SwiftShader, default `classic` layout,
-  4 stacks, wide cam): **177 draw calls / 67 775 tris** (v1: 179 / 48 103; the
-  higher tri count is the added detail: ears, bolts, corner shells, braced
-  ports, more driver variants).
+* **Measured frame cost** (headless SwiftShader, default `classic` layout):
+  full wide cam **177 calls / 67 775 tris**, film cam **154 / 58 755**; low-end
+  (2 stacks, no postfx) **80 / 34 386** (v1: 179 / 48 103). The higher tri count
+  is the added detail: ears, bolts, corner shells, braced ports, driver variants.
 * In-sandbox testing without a GPU: `/tmp/bpyenv` (bpy 4.2.23 pip module) needs
   `LD_LIBRARY_PATH=/tmp/xstub` — the sandbox has no system Blender. The CI
   runner (`ubuntu-latest`) downloads the official Blender 4.2.23 LTS tarball.
