@@ -1,0 +1,14 @@
+name: probe
+on: push
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe runner capabilities
+        run: |
+          echo "== blender =="; which blender || true; blender --version 2>/dev/null | head -2 || true
+          echo "== python =="; python3 --version; pip --version
+          echo "== node =="; node --version; npm --version
+          echo "== cpu/mem =="; nproc; free -h | head -2
+          echo "== net =="; curl -sI https://download.blender.org/release/ | head -1
