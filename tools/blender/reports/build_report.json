@@ -1709,7 +1709,7 @@
    "bytes": 117508
   },
   "mid12__gold": {
-   "tris": 1652,
+   "tris": 1568,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1730,10 +1730,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 119372
+   "bytes": 112820
   },
   "mid12__amber": {
-   "tris": 1676,
+   "tris": 1592,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1754,7 +1754,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 121248
+   "bytes": 114696
   },
   "mid12__comic": {
    "tris": 1604,
@@ -1881,7 +1881,7 @@
    "bytes": 109076
   },
   "mid12__yard_r": {
-   "tris": 1652,
+   "tris": 1568,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1902,10 +1902,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 119376
+   "bytes": 112824
   },
   "mid12__yard_g": {
-   "tris": 1652,
+   "tris": 1568,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1926,7 +1926,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 119376
+   "bytes": 112824
   },
   "mid12__yard_k": {
    "tris": 1568,
@@ -2485,7 +2485,7 @@
    "bytes": 103008
   },
   "line__gold": {
-   "tris": 1456,
+   "tris": 1372,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2506,10 +2506,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 109552
+   "bytes": 103000
   },
   "line__amber": {
-   "tris": 1480,
+   "tris": 1396,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2530,7 +2530,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 111428
+   "bytes": 104876
   },
   "line__comic": {
    "tris": 1360,
@@ -2657,7 +2657,7 @@
    "bytes": 97384
   },
   "line__yard_r": {
-   "tris": 1432,
+   "tris": 1348,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2678,10 +2678,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 107684
+   "bytes": 101132
   },
   "line__yard_g": {
-   "tris": 1432,
+   "tris": 1348,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2702,7 +2702,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 107684
+   "bytes": 101132
   },
   "line__yard_k": {
    "tris": 1348,
@@ -2873,7 +2873,7 @@
    "bytes": 67148
   },
   "horncab__gold": {
-   "tris": 972,
+   "tris": 888,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2894,10 +2894,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 71820
+   "bytes": 65268
   },
   "horncab__amber": {
-   "tris": 996,
+   "tris": 912,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2918,7 +2918,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 73696
+   "bytes": 67144
   },
   "horncab__comic": {
    "tris": 888,
@@ -3045,7 +3045,7 @@
    "bytes": 61524
   },
   "horncab__yard_r": {
-   "tris": 972,
+   "tris": 888,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3066,10 +3066,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 71824
+   "bytes": 65272
   },
   "horncab__yard_g": {
-   "tris": 972,
+   "tris": 888,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3090,7 +3090,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 71824
+   "bytes": 65272
   },
   "horncab__yard_k": {
    "tris": 888,
@@ -3261,19 +3261,19 @@
    "bytes": 20824
   },
   "tweeter__gold": {
-   "tris": 360,
+   "tris": 276,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.38999998569488525,
-     -0.019999999552965164,
+     0,
      -0.2800000011920929
     ],
     [
      0.38999998569488525,
      0.23999999463558197,
-     0.01600000075995922
+     0.00800000037997961
     ]
    ],
    "nodes": [
@@ -3282,22 +3282,22 @@
    "materials": [
     "body"
    ],
-   "bytes": 29264
+   "bytes": 22692
   },
   "tweeter__amber": {
-   "tris": 408,
+   "tris": 324,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.38999998569488525,
-     -0.019999999552965164,
+     0,
      -0.2800000011920929
     ],
     [
      0.38999998569488525,
      0.23999999463558197,
-     0.01600000075995922
+     0.00800000037997961
     ]
    ],
    "nodes": [
@@ -3306,7 +3306,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 33012
+   "bytes": 26436
   },
   "tweeter__comic": {
    "tris": 240,
@@ -3433,19 +3433,19 @@
    "bytes": 13328
   },
   "tweeter__yard_r": {
-   "tris": 264,
+   "tris": 180,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.38999998569488525,
-     -0.019999999552965164,
+     0,
      -0.2800000011920929
     ],
     [
      0.38999998569488525,
      0.23999999463558197,
-     0.01600000075995922
+     0.00800000037997961
     ]
    ],
    "nodes": [
@@ -3454,22 +3454,22 @@
    "materials": [
     "body"
    ],
-   "bytes": 21780
+   "bytes": 15208
   },
   "tweeter__yard_g": {
-   "tris": 264,
+   "tris": 180,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.38999998569488525,
-     -0.019999999552965164,
+     0,
      -0.2800000011920929
     ],
     [
      0.38999998569488525,
      0.23999999463558197,
-     0.01600000075995922
+     0.00800000037997961
     ]
    ],
    "nodes": [
@@ -3478,7 +3478,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 21780
+   "bytes": 15208
   },
   "tweeter__yard_k": {
    "tris": 180,
@@ -3649,7 +3649,7 @@
    "bytes": 80884
   },
   "mid_narrow__gold": {
-   "tris": 1124,
+   "tris": 1040,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3670,10 +3670,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 83684
+   "bytes": 77132
   },
   "mid_narrow__amber": {
-   "tris": 1148,
+   "tris": 1064,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3694,7 +3694,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 85560
+   "bytes": 79008
   },
   "mid_narrow__comic": {
    "tris": 1076,
@@ -3821,7 +3821,7 @@
    "bytes": 76196
   },
   "mid_narrow__yard_r": {
-   "tris": 1160,
+   "tris": 1076,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3842,10 +3842,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 86496
+   "bytes": 79944
   },
   "mid_narrow__yard_g": {
-   "tris": 1160,
+   "tris": 1076,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3866,7 +3866,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 86496
+   "bytes": 79944
   },
   "mid_narrow__yard_k": {
    "tris": 1076,
@@ -4037,19 +4037,19 @@
    "bytes": 71380
   },
   "tweeter_c__gold": {
-   "tris": 996,
+   "tris": 912,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.33000001311302185,
-     -0.03999999910593033,
+     0,
      -0.25999999046325684
     ],
     [
      0.33000001311302185,
      0.2199999988079071,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -4058,22 +4058,22 @@
    "materials": [
     "body"
    ],
-   "bytes": 78884
+   "bytes": 72312
   },
   "tweeter_c__amber": {
-   "tris": 1044,
+   "tris": 960,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.33000001311302185,
-     -0.03999999910593033,
+     0,
      -0.25999999046325684
     ],
     [
      0.33000001311302185,
      0.2199999988079071,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -4082,7 +4082,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 82628
+   "bytes": 76056
   },
   "tweeter_c__comic": {
    "tris": 864,
@@ -4209,19 +4209,19 @@
    "bytes": 64824
   },
   "tweeter_c__yard_r": {
-   "tris": 996,
+   "tris": 912,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.33000001311302185,
-     -0.03999999910593033,
+     0,
      -0.25999999046325684
     ],
     [
      0.33000001311302185,
      0.2199999988079071,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -4230,22 +4230,22 @@
    "materials": [
     "body"
    ],
-   "bytes": 78888
+   "bytes": 72316
   },
   "tweeter_c__yard_g": {
-   "tris": 996,
+   "tris": 912,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.33000001311302185,
-     -0.03999999910593033,
+     0,
      -0.25999999046325684
     ],
     [
      0.33000001311302185,
      0.2199999988079071,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -4254,7 +4254,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 78888
+   "bytes": 72316
   },
   "tweeter_c__yard_k": {
    "tris": 912,
@@ -4425,7 +4425,7 @@
    "bytes": 57788
   },
   "hornrow__gold": {
-   "tris": 900,
+   "tris": 816,
    "color": true,
    "uv": false,
    "minmax": [
@@ -4446,10 +4446,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 66208
+   "bytes": 59656
   },
   "hornrow__amber": {
-   "tris": 948,
+   "tris": 864,
    "color": true,
    "uv": false,
    "minmax": [
@@ -4470,7 +4470,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 69952
+   "bytes": 63400
   },
   "hornrow__comic": {
    "tris": 792,
@@ -4597,7 +4597,7 @@
    "bytes": 52168
   },
   "hornrow__yard_r": {
-   "tris": 876,
+   "tris": 792,
    "color": true,
    "uv": false,
    "minmax": [
@@ -4618,10 +4618,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 64340
+   "bytes": 57788
   },
   "hornrow__yard_g": {
-   "tris": 876,
+   "tris": 792,
    "color": true,
    "uv": false,
    "minmax": [
@@ -4642,7 +4642,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 64340
+   "bytes": 57788
   },
   "hornrow__yard_k": {
    "tris": 792,
@@ -4813,7 +4813,7 @@
    "bytes": 33620
   },
   "tweeter_r__gold": {
-   "tris": 476,
+   "tris": 392,
    "color": true,
    "uv": false,
    "minmax": [
@@ -4825,7 +4825,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -4834,10 +4834,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 38300
+   "bytes": 31744
   },
   "tweeter_r__amber": {
-   "tris": 500,
+   "tris": 416,
    "color": true,
    "uv": false,
    "minmax": [
@@ -4849,7 +4849,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -4858,7 +4858,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 40176
+   "bytes": 33616
   },
   "tweeter_r__comic": {
    "tris": 392,
@@ -4985,7 +4985,7 @@
    "bytes": 28000
   },
   "tweeter_r__yard_r": {
-   "tris": 464,
+   "tris": 380,
    "color": true,
    "uv": false,
    "minmax": [
@@ -4997,7 +4997,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -5006,10 +5006,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 37368
+   "bytes": 30812
   },
   "tweeter_r__yard_g": {
-   "tris": 464,
+   "tris": 380,
    "color": true,
    "uv": false,
    "minmax": [
@@ -5021,7 +5021,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -5030,7 +5030,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 37368
+   "bytes": 30812
   },
   "tweeter_r__yard_k": {
    "tris": 380,
@@ -5201,19 +5201,19 @@
    "bytes": 52012
   },
   "bullet_cab__gold": {
-   "tris": 736,
+   "tris": 652,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.25,
-     -0.019999999552965164,
+     0,
      -0.30000001192092896
     ],
     [
      0.25,
      0.23999999463558197,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -5222,22 +5222,22 @@
    "materials": [
     "body"
    ],
-   "bytes": 58576
+   "bytes": 52004
   },
   "bullet_cab__amber": {
-   "tris": 760,
+   "tris": 676,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.25,
-     -0.019999999552965164,
+     0,
      -0.30000001192092896
     ],
     [
      0.25,
      0.23999999463558197,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -5246,7 +5246,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 60452
+   "bytes": 53880
   },
   "bullet_cab__comic": {
    "tris": 640,
@@ -5373,19 +5373,19 @@
    "bytes": 46388
   },
   "bullet_cab__yard_r": {
-   "tris": 712,
+   "tris": 628,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.25,
-     -0.019999999552965164,
+     0,
      -0.30000001192092896
     ],
     [
      0.25,
      0.23999999463558197,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -5394,22 +5394,22 @@
    "materials": [
     "body"
    ],
-   "bytes": 56708
+   "bytes": 50136
   },
   "bullet_cab__yard_g": {
-   "tris": 712,
+   "tris": 628,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.25,
-     -0.019999999552965164,
+     0,
      -0.30000001192092896
     ],
     [
      0.25,
      0.23999999463558197,
-     0.01600000075995922
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -5418,7 +5418,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 56708
+   "bytes": 50136
   },
   "bullet_cab__yard_k": {
    "tris": 628,
@@ -5589,7 +5589,7 @@
    "bytes": 17084
   },
   "hornbanner__gold": {
-   "tris": 252,
+   "tris": 168,
    "color": true,
    "uv": false,
    "minmax": [
@@ -5601,7 +5601,7 @@
     [
      0.2800000011920929,
      0.30000001192092896,
-     0.01600000075995922
+     0.00800000037997961
     ]
    ],
    "nodes": [
@@ -5610,10 +5610,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 20824
+   "bytes": 14272
   },
   "hornbanner__amber": {
-   "tris": 276,
+   "tris": 192,
    "color": true,
    "uv": false,
    "minmax": [
@@ -5625,7 +5625,7 @@
     [
      0.2800000011920929,
      0.30000001192092896,
-     0.01600000075995922
+     0.00800000037997961
     ]
    ],
    "nodes": [
@@ -5634,7 +5634,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 22700
+   "bytes": 16144
   },
   "hornbanner__comic": {
    "tris": 168,
@@ -5761,7 +5761,7 @@
    "bytes": 10524
   },
   "hornbanner__yard_r": {
-   "tris": 252,
+   "tris": 168,
    "color": true,
    "uv": false,
    "minmax": [
@@ -5773,7 +5773,7 @@
     [
      0.2800000011920929,
      0.30000001192092896,
-     0.01600000075995922
+     0.00800000037997961
     ]
    ],
    "nodes": [
@@ -5782,10 +5782,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 20828
+   "bytes": 14276
   },
   "hornbanner__yard_g": {
-   "tris": 252,
+   "tris": 168,
    "color": true,
    "uv": false,
    "minmax": [
@@ -5797,7 +5797,7 @@
     [
      0.2800000011920929,
      0.30000001192092896,
-     0.01600000075995922
+     0.00800000037997961
     ]
    ],
    "nodes": [
@@ -5806,7 +5806,7 @@
    "materials": [
     "body"
    ],
-   "bytes": 20828
+   "bytes": 14276
   },
   "hornbanner__yard_k": {
    "tris": 168,

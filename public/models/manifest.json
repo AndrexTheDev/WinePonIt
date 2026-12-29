@@ -6140,12 +6140,12 @@
     "bytes": 117508
    },
    "mid12__gold": {
-    "tris": 1652,
-    "bytes": 119372
+    "tris": 1568,
+    "bytes": 112820
    },
    "mid12__amber": {
-    "tris": 1676,
-    "bytes": 121248
+    "tris": 1592,
+    "bytes": 114696
    },
    "mid12__comic": {
     "tris": 1604,
@@ -6168,12 +6168,12 @@
     "bytes": 109076
    },
    "mid12__yard_r": {
-    "tris": 1652,
-    "bytes": 119376
+    "tris": 1568,
+    "bytes": 112824
    },
    "mid12__yard_g": {
-    "tris": 1652,
-    "bytes": 119376
+    "tris": 1568,
+    "bytes": 112824
    },
    "mid12__yard_k": {
     "tris": 1568,
@@ -6268,12 +6268,12 @@
     "bytes": 103008
    },
    "line__gold": {
-    "tris": 1456,
-    "bytes": 109552
+    "tris": 1372,
+    "bytes": 103000
    },
    "line__amber": {
-    "tris": 1480,
-    "bytes": 111428
+    "tris": 1396,
+    "bytes": 104876
    },
    "line__comic": {
     "tris": 1360,
@@ -6296,12 +6296,12 @@
     "bytes": 97384
    },
    "line__yard_r": {
-    "tris": 1432,
-    "bytes": 107684
+    "tris": 1348,
+    "bytes": 101132
    },
    "line__yard_g": {
-    "tris": 1432,
-    "bytes": 107684
+    "tris": 1348,
+    "bytes": 101132
    },
    "line__yard_k": {
     "tris": 1348,
@@ -6332,12 +6332,12 @@
     "bytes": 67148
    },
    "horncab__gold": {
-    "tris": 972,
-    "bytes": 71820
+    "tris": 888,
+    "bytes": 65268
    },
    "horncab__amber": {
-    "tris": 996,
-    "bytes": 73696
+    "tris": 912,
+    "bytes": 67144
    },
    "horncab__comic": {
     "tris": 888,
@@ -6360,12 +6360,12 @@
     "bytes": 61524
    },
    "horncab__yard_r": {
-    "tris": 972,
-    "bytes": 71824
+    "tris": 888,
+    "bytes": 65272
    },
    "horncab__yard_g": {
-    "tris": 972,
-    "bytes": 71824
+    "tris": 888,
+    "bytes": 65272
    },
    "horncab__yard_k": {
     "tris": 888,
@@ -6396,12 +6396,12 @@
     "bytes": 20824
    },
    "tweeter__gold": {
-    "tris": 360,
-    "bytes": 29264
+    "tris": 276,
+    "bytes": 22692
    },
    "tweeter__amber": {
-    "tris": 408,
-    "bytes": 33012
+    "tris": 324,
+    "bytes": 26436
    },
    "tweeter__comic": {
     "tris": 240,
@@ -6424,12 +6424,12 @@
     "bytes": 13328
    },
    "tweeter__yard_r": {
-    "tris": 264,
-    "bytes": 21780
+    "tris": 180,
+    "bytes": 15208
    },
    "tweeter__yard_g": {
-    "tris": 264,
-    "bytes": 21780
+    "tris": 180,
+    "bytes": 15208
    },
    "tweeter__yard_k": {
     "tris": 180,
@@ -6460,12 +6460,12 @@
     "bytes": 80884
    },
    "mid_narrow__gold": {
-    "tris": 1124,
-    "bytes": 83684
+    "tris": 1040,
+    "bytes": 77132
    },
    "mid_narrow__amber": {
-    "tris": 1148,
-    "bytes": 85560
+    "tris": 1064,
+    "bytes": 79008
    },
    "mid_narrow__comic": {
     "tris": 1076,
@@ -6488,12 +6488,12 @@
     "bytes": 76196
    },
    "mid_narrow__yard_r": {
-    "tris": 1160,
-    "bytes": 86496
+    "tris": 1076,
+    "bytes": 79944
    },
    "mid_narrow__yard_g": {
-    "tris": 1160,
-    "bytes": 86496
+    "tris": 1076,
+    "bytes": 79944
    },
    "mid_narrow__yard_k": {
     "tris": 1076,
@@ -6524,12 +6524,12 @@
     "bytes": 71380
    },
    "tweeter_c__gold": {
-    "tris": 996,
-    "bytes": 78884
+    "tris": 912,
+    "bytes": 72312
    },
    "tweeter_c__amber": {
-    "tris": 1044,
-    "bytes": 82628
+    "tris": 960,
+    "bytes": 76056
    },
    "tweeter_c__comic": {
     "tris": 864,
@@ -6552,12 +6552,12 @@
     "bytes": 64824
    },
    "tweeter_c__yard_r": {
-    "tris": 996,
-    "bytes": 78888
+    "tris": 912,
+    "bytes": 72316
    },
    "tweeter_c__yard_g": {
-    "tris": 996,
-    "bytes": 78888
+    "tris": 912,
+    "bytes": 72316
    },
    "tweeter_c__yard_k": {
     "tris": 912,
@@ -6588,12 +6588,12 @@
     "bytes": 57788
    },
    "hornrow__gold": {
-    "tris": 900,
-    "bytes": 66208
+    "tris": 816,
+    "bytes": 59656
    },
    "hornrow__amber": {
-    "tris": 948,
-    "bytes": 69952
+    "tris": 864,
+    "bytes": 63400
    },
    "hornrow__comic": {
     "tris": 792,
@@ -6616,12 +6616,12 @@
     "bytes": 52168
    },
    "hornrow__yard_r": {
-    "tris": 876,
-    "bytes": 64340
+    "tris": 792,
+    "bytes": 57788
    },
    "hornrow__yard_g": {
-    "tris": 876,
-    "bytes": 64340
+    "tris": 792,
+    "bytes": 57788
    },
    "hornrow__yard_k": {
     "tris": 792,
@@ -6652,12 +6652,12 @@
     "bytes": 33620
    },
    "tweeter_r__gold": {
-    "tris": 476,
-    "bytes": 38300
+    "tris": 392,
+    "bytes": 31744
    },
    "tweeter_r__amber": {
-    "tris": 500,
-    "bytes": 40176
+    "tris": 416,
+    "bytes": 33616
    },
    "tweeter_r__comic": {
     "tris": 392,
@@ -6680,12 +6680,12 @@
     "bytes": 28000
    },
    "tweeter_r__yard_r": {
-    "tris": 464,
-    "bytes": 37368
+    "tris": 380,
+    "bytes": 30812
    },
    "tweeter_r__yard_g": {
-    "tris": 464,
-    "bytes": 37368
+    "tris": 380,
+    "bytes": 30812
    },
    "tweeter_r__yard_k": {
     "tris": 380,
@@ -6716,12 +6716,12 @@
     "bytes": 52012
    },
    "bullet_cab__gold": {
-    "tris": 736,
-    "bytes": 58576
+    "tris": 652,
+    "bytes": 52004
    },
    "bullet_cab__amber": {
-    "tris": 760,
-    "bytes": 60452
+    "tris": 676,
+    "bytes": 53880
    },
    "bullet_cab__comic": {
     "tris": 640,
@@ -6744,12 +6744,12 @@
     "bytes": 46388
    },
    "bullet_cab__yard_r": {
-    "tris": 712,
-    "bytes": 56708
+    "tris": 628,
+    "bytes": 50136
    },
    "bullet_cab__yard_g": {
-    "tris": 712,
-    "bytes": 56708
+    "tris": 628,
+    "bytes": 50136
    },
    "bullet_cab__yard_k": {
     "tris": 628,
@@ -6780,12 +6780,12 @@
     "bytes": 17084
    },
    "hornbanner__gold": {
-    "tris": 252,
-    "bytes": 20824
+    "tris": 168,
+    "bytes": 14272
    },
    "hornbanner__amber": {
-    "tris": 276,
-    "bytes": 22700
+    "tris": 192,
+    "bytes": 16144
    },
    "hornbanner__comic": {
     "tris": 168,
@@ -6808,12 +6808,12 @@
     "bytes": 10524
    },
    "hornbanner__yard_r": {
-    "tris": 252,
-    "bytes": 20828
+    "tris": 168,
+    "bytes": 14276
    },
    "hornbanner__yard_g": {
-    "tris": 252,
-    "bytes": 20828
+    "tris": 168,
+    "bytes": 14276
    },
    "hornbanner__yard_k": {
     "tris": 168,

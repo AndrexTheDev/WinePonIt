@@ -1036,7 +1036,7 @@ def build_cabinet(kind_id, scheme_id):
             ring_circle_square(body, hx, hz, r * 0.99, r, -0.0078, col or 'seam')
 
     # ---- rasta diagonal flashes on amber panels
-    if S_scheme['layout'] in ('amber_a', 'amber_b', 'amber_red', 'amber_green'):
+    if S_scheme['layout'] in ('amber_a', 'amber_b', 'amber_red', 'amber_green') and w >= 0.75 and h >= 0.6:
         rasta_flash(body, w, h)
 
     # ---- thin rasta stripe row (A top cabinets)
