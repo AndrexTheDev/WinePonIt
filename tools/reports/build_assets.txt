@@ -1,17 +1,48 @@
 == WinePonIt asset validation ==
-cabinets: 88 GLBs, 3269 KB, tris min/median/max 86/458/1096
-driver driver10     712 tris   30.4 KB  nodes=4
-driver driver12     848 tris   36.3 KB  nodes=4
-driver driver15     936 tris   39.3 KB  nodes=4
-driver driver18    1024 tris   42.2 KB  nodes=4
-driver horn_line    124 tris    9.3 KB  nodes=2
-driver horn_rect    124 tris    9.3 KB  nodes=2
-driver horn_sq      124 tris    9.3 KB  nodes=2
-driver tweeter      400 tris   16.3 KB  nodes=4
-drivers: 8 GLBs, 193 KB
+cabinets: 156 GLBs, 8623 KB, tris min/median/max 36/816/1960
+driver bullet_dark   260 tris    9.6 KB  nodes=2
+driver bullet_gold   260 tris    9.6 KB  nodes=2
+driver driver10_dark   920 tris   31.8 KB  nodes=3
+driver driver10_gold   920 tris   31.8 KB  nodes=3
+driver driver10_white   920 tris   31.8 KB  nodes=3
+driver driver12_dark  1052 tris   35.2 KB  nodes=3
+driver driver12_gold  1052 tris   35.2 KB  nodes=3
+driver driver12_white  1052 tris   35.2 KB  nodes=3
+driver driver15_dark  1184 tris   38.5 KB  nodes=3
+driver driver15_gold  1184 tris   38.5 KB  nodes=3
+driver driver15_white  1184 tris   38.5 KB  nodes=3
+driver driver18_dark  1316 tris   41.9 KB  nodes=3
+driver driver18_gold  1316 tris   41.9 KB  nodes=3
+driver driver18_white  1316 tris   41.9 KB  nodes=3
+driver horn_lg_dark   204 tris   13.9 KB  nodes=2
+driver horn_lg_gold   204 tris   13.9 KB  nodes=2
+driver horn_lg_green   204 tris   13.9 KB  nodes=2
+driver horn_lg_red   204 tris   13.9 KB  nodes=2
+driver horn_lg_yellow   204 tris   13.9 KB  nodes=2
+driver horn_md_dark   204 tris   13.9 KB  nodes=2
+driver horn_md_gold   204 tris   13.9 KB  nodes=2
+driver horn_md_green   204 tris   13.9 KB  nodes=2
+driver horn_md_red   204 tris   13.9 KB  nodes=2
+driver horn_md_yellow   204 tris   13.9 KB  nodes=2
+driver horn_round_dark   356 tris   12.4 KB  nodes=2
+driver horn_round_gold   356 tris   12.4 KB  nodes=2
+driver horn_round_green   356 tris   12.4 KB  nodes=2
+driver horn_round_red   356 tris   12.4 KB  nodes=2
+driver horn_round_yellow   356 tris   12.4 KB  nodes=2
+driver horn_sm_dark   204 tris   13.9 KB  nodes=2
+driver horn_sm_gold   204 tris   13.9 KB  nodes=2
+driver horn_sm_green   204 tris   13.9 KB  nodes=2
+driver horn_sm_red   204 tris   13.9 KB  nodes=2
+driver horn_sm_yellow   204 tris   13.9 KB  nodes=2
+driver horn_tweet_dark   204 tris   13.9 KB  nodes=2
+driver horn_tweet_gold   204 tris   13.9 KB  nodes=2
+driver horn_tweet_green   204 tris   13.9 KB  nodes=2
+driver horn_tweet_red   204 tris   13.9 KB  nodes=2
+driver horn_tweet_yellow   204 tris   13.9 KB  nodes=2
+drivers: 39 GLBs, 802 KB
+manifest v2: kinds=13 schemes=12 drivers=39 stacks=10
 dancer rig: 1148 KB, 6916 tris, skins=1, 30 clips
 clips: Cheering(1.67s), Crouching(1.04s), Dodge_Left(0.38s), Dodge_Right(0.38s), Hit_A(0.67s), Hit_B(0.83s), Idle_A(1.04s), Idle_B(2.12s), Interact(1.29s), Jump_Full_Short(1.17s), Jump_Idle(1.04s), Jump_Land(0.67s), Jump_Start(0.58s), Melee_1H_Attack_Slice_Horizontal(1.33s), Melee_2H_Attack_Spin(2.38s), Melee_Unarmed_Attack_Kick(0.92s), Melee_Unarmed_Attack_Punch_A(1.17s), Melee_Unarmed_Idle(1.04s), PickUp(1.29s), Push_Ups(1s), Ranged_Magic_Raise(2.08s), Ranged_Magic_Shoot(0.92s), Running_A(0.79s), Sit_Floor_Idle(4s), Sit_Ups(1.71s), Sneaking(2.12s), Throw(1.33s), Use_Item(1.58s), Walking_A(1.04s), Waving(2.12s)
-kinds=8 schemes=11 drivers=8 stacks=7
-previews: 23 PNGs in docs/models
+previews: 62 PNGs in docs/models
 
 RESULT: OK (all checks passed)
