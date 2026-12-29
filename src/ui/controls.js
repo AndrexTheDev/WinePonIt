@@ -1,0 +1,457 @@
+// UI controller: binds the static HTML panel to the store / audio engine,
+// and drives the HUD + beat visualizer from the render loop (via ui.tick).
+import {
+  store,
+  CAMERA_PRESETS,
+  DANCE_STYLES,
+  LAYOUTS,
+  VIBES,
+  saveNamedPreset,
+  loadNamedPreset,
+  listNamedPresets,
+} from '../state.js';
+
+const $ = (id) => document.getElementById(id);
+
+const CAMERA_LABELS = {
+  film: 'Film',
+  phone: 'Phone',
+  wide: 'Wide',
+  close: 'Close',
+  topdown: 'Top-Down',
+  dj: 'DJ-POV',
+  auto: 'Auto-Director',
+};
+const STYLE_LABELS = {
+  wine: 'Wine',
+  bogle: 'Bogle',
+  williebounce: 'Willie Bounce',
+  wackydip: 'Wacky Dip',
+  skank: 'Skank',
+  auto: 'Auto (Mix)',
+};
+const VIBE_LABELS = { neon: 'Neon', sunset: 'Sunset', ice: 'Ice', mono: 'Mono/CRT' };
+const LAYOUT_LABELS = { classic: 'Classic', arena: 'Arena', symmetric: 'Symmetric', minimal: 'Minimal' };
+
+function fmtTime(s) {
+  if (!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60);
+  const r = Math.floor(s % 60);
+  return `${m}:${String(r).padStart(2, '0')}`;
+}
+
+let toastTimer = null;
+export function toast(msg, ms = 2200) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), ms);
+}
+
+export function initUI({ audio, stage, cameraDirector, postfx }) {
+  // =========================================================================
+  // Generic bindings
+  // =========================================================================
+  const bindRange = (id, key, fmt) => {
+    const el = $(id);
+    if (!el) return;
+    const label = $(`${id}-val`);
+    el.value = store.get(key);
+    if (label && fmt) label.textContent = fmt(store.get(key));
+    el.addEventListener('input', () => {
+      const v = parseFloat(el.value);
+      store.set(key, v);
+      if (label && fmt) label.textContent = fmt(v);
+    });
+    store.subscribe(key, (v) => {
+      if (parseFloat(el.value) !== v) el.value = v;
+      if (label && fmt) label.textContent = fmt(v);
+    });
+  };
+
+  const bindCheck = (id, key) => {
+    const el = $(id);
+    if (!el) return;
+    el.checked = !!store.get(key);
+    el.addEventListener('change', () => store.set(key, el.checked));
+    store.subscribe(key, (v) => { el.checked = !!v; });
+  };
+
+  const bindColor = (id, key) => {
+    const el = $(id);
+    if (!el) return;
+    el.value = store.get(key);
+    el.addEventListener('input', () => store.set(key, el.value));
+    store.subscribe(key, (v) => { if (v) el.value = v; });
+  };
+
+  const buildChips = (containerId, values, labels, key, onChange) => {
+    const box = $(containerId);
+    if (!box) return;
+    box.innerHTML = '';
+    const btns = new Map();
+    for (const v of values) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = labels[v] || v;
+      b.dataset.val = v;
+      b.addEventListener('click', () => {
+        store.set(key, v);
+        if (onChange) onChange(v);
+      });
+      box.appendChild(b);
+      btns.set(v, b);
+    }
+    const sync = (cur) => {
+      for (const [v, b] of btns) b.classList.toggle('active', v === cur);
+    };
+    sync(store.get(key));
+    store.subscribe(key, sync);
+  };
+
+  // =========================================================================
+  // Audio section
+  // =========================================================================
+  const fileInput = $('file-input');
+  const btnPlay = $('btn-play');
+  const btnStop = $('btn-stop');
+  const btnMic = $('btn-mic');
+  const seek = $('seek');
+  const timeLabel = $('time');
+  const volEl = $('volume');
+
+  const loadFile = async (file) => {
+    if (!file) return;
+    if (!file.type.startsWith('audio/') && !/\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i.test(file.name)) {
+      toast('Bitte eine Audiodatei wählen.');
+      return;
+    }
+    try {
+      await audio.loadFile(file);
+      store.set('source', 'file');
+      store.set('playing', true);
+      await audio.play();
+      toast(`Track geladen: ${file.name}`);
+      syncAudioButtons();
+    } catch (err) {
+      toast('Datei konnte nicht geladen werden: ' + (err?.message || err), 3200);
+    }
+  };
+
+  fileInput?.addEventListener('change', () => {
+    const f = fileInput.files?.[0];
+    if (f) loadFile(f);
+    fileInput.value = '';
+  });
+
+  const syncAudioButtons = () => {
+    const playing = audio.mode === 'file' && audio.isPlaying;
+    if (btnPlay) {
+      btnPlay.textContent = playing ? '⏸ Pause' : '▶ Play';
+      btnPlay.disabled = audio.mode !== 'file';
+    }
+    const micOn = audio.mode === 'mic';
+    btnMic?.classList.toggle('active', micOn);
+    if (btnMic) btnMic.textContent = micOn ? 'Mikro ●' : 'Mikro';
+  };
+
+  btnPlay?.addEventListener('click', async () => {
+    if (audio.mode !== 'file') {
+      toast('Erst eine Datei laden.');
+      return;
+    }
+    if (audio.isPlaying) audio.pause();
+    else await audio.play();
+    store.set('playing', audio.isPlaying);
+    syncAudioButtons();
+  });
+
+  btnStop?.addEventListener('click', () => {
+    audio.pause();
+    audio.seek(0);
+    store.set('playing', false);
+    syncAudioButtons();
+  });
+
+  btnMic?.addEventListener('click', async () => {
+    if (audio.mode === 'mic') {
+      // toggle off
+      audio._stopMic();
+      audio.mode = null;
+      store.set('source', 'none');
+      syncAudioButtons();
+      toast('Mikrofon aus');
+      return;
+    }
+    try {
+      if (audio.isPlaying) audio.pause();
+      await audio.useMic();
+      store.set('source', 'mic');
+      store.set('playing', true);
+      syncAudioButtons();
+      toast('Mikrofon aktiv – lass die Anlage hören.', 2600);
+    } catch (err) {
+      toast('Mikrofon-Zugriff verweigert oder nicht verfügbar.', 3200);
+    }
+  });
+
+  seek?.addEventListener('input', () => {
+    const d = audio.duration;
+    if (d > 0) audio.seek((parseFloat(seek.value) / 1000) * d);
+  });
+
+  volEl?.addEventListener('input', () => {
+    const v = parseFloat(volEl.value);
+    store.set('volume', v);
+    audio.setVolume(v);
+    const l = $('volume-val');
+    if (l) l.textContent = `${Math.round(v * 100)}%`;
+  });
+  if (volEl) {
+    volEl.value = store.get('volume');
+    audio.setVolume(store.get('volume'));
+    const l = $('volume-val');
+    if (l) l.textContent = `${Math.round(store.get('volume') * 100)}%`;
+  }
+
+  bindRange('sensitivity', 'sensitivity', (v) => v.toFixed(2));
+
+  // Drag & drop audio onto the stage
+  const dropEl = $('drop-indicator');
+  let dragDepth = 0;
+  window.addEventListener('dragenter', (e) => {
+    if (e.dataTransfer?.types?.includes('Files')) {
+      dragDepth++;
+      dropEl?.classList.add('on');
+    }
+  });
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('dragleave', (e) => {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) dropEl?.classList.remove('on');
+  });
+  window.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dragDepth = 0;
+    dropEl?.classList.remove('on');
+    const f = e.dataTransfer?.files?.[0];
+    if (f) loadFile(f);
+  });
+
+  // =========================================================================
+  // Camera
+  // =========================================================================
+  const camLabels = { ...CAMERA_LABELS };
+  buildChips('camera-buttons', CAMERA_PRESETS, camLabels, 'camera', (v) => {
+    cameraDirector.setPreset(v);
+  });
+  bindRange('cutEvery', 'cutEvery', (v) => `${Math.round(v)} Beats`);
+
+  // =========================================================================
+  // Effects & vibe
+  // =========================================================================
+  buildChips('vibe-buttons', VIBES, VIBE_LABELS, 'vibe');
+  bindRange('bloom', 'bloom', (v) => v.toFixed(2));
+  bindRange('chroma', 'chroma', (v) => v.toFixed(2));
+  bindRange('grain', 'grain', (v) => v.toFixed(3));
+  bindRange('vignette', 'vignette', (v) => v.toFixed(2));
+
+  // =========================================================================
+  // Dancers
+  // =========================================================================
+  const segBox = $('dancerCount-seg');
+  if (segBox) {
+    const btns = [...segBox.querySelectorAll('button')];
+    const sync = (cur) => btns.forEach((b) => b.classList.toggle('active', parseInt(b.dataset.val, 10) === cur));
+    btns.forEach((b) => b.addEventListener('click', () => store.set('dancerCount', parseInt(b.dataset.val, 10))));
+    sync(store.get('dancerCount'));
+    store.subscribe('dancerCount', sync);
+  }
+
+  const styleSel = $('danceStyle');
+  if (styleSel) {
+    for (const s of DANCE_STYLES) {
+      const o = document.createElement('option');
+      o.value = s;
+      o.textContent = STYLE_LABELS[s] || s;
+      styleSel.appendChild(o);
+    }
+    styleSel.value = store.get('danceStyle');
+    styleSel.addEventListener('change', () => store.set('danceStyle', styleSel.value));
+    store.subscribe('danceStyle', (v) => { styleSel.value = v; });
+  }
+  bindRange('danceEnergy', 'danceEnergy', (v) => v.toFixed(2));
+  bindColor('outfitColor', 'outfitColor');
+  bindColor('skinColor', 'skinColor');
+
+  // =========================================================================
+  // Stage
+  // =========================================================================
+  buildChips('speakerLayout-buttons', LAYOUTS, LAYOUT_LABELS, 'speakerLayout');
+  bindCheck('particles', 'particles');
+  const lowEndEl = $('lowEnd');
+  if (lowEndEl) {
+    lowEndEl.checked = !!store.get('lowEnd');
+    lowEndEl.addEventListener('change', () => {
+      store.set('lowEnd', lowEndEl.checked);
+      toast(lowEndEl.checked ? 'Low-End-Modus an' : 'Low-End-Modus aus');
+    });
+    store.subscribe('lowEnd', (v) => { lowEndEl.checked = !!v; });
+  }
+
+  // =========================================================================
+  // Presets
+  // =========================================================================
+  const presetList = $('preset-list');
+  const presetName = $('preset-name');
+  const refreshPresets = () => {
+    if (!presetList) return;
+    const names = listNamedPresets();
+    presetList.innerHTML = '';
+    if (!names.length) {
+      const o = document.createElement('option');
+      o.value = '';
+      o.textContent = '— keine Presets —';
+      presetList.appendChild(o);
+      return;
+    }
+    for (const n of names) {
+      const o = document.createElement('option');
+      o.value = n;
+      o.textContent = n;
+      presetList.appendChild(o);
+    }
+  };
+  refreshPresets();
+
+  $('btn-preset-save')?.addEventListener('click', () => {
+    const name = (presetName?.value || '').trim();
+    if (!name) {
+      toast('Bitte einen Preset-Namen eingeben.');
+      return;
+    }
+    saveNamedPreset(name);
+    refreshPresets();
+    if (presetList) presetList.value = name;
+    toast(`Preset "${name}" gespeichert.`);
+  });
+
+  $('btn-preset-load')?.addEventListener('click', () => {
+    const name = presetList?.value;
+    if (!name) {
+      toast('Kein Preset vorhanden.');
+      return;
+    }
+    loadNamedPreset(name);
+    cameraDirector.setPreset(store.get('camera'));
+    audio.setVolume(store.get('volume'));
+    stage._buildLayout(store.get('speakerLayout') || 'classic');
+    toast(`Preset "${name}" geladen.`);
+  });
+
+  // =========================================================================
+  // Panel toggle + keyboard shortcuts
+  // =========================================================================
+  const panel = $('panel');
+  const togglePanel = () => panel?.classList.toggle('hidden');
+  $('btn-toggle-panel')?.addEventListener('click', togglePanel);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const key = e.key.toLowerCase();
+    if (key === 'h') {
+      togglePanel();
+    } else if (key === ' ') {
+      e.preventDefault();
+      btnPlay?.click();
+    } else if (key === 'm') {
+      btnMic?.click();
+    } else if (key === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    } else if (key >= '1' && key <= '7') {
+      const idx = parseInt(key, 10) - 1;
+      const preset = CAMERA_PRESETS[idx];
+      if (preset) {
+        store.set('camera', preset);
+        cameraDirector.setPreset(preset);
+      }
+    }
+  });
+
+  // =========================================================================
+  // HUD ticking
+  // =========================================================================
+  const hudSource = $('hud-source');
+  const hudFile = $('hud-filename');
+  const hudBpm = $('hud-bpm');
+  const hudCam = $('hud-cam');
+  const hudFps = $('hud-fps');
+  const barBass = $('bar-bass');
+  const barMid = $('bar-mid');
+  const barTreble = $('bar-treble');
+  const beatDot = $('beat-dot');
+
+  // bpm/pulse smoothing state
+  let smoothBass = 0, smoothMid = 0, smoothTreble = 0;
+  let beatFlash = 0;
+  let seekDragging = false;
+  seek?.addEventListener('pointerdown', () => { seekDragging = true; });
+  seek?.addEventListener('pointerup', () => { seekDragging = false; });
+  audio.bus.on('beat', () => { beatFlash = 1; });
+
+  let lastSeekSync = 0;
+  const tick = (info) => {
+    // source pill
+    if (hudSource) {
+      const mode = info.mode;
+      hudSource.textContent = mode === 'file' ? 'Datei' : mode === 'mic' ? 'Mikro' : 'kein Audio';
+      hudSource.classList.toggle('live', mode === 'file' && info.playing);
+      hudSource.classList.toggle('mic', mode === 'mic');
+    }
+    if (hudFile) {
+      if (info.mode === 'mic') hudFile.textContent = 'Mikrofon-Eingang';
+      else if (info.mode === 'file') hudFile.textContent = info.fileName || 'track';
+      else hudFile.textContent = 'Datei laden oder Mikro nutzen';
+    }
+    if (hudBpm) hudBpm.textContent = info.bpm > 0 ? Math.round(info.bpm) : '—';
+    if (hudCam) hudCam.textContent = CAMERA_LABELS[info.cameraName] || info.cameraName || '—';
+    if (hudFps) hudFps.textContent = info.fps;
+
+    // beat visualizer bars
+    const b = info.bands;
+    smoothBass += (b.bass - smoothBass) * 0.35;
+    smoothMid += (b.mid - smoothMid) * 0.35;
+    smoothTreble += (b.treble - smoothTreble) * 0.35;
+    if (barBass) barBass.style.transform = `scaleY(${Math.max(0.05, Math.min(1, smoothBass * 1.25))})`;
+    if (barMid) barMid.style.transform = `scaleY(${Math.max(0.05, Math.min(1, smoothMid * 1.4))})`;
+    if (barTreble) barTreble.style.transform = `scaleY(${Math.max(0.05, Math.min(1, smoothTreble * 1.7))})`;
+    beatFlash *= 0.9;
+    if (beatDot) beatDot.classList.toggle('on', beatFlash > 0.25);
+
+    // seek + time
+    if (timeLabel) timeLabel.textContent = `${fmtTime(info.currentTime)} / ${fmtTime(info.duration)}`;
+    if (seek && !seekDragging && info.duration > 0 && performance.now() - lastSeekSync > 120) {
+      lastSeekSync = performance.now();
+      seek.value = String(Math.round((info.currentTime / info.duration) * 1000));
+    }
+    // keep play button label in sync if the audio element ends/starts outside our handlers
+    syncAudioButtonsThrottled();
+  };
+
+  let lastBtnSync = 0;
+  const syncAudioButtonsThrottled = () => {
+    const now = performance.now();
+    if (now - lastBtnSync > 300) {
+      lastBtnSync = now;
+      syncAudioButtons();
+    }
+  };
+
+  syncAudioButtons();
+
+  return { tick, toast, loadFile };
+}
