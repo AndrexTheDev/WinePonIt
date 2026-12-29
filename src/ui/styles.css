@@ -413,3 +413,11 @@ input[type='checkbox'] { accent-color: var(--accent); width: 16px; height: 16px;
 @media (prefers-reduced-motion: reduce) {
   #panel, #toast, .btn { transition: none; }
 }
+
+/* tower builder (custom speaker stack) */
+.tower-builder { margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; }
+.tower-builder summary { cursor: pointer; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
+.tower-builder .row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.tower-builder select { flex: 1; }
+.tower-builder .btn { padding: 4px 8px; font-size: 11px; }
+.tower-preview { margin-top: 6px; opacity: 0.75; line-height: 1.5; }

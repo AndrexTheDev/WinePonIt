@@ -64,9 +64,13 @@ the render frame rate:
   part and pushes cone + cap out of the baffle on bass/beat (stack bounce too).
 - **Stacks**: 7 presets in `manifest.json` (`soundsystem`, `dub`, `festival`, `rasta`, `bank`,
   `club`, `scoop`) → `CabinetLibrary.buildStack(presetOrCustomLevels)` assembles cabinets +
-  driver slots. `buildStack([{kind:'sub18',scheme:'rasta'}, {kind:'top12'}])` already accepts
-  a **custom tower** (extension point for the planned user tower builder); `LAYOUTS` in
-  `Stage.js` = 4 stack positions per layout (`classic`, `arena`, `symmetric`, `minimal`).
+  driver slots. `LAYOUTS` in `Stage.js` = stack positions per layout (`classic`, `arena`,
+  `symmetric`, `minimal`).
+- **Turm-Baukasten** (panel → Bühne): compose your own tower bottom→top from any cabinet kind
+  × any colour scheme (`+ Ebene` / `Ebene weg` / `Reset`), live preview text, persisted in
+  localStorage (`customTower` in the store); replaces the preset on every stack position
+  (also honoured in low-end mode). Data model: `[{kind, scheme}, …]` — see
+  `CabinetLibrary.resolveCustomStack`. Image→palette import is the next planned step.
 - **Dancers (1–3)**: CC0 **KayKit Mannequin rig** (`public/models/dancers/dancer_rig.glb`,
   1.15 MB, 6.9k tris, 30 clips merged by `tools/blender/merge_kaykit.py`), `SkeletonUtils.clone`
   per dancer + own `AnimationMixer`. Styles are curated clip sequences (`DANCE_STYLES` in
@@ -168,8 +172,8 @@ tools/reports/              CI reports (runner → branch return channel)
   styles are curated clip sequences (see `DANCE_STYLES`), not mocap dance animations.
 - Character choice is the neutral KayKit mannequin; KayKit adventurers / Quaternius clips can be
   swapped in via `tools/blender/merge_kaykit.py` (see `tools/RESEARCH.md`).
-- User-composed towers: the data model + `CabinetLibrary.buildStack(customLevels)` exist, the
-  tower-builder UI (and image → palette idea) is the next step.
+- Tower builder is live in the panel (kind × scheme per level, persisted). Loading the user's
+  own reference images to pick colours automatically is the remaining idea.
 - No video export / MediaRecorder clip pipeline yet.
 - Mobile is usable via the mic + low-end mode but not optimised beyond that.
 - Microphone input needs HTTPS or localhost (browser rule).

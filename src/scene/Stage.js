@@ -114,7 +114,8 @@ export class Stage {
       store.subscribe('particles', (on) => {
         if (this.particles) this.particles.visible = on;
       }),
-      store.subscribe('lowEnd', (on) => this._applyLowEnd(on))
+      store.subscribe('lowEnd', (on) => this._applyLowEnd(on)),
+      store.subscribe('customTower', () => this._buildLayout(store.get('speakerLayout') || 'classic'))
     );
   }
 
@@ -665,13 +666,16 @@ export class Stage {
     const layout = LAYOUTS[name] || LAYOUTS.classic;
     const palette = this.vibeDef?.accent || '#ff2d75';
     const lowEnd = store.get('lowEnd');
+    const custom = store.get('customTower');
     const token = (this._layoutToken = (this._layoutToken || 0) + 1);
     for (const [x, z, side, stackId, scale = 1, schemes = null] of layout) {
       if (lowEnd && this.stacks.length >= 2) break;
       const stack = new SpeakerStack({
         bus: this.bus,
         library: this.library,
-        stackId: lowEnd ? 'soundsystem' : stackId,
+        // custom tower (user composed) replaces the preset on every stack;
+        // low-end mode keeps the 2-stack budget but honours the custom tower too
+        stackId: custom && custom.length ? custom : (lowEnd ? 'soundsystem' : stackId),
         palette,
         side,
         schemes: lowEnd ? null : schemes,

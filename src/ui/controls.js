@@ -9,6 +9,7 @@ import {
   saveNamedPreset,
   loadNamedPreset,
   listNamedPresets,
+  TOWER_KINDS,
 } from '../state.js';
 
 const $ = (id) => document.getElementById(id);
@@ -290,6 +291,60 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
   // Stage
   // =========================================================================
   buildChips('speakerLayout-buttons', LAYOUTS, LAYOUT_LABELS, 'speakerLayout');
+
+  // ---- tower builder: compose a custom stack bottom→top (state.customTower) ----
+  const towerKind = $('towerKind');
+  const towerScheme = $('towerScheme');
+  const towerPreview = $('towerPreview');
+  const TOWER_KIND_LABELS = {
+    sub18: '18″ Sub', kick15: '15″ Kick', scoop: 'Scoop', mid12: '12″ Mid',
+    top12: 'Top (Horn+10″)', line: 'Line-Array', horncab: 'Horn', tweeter: 'Tweeter-Pack',
+  };
+  const TOWER_SCHEME_LABELS = {
+    rasta: 'Rasta (rot)', rasta_g: 'Rasta (grün)', rasta_y: 'Rasta (gelb)', gold: 'Gold',
+    black: 'Schwarz', wood: 'Holz', cream: 'Creme', ice: 'Ice', vector: 'Vector', vector_r: 'Vector Rot', mono: 'Mono',
+  };
+  const renderTower = () => {
+    const tw = store.get('customTower') || [];
+    if (towerPreview) {
+      towerPreview.textContent = tw.length
+        ? tw.map((l) => `${TOWER_KIND_LABELS[l.kind] || l.kind} · ${TOWER_SCHEME_LABELS[l.scheme] || l.scheme}`).join('  ↑  ')
+        : 'Preset-Türme aktiv — füge Ebenen hinzu für einen eigenen Turm.';
+    }
+  };
+  if (towerKind && towerScheme) {
+    for (const k of TOWER_KINDS) {
+      const o = document.createElement('option');
+      o.value = k;
+      o.textContent = TOWER_KIND_LABELS[k] || k;
+      towerKind.appendChild(o);
+    }
+    const schemes = ['rasta', 'rasta_g', 'rasta_y', 'gold', 'black', 'wood', 'cream', 'ice', 'vector', 'vector_r', 'mono'];
+    for (const sc of schemes) {
+      const o = document.createElement('option');
+      o.value = sc;
+      o.textContent = TOWER_SCHEME_LABELS[sc] || sc;
+      towerScheme.appendChild(o);
+    }
+    $('towerAdd')?.addEventListener('click', () => {
+      const tw = (store.get('customTower') || []).slice();
+      tw.push({ kind: towerKind.value, scheme: towerScheme.value });
+      store.set('customTower', tw);
+      toast('Ebene hinzugefügt');
+    });
+    $('towerUndo')?.addEventListener('click', () => {
+      const tw = (store.get('customTower') || []).slice();
+      if (!tw.length) return;
+      tw.pop();
+      store.set('customTower', tw.length ? tw : null);
+    });
+    $('towerReset')?.addEventListener('click', () => {
+      store.set('customTower', null);
+      toast('Turm zurückgesetzt');
+    });
+    store.subscribe('customTower', renderTower);
+    renderTower();
+  }
   bindCheck('particles', 'particles');
   const lowEndEl = $('lowEnd');
   if (lowEndEl) {

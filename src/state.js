@@ -32,6 +32,9 @@ const DEFAULTS = {
 
   // ---- scene ----
   speakerLayout: 'classic', // classic | arena | symmetric | minimal
+  // User-composed tower: array of {kind, scheme} bottom→top, or null = presets.
+  // Persisted with the other settings (state.js saves the whole store).
+  customTower: null,
   particles: true,
 
   // ---- performance ----
@@ -41,6 +44,7 @@ const DEFAULTS = {
 export const CAMERA_PRESETS = ['film', 'phone', 'wide', 'close', 'topdown', 'dj', 'auto'];
 export const DANCE_STYLES = ['wine', 'bogle', 'williebounce', 'wackydip', 'skank', 'auto'];
 export const LAYOUTS = ['classic', 'arena', 'symmetric', 'minimal'];
+export const TOWER_KINDS = ['sub18', 'kick15', 'scoop', 'mid12', 'top12', 'line', 'horncab', 'tweeter'];
 export const VIBES = ['neon', 'sunset', 'ice', 'mono'];
 
 class Store {

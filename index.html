@@ -139,6 +139,23 @@
           <section class="card">
             <h2>Bühne</h2>
             <div id="speakerLayout-buttons" class="chips"></div>
+            <details class="tower-builder">
+              <summary>Turm-Baukasten (eigener Boxenturm)</summary>
+              <div class="row">
+                <label class="lbl">Box</label>
+                <select id="towerKind"></select>
+              </div>
+              <div class="row">
+                <label class="lbl">Farbe</label>
+                <select id="towerScheme"></select>
+              </div>
+              <div class="row">
+                <button type="button" id="towerAdd" class="btn">+ Ebene</button>
+                <button type="button" id="towerUndo" class="btn">Ebene weg</button>
+                <button type="button" id="towerReset" class="btn">Reset</button>
+              </div>
+              <div id="towerPreview" class="tower-preview mono small"></div>
+            </details>
             <div class="row">
               <label class="lbl">Partikel</label>
               <input id="particles" type="checkbox" />
