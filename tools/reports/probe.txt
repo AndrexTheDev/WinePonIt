@@ -1,0 +1,20 @@
+== blender preinstalled ==
+== python ==
+Python 3.14.4
+pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)
+== node ==
+v24.24.0
+11.21.3
+== cpu/mem ==
+4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.3Gi        13Gi        42Mi       1.6Gi        14Gi
+== disk ==
+/dev/root       145G   59G   86G  41% /
+== net blender ==
+HTTP/2 200 
+== xvfb ==
+/usr/bin/xvfb-run
+/usr/bin/Xvfb
+== gpu ==
+card1
