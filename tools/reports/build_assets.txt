@@ -1,5 +1,5 @@
 == WinePonIt asset validation ==
-cabinets: 240 GLBs, 19465 KB, tris min/median/max 120/1076/2408
+cabinets: 240 GLBs, 19209 KB, tris min/median/max 120/1052/2408
 driver bullet_dark   260 tris    9.6 KB  nodes=2
 driver bullet_fromscheme   260 tris    9.6 KB  nodes=2
 driver bullet_gold   260 tris    9.6 KB  nodes=2
