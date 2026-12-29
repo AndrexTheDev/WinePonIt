@@ -32,7 +32,7 @@ const STYLE_LABELS = {
   auto: 'Auto (Mix)',
 };
 const VIBE_LABELS = { neon: 'Neon', sunset: 'Sunset', ice: 'Ice', mono: 'Mono/CRT' };
-const LAYOUT_LABELS = { classic: 'Classic', arena: 'Arena', symmetric: 'Symmetric', minimal: 'Minimal' };
+const LAYOUT_LABELS = { classic: 'Classic', arena: 'Yard', symmetric: 'Symmetric', minimal: 'Minimal', wall: 'Wall' };
 
 function fmtTime(s) {
   if (!isFinite(s) || s < 0) s = 0;
@@ -297,12 +297,15 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
   const towerScheme = $('towerScheme');
   const towerPreview = $('towerPreview');
   const TOWER_KIND_LABELS = {
-    sub18: '18″ Sub', kick15: '15″ Kick', scoop: 'Scoop', mid12: '12″ Mid',
-    top12: 'Top (Horn+10″)', line: 'Line-Array', horncab: 'Horn', tweeter: 'Tweeter-Pack',
+    sub18: '18″ Sub', kick15: '15″ Kick', scoop: 'Scoop', mid15: '15″ Mid', mid12: '12″ Mid',
+    mid_narrow: '12″ Mid (schmal)', top12: 'Top (Horn+10″)', line: 'Line-Array',
+    horncab: 'Horn (groß)', tweeter: 'Tweeter 4-Pack', tweeter_r: 'Rundhorn', bullet_cab: 'Bullet-Paar',
+    hornbanner: 'Banner-Horn',
   };
   const TOWER_SCHEME_LABELS = {
-    rasta: 'Rasta (rot)', rasta_g: 'Rasta (grün)', rasta_y: 'Rasta (gelb)', gold: 'Gold',
-    black: 'Schwarz', wood: 'Holz', cream: 'Creme', ice: 'Ice', vector: 'Vector', vector_r: 'Vector Rot', mono: 'Mono',
+    rasta: 'Rasta', rasta_g: 'Rasta Grün', rasta_y: 'Rasta Dunkel', gold: 'Gold/Bernstein',
+    amber: 'Bernstein/Grün', comic: 'Comic (Gelb/Grün)', black: 'Schwarz', wood: 'Holz',
+    ice: 'Ice', mono: 'Mono', yard_r: 'Yard Rot', yard_g: 'Yard Grün',
   };
   const renderTower = () => {
     const tw = store.get('customTower') || [];
@@ -319,7 +322,7 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
       o.textContent = TOWER_KIND_LABELS[k] || k;
       towerKind.appendChild(o);
     }
-    const schemes = ['rasta', 'rasta_g', 'rasta_y', 'gold', 'black', 'wood', 'cream', 'ice', 'vector', 'vector_r', 'mono'];
+    const schemes = ['rasta', 'rasta_g', 'rasta_y', 'gold', 'amber', 'comic', 'black', 'wood', 'ice', 'mono', 'yard_r', 'yard_g'];
     for (const sc of schemes) {
       const o = document.createElement('option');
       o.value = sc;

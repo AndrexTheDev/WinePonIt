@@ -86,6 +86,29 @@ def main():
                      f'nodes={st["nodes"]}')
     lines.append(f'drivers: {len(drv_files)} GLBs, {drv_bytes/1024:.0f} KB')
 
+    lines.append(f'manifest v{manifest.get("version")}: kinds={len(manifest["kinds"])} '
+                 f'schemes={len(manifest["schemes"])} drivers={len(manifest["drivers"])} '
+                 f'stacks={len(manifest["stacks"])}')
+    # every stack item must reference an existing kind and (kind, scheme) must exist as GLB
+    cab_set = set(f[:-4] for f in cab_files)
+    for sid, st in manifest['stacks'].items():
+        for lvl in st['levels']:
+            for it in lvl['items']:
+                if it['kind'] not in manifest['kinds']:
+                    fails.append(f'stack {sid}: unknown kind {it["kind"]}')
+    for kid, k in manifest['kinds'].items():
+        for sc in k['schemes']:
+            if f'{kid}__{sc}' not in cab_set:
+                fails.append(f'missing cabinet GLB {kid}__{sc}')
+        for sc, slots in k.get('driversByScheme', {}).items():
+            for sl in slots:
+                if sl['variant'] not in manifest['drivers']:
+                    fails.append(f'{kid}/{sc}: unknown driver variant {sl["variant"]}')
+    drv_set = set(f[:-4] for f in drv_files)
+    for vn in manifest['drivers']:
+        if vn not in drv_set:
+            fails.append(f'missing driver GLB {vn}')
+
     dancer = os.path.join(models, 'dancers', 'dancer_rig.glb')
     if os.path.exists(dancer):
         st = stats(dancer)
@@ -98,9 +121,6 @@ def main():
             fails.append(f'dancer_rig.glb: only {len(st["anims"])} clips')
     else:
         fails.append('dancer_rig.glb missing')
-
-    lines.append(f'kinds={len(manifest["kinds"])} schemes={len(manifest["schemes"])} '
-                 f'drivers={len(manifest["drivers"])} stacks={len(manifest["stacks"])}')
 
     prev_dir = os.path.join(ROOT, 'docs', 'models')
     if os.path.isdir(prev_dir):

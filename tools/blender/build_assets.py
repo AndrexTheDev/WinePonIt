@@ -42,6 +42,10 @@ def export_pairs():
     return [(kind, scheme) for kind in cabgen.KINDS for scheme in ALL_SCHEMES]
 
 
+def export_driver_variants():
+    return cabgen.driver_variant_list()
+
+
 # --- Blender helpers ---------------------------------------------------------
 
 def reset_scene():
@@ -166,28 +170,42 @@ def driver_slot_gltf(slot):
 
 def build_manifest(report):
     kinds = {}
+    # driver slots depend on the scheme's baffle layout (the main panel centre
+    # moves with the colour-block grid), so they are resolved per scheme.
     for kid, k in cabgen.KINDS.items():
-        kinds[kid] = dict(
-            w=k['w'], h=k['h'], d=k['d'], category=k['category'],
-            schemes=list(cabgen.SCHEMES.keys()),
-            drivers=[dict(type=dt, pos=[round(x, 4), round(z, 4), 0.03]) for (dt, x, z) in k['drivers']],
-        )
+        kinds[kid] = dict(w=k['w'], h=k['h'], d=k['d'], category=k['category'],
+                          schemes=list(cabgen.SCHEMES.keys()))
+        slots_by_scheme = {}
+        for sid, sc in cabgen.SCHEMES.items():
+            blocks, main_cx = cabgen.baffle_blocks(sc['layout'], k['w'], k['h'], sc)
+            slots = []
+            for (dt, dx, dz) in k['drivers']:
+                x = main_cx if dx == 'main' else dx
+                slots.append(dict(type=dt, variant=cabgen.driver_glb_name(dt, sc),
+                                  pos=[round(x, 4), round(dz, 4)]))
+            slots_by_scheme[sid] = slots
+        kinds[kid]['driversByScheme'] = slots_by_scheme
+        kinds[kid]['drivers'] = slots_by_scheme['black']
     stacks = {}
     for sid in cabgen.STACKS:
-        layout, height = assemble.stack_layout(sid)
-        levels = []
-        for (kind, z_base, dims) in layout:
-            levels.append(dict(kind=kind, z=round(z_base, 4), w=dims[0], h=dims[1], d=dims[2]))
-        stacks[sid] = dict(levels=levels, height=round(height, 4))
+        levels, height = assemble.stack_layout(sid)
+        out_levels = []
+        for lvl in levels:
+            out_levels.append(dict(
+                z=round(lvl['z'], 4), h=round(lvl['h'], 4),
+                items=[dict(kind=it['kind'], x=round(it['x'], 4), w=it['w'], h=it['h'], d=it['d'])
+                       for it in lvl['items']]))
+        stacks[sid] = dict(levels=out_levels, height=round(height, 4))
     drivers = {}
-    for did, d in cabgen.DRIVERS.items():
-        drivers[did] = dict(kind=d['kind'], glow=bool(d.get('glow')),
-                            ring=d.get('ring'), r=d.get('r'), w=d.get('w'), h=d.get('h'))
+    for (vname, base_type, variant) in cabgen.driver_variant_list():
+        drivers[vname] = dict(base=base_type, variant=variant, kind=cabgen.DRIVERS[base_type]['kind'])
     return dict(
-        version=1,
+        version=2,
         generator='tools/blender/build_assets.py',
         kinds=kinds,
-        schemes={sid: {k: (v if not isinstance(v, tuple) else list(v)) for k, v in sc.items()} for sid, sc in cabgen.SCHEMES.items()},
+        schemes={sid: dict(body=sc['body'], layout=sc['layout'], cap=sc['cap'],
+                           hornFrame=sc['horn_frame'], glow=sc.get('glow'), accent=sc.get('accent'))
+                 for sid, sc in cabgen.SCHEMES.items()},
         drivers=drivers,
         stacks=stacks,
         stats=report,
@@ -239,12 +257,12 @@ def main():
 
     # ---- drivers ------------------------------------------------------------
     if only in ('all', 'drivers'):
-        for did in cabgen.DRIVERS:
-            d = cabgen.build_driver(did)
+        for (vname, base_type, variant) in export_driver_variants():
+            d = cabgen.build_driver(base_type, variant)
             objs = []
             for part in ('frame', 'ring', 'cone', 'cap'):
-                src = d[part]
-                if not src.v:
+                src = d.get(part)
+                if src is None or not src.v:
                     continue
                 # Driver local frame: +Z = out of the baffle, +Y = up.
                 # Blender -> glTF (export_yup) maps (x,y,z) -> (x, z, -y), so a
@@ -254,14 +272,14 @@ def main():
                     solid.v.append((x, -z, y))
                 solid.f = list(src.f)
                 mat = mats['glow'] if part == 'ring' else mats['body']
-                ob = solid_to_object(solid, f'{did}__{part}', mat, mats)
+                ob = solid_to_object(solid, f'{vname}__{part}', mat, mats)
                 objs.append(ob)
             if not objs:
                 continue
-            path = os.path.join(out_dir, 'drivers', f'{did}.glb')
+            path = os.path.join(out_dir, 'drivers', f'{vname}.glb')
             export_glb(path, objs)
             st = glb_stats(path)
-            report['drivers'][did] = st
+            report['drivers'][vname] = st
             for ob in objs:
                 bpy.data.objects.remove(ob, do_unlink=True)
 

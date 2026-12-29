@@ -19,11 +19,12 @@ const _s = new THREE.Vector3();
 const _q = new THREE.Quaternion();
 
 export class SpeakerStack {
-  constructor({ bus, library, stackId = 'soundsystem', palette = '#ff2d75', side = 1, schemes = null }) {
+  constructor({ bus, library, stackId = 'soundsystem', palette = '#ff2d75', side = 1, shift = 0 }) {
     this.bus = bus;
     this.library = library;
     this.stackId = stackId;
     this.side = side;
+    this.shift = shift;
     this.palette = new THREE.Color(palette);
 
     this.group = new THREE.Group();
@@ -39,13 +40,13 @@ export class SpeakerStack {
     this._unsubs = [];
     this._pulse = 0;
 
-    this._buildPromise = this._build(schemes);
+    this._buildPromise = this._build(shift);
   }
 
-  async _build(schemes) {
+  async _build(shift) {
     const lib = this.library;
     if (!lib.loaded) await lib.load();
-    const { group, slots, height } = await lib.buildStack(this.stackId, schemes);
+    const { group, slots, height } = await lib.buildStack(this.stackId, shift);
     this.stackBody = group;
     this.slots = slots;
     this.height = height;
@@ -58,11 +59,6 @@ export class SpeakerStack {
     this.entries = bank.entries;
 
     // remember base positions for animation (already applied to instance matrices)
-    for (const e of this.entries) {
-      e.base = e.list.map((s) => ({ x: s.x, y: s.y, z: s.z }));
-      e.wasGlow = e.type === 'tweeter' ? false : e.type.startsWith('driver') || e.type === 'horn' || e.type.startsWith('horn');
-    }
-
     // palette: drive the shared glow material via vertex colours of the ring.
     // (glow material is shared across stacks, so palette is applied globally in Stage.)
     this.setPalette(this.palette.getStyle());
@@ -100,22 +96,19 @@ export class SpeakerStack {
     const push = playing ? bass * 0.55 + kick * 0.45 : 0;
     const wobble = playing ? kick * 0.07 * this.side : 0;
 
-    // --- driver cones/caps (instanced) ---
+    // --- moving driver parts (cones + caps + horn bullets) ---
     for (const e of this.entries) {
-      const isRound = e.type.startsWith('driver') || e.type === 'tweeter';
-      if (!isRound) continue;
-      const ims = [e.coneIM, e.capIM];
-      for (const im of ims) {
+      for (const [im, pushK] of [[e.coneIM, 1.0], [e.capIM, 1.0]]) {
         if (!im) continue;
         const base = e.base;
         for (let i = 0; i < base.length; i++) {
           const b = base[i];
-          // push out along +Z (glTF out-of-baffle), scale slightly with energy
-          // (kept small: the cone must never pop out past the ring/frame)
-          const zOff = 0.03 + push * 0.028;
-          const s = 1 + push * 0.025;
-          _p.set(b.x, b.y, b.z + zOff);
-          _s.set(s, s, 1);
+          // push out along +Z (glTF out-of-baffle); kept small so the cone
+          // never pops past the surround/frame
+          const zOff = b.z + push * 0.026 * pushK;
+          const sc = 1 + push * 0.022;
+          _p.set(b.x, b.y, zOff);
+          _s.set(sc, sc, 1);
           _q.identity();
           _m.compose(_p, _q, _s);
           im.setMatrixAt(i, _m);

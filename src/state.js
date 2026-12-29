@@ -43,8 +43,8 @@ const DEFAULTS = {
 
 export const CAMERA_PRESETS = ['film', 'phone', 'wide', 'close', 'topdown', 'dj', 'auto'];
 export const DANCE_STYLES = ['wine', 'bogle', 'williebounce', 'wackydip', 'skank', 'auto'];
-export const LAYOUTS = ['classic', 'arena', 'symmetric', 'minimal'];
-export const TOWER_KINDS = ['sub18', 'kick15', 'scoop', 'mid12', 'top12', 'line', 'horncab', 'tweeter'];
+export const LAYOUTS = ['classic', 'arena', 'symmetric', 'minimal', 'wall'];
+export const TOWER_KINDS = ['sub18', 'kick15', 'scoop', 'mid15', 'mid12', 'mid_narrow', 'top12', 'line', 'horncab', 'tweeter', 'tweeter_r', 'bullet_cab', 'hornbanner'];
 export const VIBES = ['neon', 'sunset', 'ice', 'mono'];
 
 class Store {

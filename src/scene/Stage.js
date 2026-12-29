@@ -11,30 +11,37 @@ import { DancerGLB as Dancer } from './DancerGLB.js';
 
 // Each layout = 4 stack positions: [x, z, side, stackPreset, scale, schemes]
 // schemes: per-level cabinet skin (bottom→top), null = default look.
-// Each layout = stack positions: [x, z, side, stackPreset, scale, schemes]
-// schemes: per-level cabinet skin (bottom→top), null = default look.
-// Stacks flank the DJ booth (booth spans x=-1.85..1.85 at z=-3.55) and sit
-// slightly forward (+z) so they are not hidden behind it in the film shot.
+// Each layout = stack positions: [x, z, side, stackPreset, scale]
+// Stack presets (manifest v2): soundsystem, dub, festival, rasta, bank, club,
+// scoop, yard (ref A), symmetric (ref C twin-sub wall), wall (ref B).
+// Stacks flank the DJ booth (x = -1.85..1.85 at z = -3.55) and sit slightly
+// forward (+z) so they are not hidden behind it in the film shot.
 const LAYOUTS = {
   classic: [
-    [-3.15, -2.3, -1, 'soundsystem', 0.98, ['rasta', 'gold', 'black', 'black']],
-    [3.15, -2.3, 1, 'soundsystem', 0.98, ['rasta_g', 'gold', 'black', 'black']],
-    [-6.1, -3.1, -1, 'dub', 1.28, ['rasta', 'rasta_g', 'gold', 'rasta_y', 'black', 'black']],
-    [6.1, -3.1, 1, 'dub', 1.28, ['rasta_g', 'rasta', 'gold', 'rasta_y', 'black', 'black']],
+    [-3.35, -2.35, -1, 'soundsystem', 0.92],
+    [3.35, -2.35, 1, 'soundsystem', 0.92],
+    [-6.35, -3.1, -1, 'dub', 1.18],
+    [6.35, -3.1, 1, 'dub', 1.18],
   ],
   arena: [
-    [-3.0, -2.3, -1, 'dub', 0.95, ['rasta', 'rasta_g', 'gold', 'black', 'black', 'black']],
-    [3.0, -2.3, 1, 'dub', 0.95, ['rasta_g', 'rasta', 'gold', 'black', 'black', 'black']],
-    [-6.2, -3.1, -1, 'festival', 1.12, ['rasta', 'rasta_g', 'black', 'black', 'black', 'black']],
-    [6.2, -3.1, 1, 'festival', 1.12, ['rasta_g', 'rasta', 'black', 'black', 'black', 'black']],
+    [-3.2, -2.35, -1, 'yard', 0.95],
+    [3.2, -2.35, 1, 'yard', 0.95],
+    [-6.4, -3.1, -1, 'festival', 1.05],
+    [6.4, -3.1, 1, 'festival', 1.05],
   ],
   symmetric: [
-    [-3.4, -1.9, -1, 'rasta', 1.0, ['rasta', 'black', 'black', 'black']],
-    [3.4, -1.9, 1, 'rasta', 1.0, ['rasta_g', 'black', 'black', 'black']],
+    [-3.3, -2.2, -1, 'symmetric', 0.95],
+    [3.3, -2.2, 1, 'symmetric', 0.95],
   ],
   minimal: [
-    [-4.0, -2.2, -1, 'bank', 1.0, ['rasta', 'gold', 'black', 'black']],
-    [4.0, -2.2, 1, 'bank', 1.0, ['rasta_g', 'gold', 'black', 'black']],
+    [-4.0, -2.2, -1, 'bank', 1.0],
+    [4.0, -2.2, 1, 'bank', 1.0],
+  ],
+  wall: [
+    [-3.4, -2.3, -1, 'wall', 0.95],
+    [3.4, -2.3, 1, 'wall', 0.95],
+    [-6.6, -3.2, -1, 'scoop', 1.15],
+    [6.6, -3.2, 1, 'scoop', 1.15],
   ],
 };
 
@@ -635,14 +642,14 @@ export class Stage {
     // audience side so the rasta / gold colour blocking reads at any distance
     // (directional = no falloff, cheap, works on integrated GPUs).
     this.stackWashes = [];
-    const frontKey = new THREE.DirectionalLight('#fff3e2', 0.95);
+    const frontKey = new THREE.DirectionalLight('#fff3e2', 1.45);
     frontKey.position.set(2.5, 6.0, 9.0);
     frontKey.target.position.set(0, 1.2, -1.6);
     this.scene.add(frontKey, frontKey.target);
     this.stackWashes.push(frontKey);
     this._disposables.push(frontKey, frontKey.target);
 
-    const sideFill = new THREE.DirectionalLight('#8fd0ff', 0.35);
+    const sideFill = new THREE.DirectionalLight('#8fd0ff', 0.7);
     sideFill.position.set(-8.0, 3.0, 2.0);
     sideFill.target.position.set(0, 1.0, -2.0);
     this.scene.add(sideFill, sideFill.target);
@@ -668,17 +675,17 @@ export class Stage {
     const lowEnd = store.get('lowEnd');
     const custom = store.get('customTower');
     const token = (this._layoutToken = (this._layoutToken || 0) + 1);
-    for (const [x, z, side, stackId, scale = 1, schemes = null] of layout) {
+    for (const [x, z, side, stackId, scale = 1] of layout) {
       if (lowEnd && this.stacks.length >= 2) break;
       const stack = new SpeakerStack({
         bus: this.bus,
         library: this.library,
         // custom tower (user composed) replaces the preset on every stack;
         // low-end mode keeps the 2-stack budget but honours the custom tower too
-        stackId: custom && custom.length ? custom : (lowEnd ? 'soundsystem' : stackId),
+        stackId: custom && custom.length ? custom : (lowEnd ? 'bank' : stackId),
         palette,
         side,
-        schemes: lowEnd ? null : schemes,
+        shift: side < 0 ? 0 : 1,
       });
       stack.group.position.set(x, 0, z);
       stack.group.rotation.y = -x * 0.035;
@@ -768,13 +775,13 @@ export class Stage {
       for (const h of this.haze) h.mesh.visible = false;
       if (this.particles) this.particles.visible = false;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = 1.4;
-      for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 0.9 : 7;
+      for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 1.3 : 7;
     } else {
       for (const l of this.lamps) l.cone.visible = true;
       for (const h of this.haze) h.mesh.visible = true;
       if (this.particles) this.particles.visible = store.get('particles');
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = this._ledBaseIntensity ?? 1;
-      for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? (w === this.stackWashes[0] ? 0.95 : 0.35) : 9;
+      for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? (w === this.stackWashes[0] ? 1.45 : 0.7) : 9;
     }
   }
 
