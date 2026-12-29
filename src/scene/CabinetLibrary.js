@@ -122,14 +122,16 @@ export class CabinetLibrary {
   // Default scheme id for a cabinet kind (and alternation for mirrored stacks).
   defaultScheme(kind, shift = 0) {
     const base = {
-      sub18: 'rasta', scoop: 'yard_r', kick15: 'gold', mid15: 'amber', mid12: 'amber',
+      sub18: 'rasta', scoop: 'yard_k', kick15: 'gold', mid15: 'yard_m', mid12: 'yard_m',
       mid_narrow: 'rasta', top12: 'black', horncab: 'black', line: 'black',
       tweeter: 'black', tweeter_r: 'black', bullet_cab: 'black', hornbanner: 'black',
+      tweeter_c: 'comic_g', hornrow: 'comic_g',
     }[kind] || 'black';
     if (!shift) return base;
     const alt = {
       rasta: 'rasta_g', rasta_g: 'rasta', yard_r: 'yard_g', yard_g: 'yard_r',
-      amber: 'amber', gold: 'amber', black: 'black', 'black2': 'black',
+      yard_m: 'rasta', yard_k: 'rasta', amber: 'amber', gold: 'amber',
+      comic_g: 'comic_r', comic_r: 'comic_g', black: 'black', 'black2': 'black',
     };
     return alt[base] || base;
   }
@@ -172,7 +174,9 @@ export class CabinetLibrary {
     for (let li = 0; li < levels.length; li++) {
       const lvl = levels[li];
       for (const it of lvl.items) {
-        const scheme = custom && it.scheme
+        // explicit per-item scheme (custom tower or stack preset) wins;
+        // otherwise the kind's default, shifted for mirrored stacks
+        const scheme = it.scheme && this.manifest.schemes[it.scheme]
           ? it.scheme
           : this.defaultScheme(it.kind, shift);
         const x0 = it.x || 0;
@@ -260,9 +264,10 @@ export class CabinetLibrary {
 // Legacy export kept for compatibility with older imports.
 export function defaultScheme(kind, levelIndex) {
   const base = {
-    sub18: 'rasta', scoop: 'yard_r', kick15: 'gold', mid15: 'amber', mid12: 'amber',
+    sub18: 'rasta', scoop: 'yard_k', kick15: 'gold', mid15: 'yard_m', mid12: 'yard_m',
     mid_narrow: 'rasta', top12: 'black', horncab: 'black', line: 'black',
     tweeter: 'black', tweeter_r: 'black', bullet_cab: 'black', hornbanner: 'black',
+    tweeter_c: 'comic_g', hornrow: 'comic_g',
   }[kind] || 'black';
   return base;
 }

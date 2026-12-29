@@ -1,13 +1,13 @@
 {
  "cabinets": {
   "sub18__rasta": {
-   "tris": 1466,
+   "tris": 1902,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -24,16 +24,16 @@
     "body",
     "glow"
    ],
-   "bytes": 94240
+   "bytes": 126240
   },
   "sub18__rasta_g": {
-   "tris": 1466,
+   "tris": 1902,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -50,16 +50,16 @@
     "body",
     "glow"
    ],
-   "bytes": 94248
+   "bytes": 126248
   },
   "sub18__rasta_y": {
-   "tris": 1466,
+   "tris": 1902,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -76,16 +76,16 @@
     "body",
     "glow"
    ],
-   "bytes": 94248
+   "bytes": 126248
   },
   "sub18__gold": {
-   "tris": 1514,
+   "tris": 1974,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -102,16 +102,16 @@
     "body",
     "glow"
    ],
-   "bytes": 97980
+   "bytes": 131852
   },
   "sub18__amber": {
-   "tris": 1538,
+   "tris": 1998,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -128,16 +128,16 @@
     "body",
     "glow"
    ],
-   "bytes": 99856
+   "bytes": 133728
   },
   "sub18__comic": {
-   "tris": 1418,
+   "tris": 1890,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -154,16 +154,16 @@
     "body",
     "glow"
    ],
-   "bytes": 90496
+   "bytes": 125304
   },
   "sub18__black": {
-   "tris": 1430,
+   "tris": 1866,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -180,16 +180,16 @@
     "body",
     "glow"
    ],
-   "bytes": 91624
+   "bytes": 123624
   },
   "sub18__wood": {
-   "tris": 1406,
+   "tris": 1842,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -206,16 +206,16 @@
     "body",
     "glow"
    ],
-   "bytes": 89556
+   "bytes": 121556
   },
   "sub18__ice": {
-   "tris": 1442,
+   "tris": 1878,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -232,16 +232,16 @@
     "body",
     "glow"
    ],
-   "bytes": 92552
+   "bytes": 124552
   },
   "sub18__mono": {
-   "tris": 1406,
+   "tris": 1842,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -258,16 +258,16 @@
     "body",
     "glow"
    ],
-   "bytes": 89556
+   "bytes": 121556
   },
   "sub18__yard_r": {
-   "tris": 1538,
+   "tris": 1974,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -284,16 +284,16 @@
     "body",
     "glow"
    ],
-   "bytes": 99860
+   "bytes": 131860
   },
   "sub18__yard_g": {
-   "tris": 1538,
+   "tris": 1974,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.6100839972496033,
-     -0.012944519519805908,
+     -0.024000000208616257,
      -0.800000011920929
     ],
     [
@@ -310,16 +310,120 @@
     "body",
     "glow"
    ],
-   "bytes": 99860
+   "bytes": 131860
+  },
+  "sub18__yard_k": {
+   "tris": 1890,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.6100839972496033,
+     -0.024000000208616257,
+     -0.800000011920929
+    ],
+    [
+     0.6549310088157654,
+     0.972000002861023,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "sub18__yard_k__body",
+    "sub18__yard_k__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 125308
+  },
+  "sub18__yard_m": {
+   "tris": 1890,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.6100839972496033,
+     -0.024000000208616257,
+     -0.800000011920929
+    ],
+    [
+     0.6549310088157654,
+     0.972000002861023,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "sub18__yard_m__body",
+    "sub18__yard_m__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 125308
+  },
+  "sub18__comic_g": {
+   "tris": 1914,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.6100839972496033,
+     -0.024000000208616257,
+     -0.800000011920929
+    ],
+    [
+     0.6549310088157654,
+     0.972000002861023,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "sub18__comic_g__body",
+    "sub18__comic_g__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 127184
+  },
+  "sub18__comic_r": {
+   "tris": 1914,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.6100839972496033,
+     -0.024000000208616257,
+     -0.800000011920929
+    ],
+    [
+     0.6549310088157654,
+     0.972000002861023,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "sub18__comic_r__body",
+    "sub18__comic_r__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 127184
   },
   "kick15__rasta": {
-   "tris": 1584,
+   "tris": 2020,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -336,16 +440,16 @@
     "body",
     "glow"
    ],
-   "bytes": 96500
+   "bytes": 128500
   },
   "kick15__rasta_g": {
-   "tris": 1584,
+   "tris": 2020,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -362,16 +466,16 @@
     "body",
     "glow"
    ],
-   "bytes": 96508
+   "bytes": 128508
   },
   "kick15__rasta_y": {
-   "tris": 1584,
+   "tris": 2020,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -388,16 +492,16 @@
     "body",
     "glow"
    ],
-   "bytes": 96508
+   "bytes": 128508
   },
   "kick15__gold": {
-   "tris": 1632,
+   "tris": 2092,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -414,16 +518,16 @@
     "body",
     "glow"
    ],
-   "bytes": 100240
+   "bytes": 134112
   },
   "kick15__amber": {
-   "tris": 1656,
+   "tris": 2116,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -440,16 +544,16 @@
     "body",
     "glow"
    ],
-   "bytes": 102116
+   "bytes": 135988
   },
   "kick15__comic": {
-   "tris": 1536,
+   "tris": 2008,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -466,16 +570,16 @@
     "body",
     "glow"
    ],
-   "bytes": 92756
+   "bytes": 127564
   },
   "kick15__black": {
-   "tris": 1548,
+   "tris": 1984,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -492,16 +596,16 @@
     "body",
     "glow"
    ],
-   "bytes": 93888
+   "bytes": 125888
   },
   "kick15__wood": {
-   "tris": 1524,
+   "tris": 1960,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -518,16 +622,16 @@
     "body",
     "glow"
    ],
-   "bytes": 91816
+   "bytes": 123816
   },
   "kick15__ice": {
-   "tris": 1560,
+   "tris": 1996,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -544,16 +648,16 @@
     "body",
     "glow"
    ],
-   "bytes": 94816
+   "bytes": 126816
   },
   "kick15__mono": {
-   "tris": 1524,
+   "tris": 1960,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -570,16 +674,16 @@
     "body",
     "glow"
    ],
-   "bytes": 91816
+   "bytes": 123816
   },
   "kick15__yard_r": {
-   "tris": 1656,
+   "tris": 2092,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -596,16 +700,16 @@
     "body",
     "glow"
    ],
-   "bytes": 102120
+   "bytes": 134120
   },
   "kick15__yard_g": {
-   "tris": 1656,
+   "tris": 2092,
    "color": true,
    "uv": false,
    "minmax": [
     [
      -0.5100839734077454,
-     -0.003000000026077032,
+     -0.024000000208616257,
      -0.6200000047683716
     ],
     [
@@ -622,10 +726,114 @@
     "body",
     "glow"
    ],
-   "bytes": 102120
+   "bytes": 134120
+  },
+  "kick15__yard_k": {
+   "tris": 2008,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5100839734077454,
+     -0.024000000208616257,
+     -0.6200000047683716
+    ],
+    [
+     0.5100839734077454,
+     0.7720000147819519,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "kick15__yard_k__body",
+    "kick15__yard_k__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 127568
+  },
+  "kick15__yard_m": {
+   "tris": 2008,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5100839734077454,
+     -0.024000000208616257,
+     -0.6200000047683716
+    ],
+    [
+     0.5100839734077454,
+     0.7720000147819519,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "kick15__yard_m__body",
+    "kick15__yard_m__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 127568
+  },
+  "kick15__comic_g": {
+   "tris": 2032,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5100839734077454,
+     -0.024000000208616257,
+     -0.6200000047683716
+    ],
+    [
+     0.5100839734077454,
+     0.7720000147819519,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "kick15__comic_g__body",
+    "kick15__comic_g__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 129444
+  },
+  "kick15__comic_r": {
+   "tris": 2032,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5100839734077454,
+     -0.024000000208616257,
+     -0.6200000047683716
+    ],
+    [
+     0.5100839734077454,
+     0.7720000147819519,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "kick15__comic_r__body",
+    "kick15__comic_r__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 129444
   },
   "scoop__rasta": {
-   "tris": 1888,
+   "tris": 2336,
    "color": true,
    "uv": false,
    "minmax": [
@@ -646,10 +854,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 120516
+   "bytes": 153444
   },
   "scoop__rasta_g": {
-   "tris": 1888,
+   "tris": 2336,
    "color": true,
    "uv": false,
    "minmax": [
@@ -670,10 +878,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 120520
+   "bytes": 153448
   },
   "scoop__rasta_y": {
-   "tris": 1888,
+   "tris": 2336,
    "color": true,
    "uv": false,
    "minmax": [
@@ -694,10 +902,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 120520
+   "bytes": 153448
   },
   "scoop__gold": {
-   "tris": 1936,
+   "tris": 2384,
    "color": true,
    "uv": false,
    "minmax": [
@@ -718,10 +926,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 124256
+   "bytes": 157184
   },
   "scoop__amber": {
-   "tris": 1960,
+   "tris": 2408,
    "color": true,
    "uv": false,
    "minmax": [
@@ -742,10 +950,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 126132
+   "bytes": 159060
   },
   "scoop__comic": {
-   "tris": 1840,
+   "tris": 2312,
    "color": true,
    "uv": false,
    "minmax": [
@@ -766,10 +974,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 116772
+   "bytes": 151572
   },
   "scoop__black": {
-   "tris": 1900,
+   "tris": 2336,
    "color": true,
    "uv": false,
    "minmax": [
@@ -792,10 +1000,10 @@
     "body",
     "glow"
    ],
-   "bytes": 123216
+   "bytes": 155208
   },
   "scoop__wood": {
-   "tris": 1828,
+   "tris": 2264,
    "color": true,
    "uv": false,
    "minmax": [
@@ -816,10 +1024,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 115832
+   "bytes": 147824
   },
   "scoop__ice": {
-   "tris": 1912,
+   "tris": 2348,
    "color": true,
    "uv": false,
    "minmax": [
@@ -842,10 +1050,10 @@
     "body",
     "glow"
    ],
-   "bytes": 124144
+   "bytes": 156136
   },
   "scoop__mono": {
-   "tris": 1828,
+   "tris": 2264,
    "color": true,
    "uv": false,
    "minmax": [
@@ -866,10 +1074,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 115832
+   "bytes": 147824
   },
   "scoop__yard_r": {
-   "tris": 1960,
+   "tris": 2396,
    "color": true,
    "uv": false,
    "minmax": [
@@ -890,10 +1098,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 126132
+   "bytes": 158124
   },
   "scoop__yard_g": {
-   "tris": 1960,
+   "tris": 2396,
    "color": true,
    "uv": false,
    "minmax": [
@@ -914,10 +1122,106 @@
    "materials": [
     "body"
    ],
-   "bytes": 126132
+   "bytes": 158124
+  },
+  "scoop__yard_k": {
+   "tris": 2312,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.580083966255188,
+     -0.05000000074505806,
+     -0.8600000143051147
+    ],
+    [
+     0.580083966255188,
+     1.0119999647140503,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "scoop__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 151572
+  },
+  "scoop__yard_m": {
+   "tris": 2312,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.580083966255188,
+     -0.05000000074505806,
+     -0.8600000143051147
+    ],
+    [
+     0.580083966255188,
+     1.0119999647140503,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "scoop__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 151572
+  },
+  "scoop__comic_g": {
+   "tris": 2336,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.580083966255188,
+     -0.05000000074505806,
+     -0.8600000143051147
+    ],
+    [
+     0.580083966255188,
+     1.0119999647140503,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "scoop__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 153448
+  },
+  "scoop__comic_r": {
+   "tris": 2336,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.580083966255188,
+     -0.05000000074505806,
+     -0.8600000143051147
+    ],
+    [
+     0.580083966255188,
+     1.0119999647140503,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "scoop__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 153448
   },
   "mid15__rasta": {
-   "tris": 1120,
+   "tris": 1724,
    "color": true,
    "uv": false,
    "minmax": [
@@ -940,10 +1244,10 @@
     "body",
     "glow"
    ],
-   "bytes": 79460
+   "bytes": 126580
   },
   "mid15__rasta_g": {
-   "tris": 1120,
+   "tris": 1724,
    "color": true,
    "uv": false,
    "minmax": [
@@ -966,10 +1270,10 @@
     "body",
     "glow"
    ],
-   "bytes": 79468
+   "bytes": 126588
   },
   "mid15__rasta_y": {
-   "tris": 1156,
+   "tris": 1760,
    "color": true,
    "uv": false,
    "minmax": [
@@ -992,10 +1296,10 @@
     "body",
     "glow"
    ],
-   "bytes": 82276
+   "bytes": 129396
   },
   "mid15__gold": {
-   "tris": 1168,
+   "tris": 1772,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1018,10 +1322,10 @@
     "body",
     "glow"
    ],
-   "bytes": 83200
+   "bytes": 130320
   },
   "mid15__amber": {
-   "tris": 1192,
+   "tris": 1796,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1044,10 +1348,10 @@
     "body",
     "glow"
    ],
-   "bytes": 85076
+   "bytes": 132196
   },
   "mid15__comic": {
-   "tris": 1072,
+   "tris": 1736,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1070,10 +1374,10 @@
     "body",
     "glow"
    ],
-   "bytes": 75716
+   "bytes": 127516
   },
   "mid15__black": {
-   "tris": 1120,
+   "tris": 1700,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1096,10 +1400,10 @@
     "body",
     "glow"
    ],
-   "bytes": 79652
+   "bytes": 124900
   },
   "mid15__wood": {
-   "tris": 1060,
+   "tris": 1640,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1122,10 +1426,10 @@
     "body",
     "glow"
    ],
-   "bytes": 74776
+   "bytes": 120020
   },
   "mid15__ice": {
-   "tris": 1096,
+   "tris": 1700,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1148,10 +1452,10 @@
     "body",
     "glow"
    ],
-   "bytes": 77772
+   "bytes": 124892
   },
   "mid15__mono": {
-   "tris": 1060,
+   "tris": 1640,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1174,10 +1478,10 @@
     "body",
     "glow"
    ],
-   "bytes": 74776
+   "bytes": 120020
   },
   "mid15__yard_r": {
-   "tris": 1192,
+   "tris": 1772,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1200,10 +1504,10 @@
     "body",
     "glow"
    ],
-   "bytes": 85080
+   "bytes": 130328
   },
   "mid15__yard_g": {
-   "tris": 1192,
+   "tris": 1772,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1226,10 +1530,114 @@
     "body",
     "glow"
    ],
-   "bytes": 85080
+   "bytes": 130328
+  },
+  "mid15__yard_k": {
+   "tris": 1688,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.48008397221565247,
+     -0.003000000026077032,
+     -0.5600000023841858
+    ],
+    [
+     0.48008397221565247,
+     0.7829999923706055,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "mid15__yard_k__body",
+    "mid15__yard_k__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 123772
+  },
+  "mid15__yard_m": {
+   "tris": 1724,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.48008397221565247,
+     -0.003000000026077032,
+     -0.5600000023841858
+    ],
+    [
+     0.48008397221565247,
+     0.7829999923706055,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "mid15__yard_m__body",
+    "mid15__yard_m__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 126580
+  },
+  "mid15__comic_g": {
+   "tris": 1712,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.48008397221565247,
+     -0.003000000026077032,
+     -0.5600000023841858
+    ],
+    [
+     0.48008397221565247,
+     0.7829999923706055,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "mid15__comic_g__body",
+    "mid15__comic_g__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 125648
+  },
+  "mid15__comic_r": {
+   "tris": 1712,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.48008397221565247,
+     -0.003000000026077032,
+     -0.5600000023841858
+    ],
+    [
+     0.48008397221565247,
+     0.7829999923706055,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "mid15__comic_r__body",
+    "mid15__comic_r__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 125648
   },
   "mid12__rasta": {
-   "tris": 1000,
+   "tris": 1592,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1250,10 +1658,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 68516
+   "bytes": 114696
   },
   "mid12__rasta_g": {
-   "tris": 1000,
+   "tris": 1592,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1274,10 +1682,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 68520
+   "bytes": 114700
   },
   "mid12__rasta_y": {
-   "tris": 1036,
+   "tris": 1628,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1298,10 +1706,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 71328
+   "bytes": 117508
   },
   "mid12__gold": {
-   "tris": 1048,
+   "tris": 1652,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1322,10 +1730,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 72260
+   "bytes": 119372
   },
   "mid12__amber": {
-   "tris": 1072,
+   "tris": 1676,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1346,10 +1754,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 74132
+   "bytes": 121248
   },
   "mid12__comic": {
-   "tris": 952,
+   "tris": 1604,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1370,10 +1778,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 64772
+   "bytes": 115632
   },
   "mid12__black": {
-   "tris": 1048,
+   "tris": 1628,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1396,10 +1804,10 @@
     "body",
     "glow"
    ],
-   "bytes": 74024
+   "bytes": 119272
   },
   "mid12__wood": {
-   "tris": 940,
+   "tris": 1520,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1420,10 +1828,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 63836
+   "bytes": 109076
   },
   "mid12__ice": {
-   "tris": 1024,
+   "tris": 1628,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1446,10 +1854,10 @@
     "body",
     "glow"
    ],
-   "bytes": 72144
+   "bytes": 119264
   },
   "mid12__mono": {
-   "tris": 940,
+   "tris": 1520,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1470,10 +1878,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 63836
+   "bytes": 109076
   },
   "mid12__yard_r": {
-   "tris": 1072,
+   "tris": 1652,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1494,10 +1902,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 74136
+   "bytes": 119376
   },
   "mid12__yard_g": {
-   "tris": 1072,
+   "tris": 1652,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1518,10 +1926,106 @@
    "materials": [
     "body"
    ],
-   "bytes": 74136
+   "bytes": 119376
+  },
+  "mid12__yard_k": {
+   "tris": 1568,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.45008397102355957,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.45008397102355957,
+     0.5830000042915344,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "mid12__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 112824
+  },
+  "mid12__yard_m": {
+   "tris": 1568,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.45008397102355957,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.45008397102355957,
+     0.5830000042915344,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "mid12__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 112824
+  },
+  "mid12__comic_g": {
+   "tris": 1604,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.45008397102355957,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.45008397102355957,
+     0.5830000042915344,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "mid12__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 115636
+  },
+  "mid12__comic_r": {
+   "tris": 1604,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.45008397102355957,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.45008397102355957,
+     0.5830000042915344,
+     0.03500000014901161
+    ]
+   ],
+   "nodes": [
+    "mid12__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 115636
   },
   "top12__rasta": {
-   "tris": 720,
+   "tris": 1076,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1542,10 +2046,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 52148
+   "bytes": 79916
   },
   "top12__rasta_g": {
-   "tris": 720,
+   "tris": 1076,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1566,10 +2070,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 52152
+   "bytes": 79920
   },
   "top12__rasta_y": {
-   "tris": 756,
+   "tris": 1112,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1590,10 +2094,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 54960
+   "bytes": 82728
   },
   "top12__gold": {
-   "tris": 768,
+   "tris": 1136,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1614,10 +2118,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 55888
+   "bytes": 84592
   },
   "top12__amber": {
-   "tris": 792,
+   "tris": 1160,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1638,10 +2142,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 57764
+   "bytes": 86468
   },
   "top12__comic": {
-   "tris": 672,
+   "tris": 1088,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1662,10 +2166,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 48404
+   "bytes": 80852
   },
   "top12__black": {
-   "tris": 768,
+   "tris": 1112,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1688,10 +2192,10 @@
     "body",
     "glow"
    ],
-   "bytes": 57652
+   "bytes": 84484
   },
   "top12__wood": {
-   "tris": 660,
+   "tris": 1004,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1712,10 +2216,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 47464
+   "bytes": 74296
   },
   "top12__ice": {
-   "tris": 744,
+   "tris": 1088,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1738,10 +2242,10 @@
     "body",
     "glow"
    ],
-   "bytes": 55772
+   "bytes": 82604
   },
   "top12__mono": {
-   "tris": 660,
+   "tris": 1004,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1762,10 +2266,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 47464
+   "bytes": 74296
   },
   "top12__yard_r": {
-   "tris": 792,
+   "tris": 1136,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1786,10 +2290,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 57764
+   "bytes": 84596
   },
   "top12__yard_g": {
-   "tris": 792,
+   "tris": 1136,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1810,10 +2314,106 @@
    "materials": [
     "body"
    ],
-   "bytes": 57764
+   "bytes": 84596
+  },
+  "top12__yard_k": {
+   "tris": 1052,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.4300839900970459,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.4300839900970459,
+     0.671999990940094,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "top12__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 78044
+  },
+  "top12__yard_m": {
+   "tris": 1052,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.4300839900970459,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.4300839900970459,
+     0.671999990940094,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "top12__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 78044
+  },
+  "top12__comic_g": {
+   "tris": 1052,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.4300839900970459,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.4300839900970459,
+     0.671999990940094,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "top12__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 78048
+  },
+  "top12__comic_r": {
+   "tris": 1052,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.4300839900970459,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.4300839900970459,
+     0.671999990940094,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "top12__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 78048
   },
   "line__rasta": {
-   "tris": 816,
+   "tris": 1372,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1834,10 +2434,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 59636
+   "bytes": 103004
   },
   "line__rasta_g": {
-   "tris": 816,
+   "tris": 1372,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1858,10 +2458,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 59640
+   "bytes": 103008
   },
   "line__rasta_y": {
-   "tris": 816,
+   "tris": 1372,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1882,10 +2482,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 59640
+   "bytes": 103008
   },
   "line__gold": {
-   "tris": 864,
+   "tris": 1456,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1906,10 +2506,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 63376
+   "bytes": 109552
   },
   "line__amber": {
-   "tris": 888,
+   "tris": 1480,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1930,10 +2530,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 65252
+   "bytes": 111428
   },
   "line__comic": {
-   "tris": 768,
+   "tris": 1360,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1954,10 +2554,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 55892
+   "bytes": 102068
   },
   "line__black": {
-   "tris": 828,
+   "tris": 1372,
    "color": true,
    "uv": false,
    "minmax": [
@@ -1980,10 +2580,10 @@
     "body",
     "glow"
    ],
-   "bytes": 62328
+   "bytes": 104764
   },
   "line__wood": {
-   "tris": 756,
+   "tris": 1300,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2004,10 +2604,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 54952
+   "bytes": 97384
   },
   "line__ice": {
-   "tris": 840,
+   "tris": 1408,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2030,10 +2630,10 @@
     "body",
     "glow"
    ],
-   "bytes": 63256
+   "bytes": 107564
   },
   "line__mono": {
-   "tris": 756,
+   "tris": 1300,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2054,10 +2654,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 54952
+   "bytes": 97384
   },
   "line__yard_r": {
-   "tris": 888,
+   "tris": 1432,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2078,10 +2678,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 65252
+   "bytes": 107684
   },
   "line__yard_g": {
-   "tris": 888,
+   "tris": 1432,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2102,10 +2702,106 @@
    "materials": [
     "body"
    ],
-   "bytes": 65252
+   "bytes": 107684
+  },
+  "line__yard_k": {
+   "tris": 1348,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5200839638710022,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.5200839638710022,
+     0.4230000078678131,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "line__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 101132
+  },
+  "line__yard_m": {
+   "tris": 1384,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5200839638710022,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.5200839638710022,
+     0.4230000078678131,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "line__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 103940
+  },
+  "line__comic_g": {
+   "tris": 1384,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5200839638710022,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.5200839638710022,
+     0.4230000078678131,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "line__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 103944
+  },
+  "line__comic_r": {
+   "tris": 1384,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5200839638710022,
+     -0.003000000026077032,
+     -0.5
+    ],
+    [
+     0.5200839638710022,
+     0.4230000078678131,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "line__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 103944
   },
   "horncab__rasta": {
-   "tris": 816,
+   "tris": 912,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2126,10 +2822,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 59656
+   "bytes": 67144
   },
   "horncab__rasta_g": {
-   "tris": 816,
+   "tris": 912,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2150,10 +2846,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 59660
+   "bytes": 67148
   },
   "horncab__rasta_y": {
-   "tris": 816,
+   "tris": 912,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2174,10 +2870,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 59660
+   "bytes": 67148
   },
   "horncab__gold": {
-   "tris": 864,
+   "tris": 972,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2198,10 +2894,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 63396
+   "bytes": 71820
   },
   "horncab__amber": {
-   "tris": 888,
+   "tris": 996,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2222,10 +2918,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 65272
+   "bytes": 73696
   },
   "horncab__comic": {
-   "tris": 768,
+   "tris": 888,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2246,10 +2942,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 55912
+   "bytes": 65272
   },
   "horncab__black": {
-   "tris": 828,
+   "tris": 912,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2272,10 +2968,10 @@
     "body",
     "glow"
    ],
-   "bytes": 62356
+   "bytes": 68908
   },
   "horncab__wood": {
-   "tris": 756,
+   "tris": 840,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2296,10 +2992,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 54972
+   "bytes": 61524
   },
   "horncab__ice": {
-   "tris": 840,
+   "tris": 924,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2322,10 +3018,10 @@
     "body",
     "glow"
    ],
-   "bytes": 63284
+   "bytes": 69836
   },
   "horncab__mono": {
-   "tris": 756,
+   "tris": 840,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2346,10 +3042,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 54972
+   "bytes": 61524
   },
   "horncab__yard_r": {
-   "tris": 888,
+   "tris": 972,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2370,10 +3066,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 65272
+   "bytes": 71824
   },
   "horncab__yard_g": {
-   "tris": 888,
+   "tris": 972,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2394,10 +3090,106 @@
    "materials": [
     "body"
    ],
+   "bytes": 71824
+  },
+  "horncab__yard_k": {
+   "tris": 888,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.4900839924812317,
+     -0.003000000026077032,
+     -0.5400000214576721
+    ],
+    [
+     0.4900839924812317,
+     0.503000020980835,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "horncab__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
    "bytes": 65272
   },
+  "horncab__yard_m": {
+   "tris": 924,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.4900839924812317,
+     -0.003000000026077032,
+     -0.5400000214576721
+    ],
+    [
+     0.4900839924812317,
+     0.503000020980835,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "horncab__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 68080
+  },
+  "horncab__comic_g": {
+   "tris": 912,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.4900839924812317,
+     -0.003000000026077032,
+     -0.5400000214576721
+    ],
+    [
+     0.4900839924812317,
+     0.503000020980835,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "horncab__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 67148
+  },
+  "horncab__comic_r": {
+   "tris": 912,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.4900839924812317,
+     -0.003000000026077032,
+     -0.5400000214576721
+    ],
+    [
+     0.4900839924812317,
+     0.503000020980835,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "horncab__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 67148
+  },
   "tweeter__rasta": {
-   "tris": 96,
+   "tris": 252,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2418,10 +3210,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8648
+   "bytes": 20820
   },
   "tweeter__rasta_g": {
-   "tris": 96,
+   "tris": 252,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2442,10 +3234,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8652
+   "bytes": 20824
   },
   "tweeter__rasta_y": {
-   "tris": 96,
+   "tris": 252,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2466,10 +3258,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8652
+   "bytes": 20824
   },
   "tweeter__gold": {
-   "tris": 144,
+   "tris": 360,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2490,10 +3282,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 12412
+   "bytes": 29264
   },
   "tweeter__amber": {
-   "tris": 168,
+   "tris": 408,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2514,10 +3306,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 14288
+   "bytes": 33012
   },
   "tweeter__comic": {
-   "tris": 48,
+   "tris": 240,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2538,10 +3330,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 4904
+   "bytes": 19884
   },
   "tweeter__black": {
-   "tris": 108,
+   "tris": 228,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2564,10 +3356,10 @@
     "body",
     "glow"
    ],
-   "bytes": 11340
+   "bytes": 20712
   },
   "tweeter__wood": {
-   "tris": 36,
+   "tris": 156,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2588,10 +3380,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 3960
+   "bytes": 13328
   },
   "tweeter__ice": {
-   "tris": 120,
+   "tris": 264,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2614,10 +3406,10 @@
     "body",
     "glow"
    ],
-   "bytes": 12272
+   "bytes": 23512
   },
   "tweeter__mono": {
-   "tris": 36,
+   "tris": 156,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2638,10 +3430,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 3960
+   "bytes": 13328
   },
   "tweeter__yard_r": {
-   "tris": 168,
+   "tris": 264,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2662,10 +3454,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 14292
+   "bytes": 21780
   },
   "tweeter__yard_g": {
-   "tris": 168,
+   "tris": 264,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2686,10 +3478,106 @@
    "materials": [
     "body"
    ],
-   "bytes": 14292
+   "bytes": 21780
+  },
+  "tweeter__yard_k": {
+   "tris": 180,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.38999998569488525,
+     0,
+     -0.2800000011920929
+    ],
+    [
+     0.38999998569488525,
+     0.23999999463558197,
+     0.00800000037997961
+    ]
+   ],
+   "nodes": [
+    "tweeter__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 15208
+  },
+  "tweeter__yard_m": {
+   "tris": 228,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.38999998569488525,
+     0,
+     -0.2800000011920929
+    ],
+    [
+     0.38999998569488525,
+     0.23999999463558197,
+     0.00800000037997961
+    ]
+   ],
+   "nodes": [
+    "tweeter__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 18952
+  },
+  "tweeter__comic_g": {
+   "tris": 264,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.38999998569488525,
+     0,
+     -0.2800000011920929
+    ],
+    [
+     0.38999998569488525,
+     0.23999999463558197,
+     0.00800000037997961
+    ]
+   ],
+   "nodes": [
+    "tweeter__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 21760
+  },
+  "tweeter__comic_r": {
+   "tris": 264,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.38999998569488525,
+     0,
+     -0.2800000011920929
+    ],
+    [
+     0.38999998569488525,
+     0.23999999463558197,
+     0.00800000037997961
+    ]
+   ],
+   "nodes": [
+    "tweeter__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 21760
   },
   "mid_narrow__rasta": {
-   "tris": 780,
+   "tris": 1088,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2710,10 +3598,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 56856
+   "bytes": 80880
   },
   "mid_narrow__rasta_g": {
-   "tris": 780,
+   "tris": 1088,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2734,10 +3622,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 56860
+   "bytes": 80884
   },
   "mid_narrow__rasta_y": {
-   "tris": 780,
+   "tris": 1088,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2758,10 +3646,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 56860
+   "bytes": 80884
   },
   "mid_narrow__gold": {
-   "tris": 828,
+   "tris": 1124,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2782,10 +3670,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 60596
+   "bytes": 83684
   },
   "mid_narrow__amber": {
-   "tris": 852,
+   "tris": 1148,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2806,10 +3694,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 62472
+   "bytes": 85560
   },
   "mid_narrow__comic": {
-   "tris": 732,
+   "tris": 1076,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2830,10 +3718,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 53112
+   "bytes": 79944
   },
   "mid_narrow__black": {
-   "tris": 792,
+   "tris": 1100,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2856,10 +3744,10 @@
     "body",
     "glow"
    ],
-   "bytes": 59564
+   "bytes": 83588
   },
   "mid_narrow__wood": {
-   "tris": 720,
+   "tris": 1028,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2880,10 +3768,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 52172
+   "bytes": 76196
   },
   "mid_narrow__ice": {
-   "tris": 804,
+   "tris": 1136,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2906,10 +3794,10 @@
     "body",
     "glow"
    ],
-   "bytes": 60492
+   "bytes": 86388
   },
   "mid_narrow__mono": {
-   "tris": 720,
+   "tris": 1028,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2930,10 +3818,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 52172
+   "bytes": 76196
   },
   "mid_narrow__yard_r": {
-   "tris": 852,
+   "tris": 1160,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2954,10 +3842,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 62472
+   "bytes": 86496
   },
   "mid_narrow__yard_g": {
-   "tris": 852,
+   "tris": 1160,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2978,10 +3866,882 @@
    "materials": [
     "body"
    ],
-   "bytes": 62472
+   "bytes": 86496
+  },
+  "mid_narrow__yard_k": {
+   "tris": 1076,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.3100839853286743,
+     -0.003000000026077032,
+     -0.46000000834465027
+    ],
+    [
+     0.3100839853286743,
+     0.7229999899864197,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "mid_narrow__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 79944
+  },
+  "mid_narrow__yard_m": {
+   "tris": 1112,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.3100839853286743,
+     -0.003000000026077032,
+     -0.46000000834465027
+    ],
+    [
+     0.3100839853286743,
+     0.7229999899864197,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "mid_narrow__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 82752
+  },
+  "mid_narrow__comic_g": {
+   "tris": 1100,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.3100839853286743,
+     -0.003000000026077032,
+     -0.46000000834465027
+    ],
+    [
+     0.3100839853286743,
+     0.7229999899864197,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "mid_narrow__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 81820
+  },
+  "mid_narrow__comic_r": {
+   "tris": 1100,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.3100839853286743,
+     -0.003000000026077032,
+     -0.46000000834465027
+    ],
+    [
+     0.3100839853286743,
+     0.7229999899864197,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "mid_narrow__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 81820
+  },
+  "tweeter_c__rasta": {
+   "tris": 900,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__rasta__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 71376
+  },
+  "tweeter_c__rasta_g": {
+   "tris": 900,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__rasta_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 71380
+  },
+  "tweeter_c__rasta_y": {
+   "tris": 900,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__rasta_y__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 71380
+  },
+  "tweeter_c__gold": {
+   "tris": 996,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     -0.03999999910593033,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01600000075995922
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__gold__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 78884
+  },
+  "tweeter_c__amber": {
+   "tris": 1044,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     -0.03999999910593033,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01600000075995922
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__amber__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 82628
+  },
+  "tweeter_c__comic": {
+   "tris": 864,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__comic__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 68568
+  },
+  "tweeter_c__black": {
+   "tris": 888,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.019999999552965164
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__black__body",
+    "tweeter_c__black__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 72212
+  },
+  "tweeter_c__wood": {
+   "tris": 816,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__wood__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 64824
+  },
+  "tweeter_c__ice": {
+   "tris": 924,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.019999999552965164
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__ice__body",
+    "tweeter_c__ice__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 75012
+  },
+  "tweeter_c__mono": {
+   "tris": 816,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__mono__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 64824
+  },
+  "tweeter_c__yard_r": {
+   "tris": 996,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     -0.03999999910593033,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01600000075995922
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__yard_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 78888
+  },
+  "tweeter_c__yard_g": {
+   "tris": 996,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     -0.03999999910593033,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01600000075995922
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__yard_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 78888
+  },
+  "tweeter_c__yard_k": {
+   "tris": 912,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 72316
+  },
+  "tweeter_c__yard_m": {
+   "tris": 948,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 75124
+  },
+  "tweeter_c__comic_g": {
+   "tris": 936,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 74188
+  },
+  "tweeter_c__comic_r": {
+   "tris": 936,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.33000001311302185,
+     0,
+     -0.25999999046325684
+    ],
+    [
+     0.33000001311302185,
+     0.2199999988079071,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_c__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 74188
+  },
+  "hornrow__rasta": {
+   "tris": 792,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__rasta__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 57784
+  },
+  "hornrow__rasta_g": {
+   "tris": 792,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__rasta_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 57788
+  },
+  "hornrow__rasta_y": {
+   "tris": 792,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__rasta_y__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 57788
+  },
+  "hornrow__gold": {
+   "tris": 900,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__gold__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 66208
+  },
+  "hornrow__amber": {
+   "tris": 948,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__amber__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 69952
+  },
+  "hornrow__comic": {
+   "tris": 792,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__comic__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 57784
+  },
+  "hornrow__black": {
+   "tris": 792,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__black__body",
+    "hornrow__black__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 59536
+  },
+  "hornrow__wood": {
+   "tris": 720,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__wood__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 52168
+  },
+  "hornrow__ice": {
+   "tris": 828,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__ice__body",
+    "hornrow__ice__glow"
+   ],
+   "materials": [
+    "body",
+    "glow"
+   ],
+   "bytes": 62336
+  },
+  "hornrow__mono": {
+   "tris": 720,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__mono__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 52168
+  },
+  "hornrow__yard_r": {
+   "tris": 876,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__yard_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 64340
+  },
+  "hornrow__yard_g": {
+   "tris": 876,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__yard_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 64340
+  },
+  "hornrow__yard_k": {
+   "tris": 792,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 57788
+  },
+  "hornrow__yard_m": {
+   "tris": 840,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 61532
+  },
+  "hornrow__comic_g": {
+   "tris": 744,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 54044
+  },
+  "hornrow__comic_r": {
+   "tris": 744,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.5400840044021606,
+     -0.003000000026077032,
+     -0.36000001430511475
+    ],
+    [
+     0.5400840044021606,
+     0.3230000138282776,
+     0.028999999165534973
+    ]
+   ],
+   "nodes": [
+    "hornrow__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 54044
   },
   "tweeter_r__rasta": {
-   "tris": 96,
+   "tris": 416,
    "color": true,
    "uv": false,
    "minmax": [
@@ -2993,7 +4753,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3002,10 +4762,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8652
+   "bytes": 33616
   },
   "tweeter_r__rasta_g": {
-   "tris": 96,
+   "tris": 416,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3017,7 +4777,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3026,10 +4786,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8656
+   "bytes": 33620
   },
   "tweeter_r__rasta_y": {
-   "tris": 96,
+   "tris": 416,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3041,7 +4801,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3050,10 +4810,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8656
+   "bytes": 33620
   },
   "tweeter_r__gold": {
-   "tris": 144,
+   "tris": 476,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3074,10 +4834,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 12396
+   "bytes": 38300
   },
   "tweeter_r__amber": {
-   "tris": 168,
+   "tris": 500,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3098,10 +4858,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 14272
+   "bytes": 40176
   },
   "tweeter_r__comic": {
-   "tris": 48,
+   "tris": 392,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3113,7 +4873,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3122,10 +4882,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 4904
+   "bytes": 31744
   },
   "tweeter_r__black": {
-   "tris": 108,
+   "tris": 416,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3148,10 +4908,10 @@
     "body",
     "glow"
    ],
-   "bytes": 11348
+   "bytes": 35388
   },
   "tweeter_r__wood": {
-   "tris": 36,
+   "tris": 344,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3163,7 +4923,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3172,10 +4932,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 3964
+   "bytes": 28000
   },
   "tweeter_r__ice": {
-   "tris": 120,
+   "tris": 452,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3198,10 +4958,10 @@
     "body",
     "glow"
    ],
-   "bytes": 12280
+   "bytes": 38188
   },
   "tweeter_r__mono": {
-   "tris": 36,
+   "tris": 344,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3213,7 +4973,7 @@
     [
      0.2199999988079071,
      0.3400000035762787,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3222,10 +4982,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 3964
+   "bytes": 28000
   },
   "tweeter_r__yard_r": {
-   "tris": 168,
+   "tris": 464,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3246,10 +5006,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 14272
+   "bytes": 37368
   },
   "tweeter_r__yard_g": {
-   "tris": 168,
+   "tris": 464,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3270,10 +5030,106 @@
    "materials": [
     "body"
    ],
-   "bytes": 14272
+   "bytes": 37368
+  },
+  "tweeter_r__yard_k": {
+   "tris": 380,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2199999988079071,
+     0,
+     -0.30000001192092896
+    ],
+    [
+     0.2199999988079071,
+     0.3400000035762787,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_r__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 30812
+  },
+  "tweeter_r__yard_m": {
+   "tris": 440,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2199999988079071,
+     0,
+     -0.30000001192092896
+    ],
+    [
+     0.2199999988079071,
+     0.3400000035762787,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_r__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 35496
+  },
+  "tweeter_r__comic_g": {
+   "tris": 416,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2199999988079071,
+     0,
+     -0.30000001192092896
+    ],
+    [
+     0.2199999988079071,
+     0.3400000035762787,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_r__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 33620
+  },
+  "tweeter_r__comic_r": {
+   "tris": 416,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2199999988079071,
+     0,
+     -0.30000001192092896
+    ],
+    [
+     0.2199999988079071,
+     0.3400000035762787,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "tweeter_r__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 33620
   },
   "bullet_cab__rasta": {
-   "tris": 96,
+   "tris": 652,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3285,7 +5141,7 @@
     [
      0.25,
      0.23999999463558197,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3294,10 +5150,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8628
+   "bytes": 52008
   },
   "bullet_cab__rasta_g": {
-   "tris": 96,
+   "tris": 652,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3309,7 +5165,7 @@
     [
      0.25,
      0.23999999463558197,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3318,10 +5174,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8632
+   "bytes": 52012
   },
   "bullet_cab__rasta_y": {
-   "tris": 96,
+   "tris": 652,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3333,7 +5189,7 @@
     [
      0.25,
      0.23999999463558197,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3342,10 +5198,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8632
+   "bytes": 52012
   },
   "bullet_cab__gold": {
-   "tris": 144,
+   "tris": 736,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3366,10 +5222,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 12392
+   "bytes": 58576
   },
   "bullet_cab__amber": {
-   "tris": 168,
+   "tris": 760,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3390,10 +5246,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 14264
+   "bytes": 60452
   },
   "bullet_cab__comic": {
-   "tris": 48,
+   "tris": 640,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3405,7 +5261,7 @@
     [
      0.25,
      0.23999999463558197,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3414,10 +5270,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 4880
+   "bytes": 51072
   },
   "bullet_cab__black": {
-   "tris": 108,
+   "tris": 652,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3440,10 +5296,10 @@
     "body",
     "glow"
    ],
-   "bytes": 11324
+   "bytes": 53780
   },
   "bullet_cab__wood": {
-   "tris": 36,
+   "tris": 580,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3455,7 +5311,7 @@
     [
      0.25,
      0.23999999463558197,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3464,10 +5320,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 3936
+   "bytes": 46388
   },
   "bullet_cab__ice": {
-   "tris": 120,
+   "tris": 688,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3490,10 +5346,10 @@
     "body",
     "glow"
    ],
-   "bytes": 12256
+   "bytes": 56580
   },
   "bullet_cab__mono": {
-   "tris": 36,
+   "tris": 580,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3505,7 +5361,7 @@
     [
      0.25,
      0.23999999463558197,
-     0.00800000037997961
+     0.01080000028014183
     ]
    ],
    "nodes": [
@@ -3514,10 +5370,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 3936
+   "bytes": 46388
   },
   "bullet_cab__yard_r": {
-   "tris": 168,
+   "tris": 712,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3538,10 +5394,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 14268
+   "bytes": 56708
   },
   "bullet_cab__yard_g": {
-   "tris": 168,
+   "tris": 712,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3562,10 +5418,106 @@
    "materials": [
     "body"
    ],
-   "bytes": 14268
+   "bytes": 56708
+  },
+  "bullet_cab__yard_k": {
+   "tris": 628,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.25,
+     0,
+     -0.30000001192092896
+    ],
+    [
+     0.25,
+     0.23999999463558197,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "bullet_cab__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 50136
+  },
+  "bullet_cab__yard_m": {
+   "tris": 688,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.25,
+     0,
+     -0.30000001192092896
+    ],
+    [
+     0.25,
+     0.23999999463558197,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "bullet_cab__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 54816
+  },
+  "bullet_cab__comic_g": {
+   "tris": 664,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.25,
+     0,
+     -0.30000001192092896
+    ],
+    [
+     0.25,
+     0.23999999463558197,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "bullet_cab__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 52948
+  },
+  "bullet_cab__comic_r": {
+   "tris": 664,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.25,
+     0,
+     -0.30000001192092896
+    ],
+    [
+     0.25,
+     0.23999999463558197,
+     0.01080000028014183
+    ]
+   ],
+   "nodes": [
+    "bullet_cab__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 52948
   },
   "hornbanner__rasta": {
-   "tris": 96,
+   "tris": 204,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3586,10 +5538,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8656
+   "bytes": 17080
   },
   "hornbanner__rasta_g": {
-   "tris": 96,
+   "tris": 204,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3610,10 +5562,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8660
+   "bytes": 17084
   },
   "hornbanner__rasta_y": {
-   "tris": 96,
+   "tris": 204,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3634,10 +5586,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 8660
+   "bytes": 17084
   },
   "hornbanner__gold": {
-   "tris": 144,
+   "tris": 252,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3658,10 +5610,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 12400
+   "bytes": 20824
   },
   "hornbanner__amber": {
-   "tris": 168,
+   "tris": 276,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3682,10 +5634,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 14272
+   "bytes": 22700
   },
   "hornbanner__comic": {
-   "tris": 48,
+   "tris": 168,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3706,10 +5658,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 4908
+   "bytes": 14272
   },
   "hornbanner__black": {
-   "tris": 108,
+   "tris": 192,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3732,10 +5684,10 @@
     "body",
     "glow"
    ],
-   "bytes": 11352
+   "bytes": 17916
   },
   "hornbanner__wood": {
-   "tris": 36,
+   "tris": 120,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3756,10 +5708,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 3964
+   "bytes": 10524
   },
   "hornbanner__ice": {
-   "tris": 120,
+   "tris": 228,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3782,10 +5734,10 @@
     "body",
     "glow"
    ],
-   "bytes": 12284
+   "bytes": 20716
   },
   "hornbanner__mono": {
-   "tris": 36,
+   "tris": 120,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3806,10 +5758,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 3964
+   "bytes": 10524
   },
   "hornbanner__yard_r": {
-   "tris": 168,
+   "tris": 252,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3830,10 +5782,10 @@
    "materials": [
     "body"
    ],
-   "bytes": 14276
+   "bytes": 20828
   },
   "hornbanner__yard_g": {
-   "tris": 168,
+   "tris": 252,
    "color": true,
    "uv": false,
    "minmax": [
@@ -3854,7 +5806,103 @@
    "materials": [
     "body"
    ],
+   "bytes": 20828
+  },
+  "hornbanner__yard_k": {
+   "tris": 168,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2800000011920929,
+     0,
+     -0.36000001430511475
+    ],
+    [
+     0.2800000011920929,
+     0.30000001192092896,
+     0.00800000037997961
+    ]
+   ],
+   "nodes": [
+    "hornbanner__yard_k__body"
+   ],
+   "materials": [
+    "body"
+   ],
    "bytes": 14276
+  },
+  "hornbanner__yard_m": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2800000011920929,
+     0,
+     -0.36000001430511475
+    ],
+    [
+     0.2800000011920929,
+     0.30000001192092896,
+     0.00800000037997961
+    ]
+   ],
+   "nodes": [
+    "hornbanner__yard_m__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 17084
+  },
+  "hornbanner__comic_g": {
+   "tris": 192,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2800000011920929,
+     0,
+     -0.36000001430511475
+    ],
+    [
+     0.2800000011920929,
+     0.30000001192092896,
+     0.00800000037997961
+    ]
+   ],
+   "nodes": [
+    "hornbanner__comic_g__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 16148
+  },
+  "hornbanner__comic_r": {
+   "tris": 192,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2800000011920929,
+     0,
+     -0.36000001430511475
+    ],
+    [
+     0.2800000011920929,
+     0.30000001192092896,
+     0.00800000037997961
+    ]
+   ],
+   "nodes": [
+    "hornbanner__comic_r__body"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 16148
   }
  },
  "drivers": {
@@ -3936,6 +5984,32 @@
    ],
    "bytes": 42916
   },
+  "driver18_fromscheme": {
+   "tris": 1316,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.23399999737739563,
+     -0.2304450124502182,
+     -0.08699999749660492
+    ],
+    [
+     0.23399999737739563,
+     0.2304450124502182,
+     0.03018895536661148
+    ]
+   ],
+   "nodes": [
+    "driver18_fromscheme__frame",
+    "driver18_fromscheme__cone",
+    "driver18_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 42952
+  },
   "driver15_gold": {
    "tris": 1184,
    "color": true,
@@ -4013,6 +6087,32 @@
     "body"
    ],
    "bytes": 39456
+  },
+  "driver15_fromscheme": {
+   "tris": 1184,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.1923999935388565,
+     -0.1923999935388565,
+     -0.07649999856948853
+    ],
+    [
+     0.1923999935388565,
+     0.1923999935388565,
+     0.026955364271998405
+    ]
+   ],
+   "nodes": [
+    "driver15_fromscheme__frame",
+    "driver15_fromscheme__cone",
+    "driver15_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 39492
   },
   "driver12_gold": {
    "tris": 1052,
@@ -4092,6 +6192,32 @@
    ],
    "bytes": 36004
   },
+  "driver12_fromscheme": {
+   "tris": 1052,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.15600000321865082,
+     -0.15208876132965088,
+     -0.06599999964237213
+    ],
+    [
+     0.15600000321865082,
+     0.15208876132965088,
+     0.024125970900058746
+    ]
+   ],
+   "nodes": [
+    "driver12_fromscheme__frame",
+    "driver12_fromscheme__cone",
+    "driver12_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 36040
+  },
   "driver10_gold": {
    "tris": 920,
    "color": true,
@@ -4170,6 +6296,32 @@
    ],
    "bytes": 32544
   },
+  "driver10_fromscheme": {
+   "tris": 920,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.12479999661445618,
+     -0.12479999661445618,
+     -0.05550000071525574
+    ],
+    [
+     0.12479999661445618,
+     0.12479999661445618,
+     0.021700777113437653
+    ]
+   ],
+   "nodes": [
+    "driver10_fromscheme__frame",
+    "driver10_fromscheme__cone",
+    "driver10_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 32580
+  },
   "bullet_gold": {
    "tris": 260,
    "color": true,
@@ -4219,6 +6371,31 @@
     "body"
    ],
    "bytes": 9812
+  },
+  "bullet_fromscheme": {
+   "tris": 260,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.08550000190734863,
+     -0.08131533116102219,
+     -0.05000000074505806
+    ],
+    [
+     0.08550000190734863,
+     0.08131533116102219,
+     0.012000000104308128
+    ]
+   ],
+   "nodes": [
+    "bullet_fromscheme__frame",
+    "bullet_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 9836
   },
   "horn_sm_red": {
    "tris": 204,
@@ -4345,6 +6522,31 @@
    ],
    "bytes": 14236
   },
+  "horn_sm_fromscheme": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.2199999988079071,
+     -0.07500000298023224,
+     -0.16599999368190765
+    ],
+    [
+     0.2199999988079071,
+     0.07500000298023224,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_sm_fromscheme__frame",
+    "horn_sm_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14260
+  },
   "horn_md_red": {
    "tris": 204,
    "color": true,
@@ -4469,6 +6671,31 @@
     "body"
    ],
    "bytes": 14240
+  },
+  "horn_md_fromscheme": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.20000000298023224,
+     -0.07750000059604645,
+     -0.20600000023841858
+    ],
+    [
+     0.20000000298023224,
+     0.07750000059604645,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_md_fromscheme__frame",
+    "horn_md_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14264
   },
   "horn_lg_red": {
    "tris": 204,
@@ -4595,6 +6822,31 @@
    ],
    "bytes": 14232
   },
+  "horn_lg_fromscheme": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.3499999940395355,
+     -0.15000000596046448,
+     -0.28600001335144043
+    ],
+    [
+     0.3499999940395355,
+     0.15000000596046448,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_lg_fromscheme__frame",
+    "horn_lg_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14256
+  },
   "horn_tweet_red": {
    "tris": 204,
    "color": true,
@@ -4720,6 +6972,31 @@
    ],
    "bytes": 14252
   },
+  "horn_tweet_fromscheme": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.07500000298023224,
+     -0.07500000298023224,
+     -0.11599999666213989
+    ],
+    [
+     0.07500000298023224,
+     0.07500000298023224,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_tweet_fromscheme__frame",
+    "horn_tweet_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14276
+  },
   "horn_round_red": {
    "tris": 356,
    "color": true,
@@ -4844,6 +7121,256 @@
     "body"
    ],
    "bytes": 12712
+  },
+  "horn_round_fromscheme": {
+   "tris": 356,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.16329999268054962,
+     -0.15920573472976685,
+     -0.15000000596046448
+    ],
+    [
+     0.16329999268054962,
+     0.15920573472976685,
+     0.024000000208616257
+    ]
+   ],
+   "nodes": [
+    "horn_round_fromscheme__frame",
+    "horn_round_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 12736
+  },
+  "capsule_gold": {
+   "tris": 312,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.11779999732971191,
+     -0.11779999732971191,
+     -0.05000000074505806
+    ],
+    [
+     0.11779999732971191,
+     0.11779999732971191,
+     0.012000000104308128
+    ]
+   ],
+   "nodes": [
+    "capsule_gold__frame",
+    "capsule_gold__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 11352
+  },
+  "capsule_dark": {
+   "tris": 312,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.11779999732971191,
+     -0.11779999732971191,
+     -0.05000000074505806
+    ],
+    [
+     0.11779999732971191,
+     0.11779999732971191,
+     0.012000000104308128
+    ]
+   ],
+   "nodes": [
+    "capsule_dark__frame",
+    "capsule_dark__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 11352
+  },
+  "capsule_fromscheme": {
+   "tris": 312,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.11779999732971191,
+     -0.11779999732971191,
+     -0.05000000074505806
+    ],
+    [
+     0.11779999732971191,
+     0.11779999732971191,
+     0.012000000104308128
+    ]
+   ],
+   "nodes": [
+    "capsule_fromscheme__frame",
+    "capsule_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 11376
+  },
+  "horn_cell_red": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.15000000596046448,
+     -0.12999999523162842,
+     -0.09600000083446503
+    ],
+    [
+     0.15000000596046448,
+     0.12999999523162842,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_cell_red__frame",
+    "horn_cell_red__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14240
+  },
+  "horn_cell_green": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.15000000596046448,
+     -0.12999999523162842,
+     -0.09600000083446503
+    ],
+    [
+     0.15000000596046448,
+     0.12999999523162842,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_cell_green__frame",
+    "horn_cell_green__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14248
+  },
+  "horn_cell_yellow": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.15000000596046448,
+     -0.12999999523162842,
+     -0.09600000083446503
+    ],
+    [
+     0.15000000596046448,
+     0.12999999523162842,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_cell_yellow__frame",
+    "horn_cell_yellow__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14252
+  },
+  "horn_cell_dark": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.15000000596046448,
+     -0.12999999523162842,
+     -0.09600000083446503
+    ],
+    [
+     0.15000000596046448,
+     0.12999999523162842,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_cell_dark__frame",
+    "horn_cell_dark__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14244
+  },
+  "horn_cell_gold": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.15000000596046448,
+     -0.12999999523162842,
+     -0.09600000083446503
+    ],
+    [
+     0.15000000596046448,
+     0.12999999523162842,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_cell_gold__frame",
+    "horn_cell_gold__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14244
+  },
+  "horn_cell_fromscheme": {
+   "tris": 204,
+   "color": true,
+   "uv": false,
+   "minmax": [
+    [
+     -0.15000000596046448,
+     -0.12999999523162842,
+     -0.09600000083446503
+    ],
+    [
+     0.15000000596046448,
+     0.12999999523162842,
+     0.03200000151991844
+    ]
+   ],
+   "nodes": [
+    "horn_cell_fromscheme__frame",
+    "horn_cell_fromscheme__cap"
+   ],
+   "materials": [
+    "body"
+   ],
+   "bytes": 14268
   }
  },
  "checks": [],

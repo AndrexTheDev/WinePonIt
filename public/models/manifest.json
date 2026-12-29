@@ -19,7 +19,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -136,6 +140,46 @@
      {
       "type": "driver18",
       "variant": "driver18_white",
+      "pos": [
+       0.0,
+       0.56
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
+       0.56
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       -0.06,
+       0.56
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "driver18",
+      "variant": "driver18_dark",
+      "pos": [
+       0.0,
+       0.56
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "driver18",
+      "variant": "driver18_dark",
       "pos": [
        0.0,
        0.56
@@ -171,7 +215,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -288,6 +336,46 @@
      {
       "type": "driver15",
       "variant": "driver15_white",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       -0.06,
+       0.4
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "driver15",
+      "variant": "driver15_dark",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "driver15",
+      "variant": "driver15_dark",
       "pos": [
        0.0,
        0.4
@@ -323,7 +411,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -440,6 +532,46 @@
      {
       "type": "driver18",
       "variant": "driver18_white",
+      "pos": [
+       0.0,
+       0.68
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
+       0.68
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       -0.06,
+       0.68
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "driver18",
+      "variant": "driver18_dark",
+      "pos": [
+       0.0,
+       0.68
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "driver18",
+      "variant": "driver18_dark",
       "pos": [
        0.0,
        0.68
@@ -475,7 +607,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -579,7 +715,7 @@
      },
      {
       "type": "bullet",
-      "variant": "bullet_dark",
+      "variant": "bullet_fromscheme",
       "pos": [
        0.3,
        0.63
@@ -688,6 +824,78 @@
      {
       "type": "bullet",
       "variant": "bullet_dark",
+      "pos": [
+       0.3,
+       0.63
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       -0.04,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.3,
+       0.63
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       -0.04,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.3,
+       0.63
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "driver15",
+      "variant": "driver15_dark",
+      "pos": [
+       -0.04,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       0.3,
+       0.63
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "driver15",
+      "variant": "driver15_dark",
+      "pos": [
+       -0.04,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
       "pos": [
        0.3,
        0.63
@@ -731,7 +939,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -835,7 +1047,7 @@
      },
      {
       "type": "bullet",
-      "variant": "bullet_dark",
+      "variant": "bullet_fromscheme",
       "pos": [
        0.29,
        0.48
@@ -949,6 +1161,78 @@
        0.48
       ]
      }
+    ],
+    "yard_k": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       -0.03,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.29,
+       0.48
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       -0.03,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.29,
+       0.48
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "driver12",
+      "variant": "driver12_dark",
+      "pos": [
+       -0.03,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       0.29,
+       0.48
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "driver12",
+      "variant": "driver12_dark",
+      "pos": [
+       -0.03,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       0.29,
+       0.48
+      ]
+     }
     ]
    },
    "drivers": [
@@ -987,7 +1271,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -1083,7 +1371,7 @@
     "comic": [
      {
       "type": "horn_md",
-      "variant": "horn_md_green",
+      "variant": "horn_md_fromscheme",
       "pos": [
        0.0,
        0.5
@@ -1173,7 +1461,7 @@
     "yard_r": [
      {
       "type": "horn_md",
-      "variant": "horn_md_red",
+      "variant": "horn_md_gold",
       "pos": [
        0.0,
        0.5
@@ -1191,7 +1479,7 @@
     "yard_g": [
      {
       "type": "horn_md",
-      "variant": "horn_md_green",
+      "variant": "horn_md_gold",
       "pos": [
        0.0,
        0.5
@@ -1200,6 +1488,78 @@
      {
       "type": "driver10",
       "variant": "driver10_white",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_dark",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_dark",
       "pos": [
        0.0,
        0.22
@@ -1243,7 +1603,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -1461,6 +1825,78 @@
        0.21
       ]
      }
+    ],
+    "yard_k": [
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "driver10",
+      "variant": "driver10_dark",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_dark",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "driver10",
+      "variant": "driver10_dark",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_dark",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
     ]
    },
    "drivers": [
@@ -1499,7 +1935,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -1555,7 +1995,7 @@
     "comic": [
      {
       "type": "horn_lg",
-      "variant": "horn_lg_green",
+      "variant": "horn_lg_fromscheme",
       "pos": [
        0.0,
        0.25
@@ -1605,7 +2045,7 @@
     "yard_r": [
      {
       "type": "horn_lg",
-      "variant": "horn_lg_red",
+      "variant": "horn_lg_gold",
       "pos": [
        0.0,
        0.25
@@ -1615,7 +2055,47 @@
     "yard_g": [
      {
       "type": "horn_lg",
-      "variant": "horn_lg_green",
+      "variant": "horn_lg_gold",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_dark",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_yellow",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_fromscheme",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_fromscheme",
       "pos": [
        0.0,
        0.25
@@ -1651,7 +2131,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -1827,7 +2311,7 @@
     "comic": [
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_green",
+      "variant": "horn_tweet_fromscheme",
       "pos": [
        -0.27,
        0.12
@@ -1835,7 +2319,7 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_green",
+      "variant": "horn_tweet_fromscheme",
       "pos": [
        -0.09,
        0.12
@@ -1843,7 +2327,7 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_green",
+      "variant": "horn_tweet_fromscheme",
       "pos": [
        0.09,
        0.12
@@ -1851,7 +2335,7 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_green",
+      "variant": "horn_tweet_fromscheme",
       "pos": [
        0.27,
        0.12
@@ -1997,7 +2481,7 @@
     "yard_r": [
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_red",
+      "variant": "horn_tweet_gold",
       "pos": [
        -0.27,
        0.12
@@ -2005,7 +2489,7 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_red",
+      "variant": "horn_tweet_gold",
       "pos": [
        -0.09,
        0.12
@@ -2013,7 +2497,7 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_red",
+      "variant": "horn_tweet_gold",
       "pos": [
        0.09,
        0.12
@@ -2021,7 +2505,7 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_red",
+      "variant": "horn_tweet_gold",
       "pos": [
        0.27,
        0.12
@@ -2031,7 +2515,7 @@
     "yard_g": [
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_green",
+      "variant": "horn_tweet_gold",
       "pos": [
        -0.27,
        0.12
@@ -2039,7 +2523,7 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_green",
+      "variant": "horn_tweet_gold",
       "pos": [
        -0.09,
        0.12
@@ -2047,7 +2531,7 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_green",
+      "variant": "horn_tweet_gold",
       "pos": [
        0.09,
        0.12
@@ -2055,7 +2539,143 @@
      },
      {
       "type": "horn_tweet",
-      "variant": "horn_tweet_green",
+      "variant": "horn_tweet_gold",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_dark",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_dark",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_dark",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_dark",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
       "pos": [
        0.27,
        0.12
@@ -2115,7 +2735,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -2237,6 +2861,46 @@
        0.5
       ]
      }
+    ],
+    "yard_k": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "driver12",
+      "variant": "driver12_dark",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "driver12",
+      "variant": "driver12_dark",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
     ]
    },
    "drivers": [
@@ -2246,6 +2910,942 @@
      "pos": [
       0.0,
       0.5
+     ]
+    }
+   ]
+  },
+  "tweeter_c": {
+   "w": 0.66,
+   "h": 0.22,
+   "d": 0.26,
+   "category": "top",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "amber",
+    "comic",
+    "black",
+    "wood",
+    "ice",
+    "mono",
+    "yard_r",
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
+   ],
+   "driversByScheme": {
+    "rasta": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "rasta_g": [
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "rasta_y": [
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "gold": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "amber": [
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "comic": [
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "black": [
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "wood": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "ice": [
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "mono": [
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "yard_r": [
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "yard_g": [
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_dark",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ]
+   },
+   "drivers": [
+    {
+     "type": "capsule",
+     "variant": "capsule_dark",
+     "pos": [
+      -0.2,
+      0.11
+     ]
+    },
+    {
+     "type": "capsule",
+     "variant": "capsule_dark",
+     "pos": [
+      0.0,
+      0.11
+     ]
+    },
+    {
+     "type": "capsule",
+     "variant": "capsule_dark",
+     "pos": [
+      0.2,
+      0.11
+     ]
+    }
+   ]
+  },
+  "hornrow": {
+   "w": 1.02,
+   "h": 0.32,
+   "d": 0.36,
+   "category": "top",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "amber",
+    "comic",
+    "black",
+    "wood",
+    "ice",
+    "mono",
+    "yard_r",
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
+   ],
+   "driversByScheme": {
+    "rasta": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_red",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_red",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_red",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "rasta_g": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_green",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_green",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_green",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "rasta_y": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "gold": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "amber": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "comic": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "black": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "wood": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "ice": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "mono": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "yard_r": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "yard_g": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_gold",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_dark",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ]
+   },
+   "drivers": [
+    {
+     "type": "horn_cell",
+     "variant": "horn_cell_dark",
+     "pos": [
+      -0.33,
+      0.16
+     ]
+    },
+    {
+     "type": "horn_cell",
+     "variant": "horn_cell_dark",
+     "pos": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "type": "horn_cell",
+     "variant": "horn_cell_dark",
+     "pos": [
+      0.33,
+      0.16
      ]
     }
    ]
@@ -2267,7 +3867,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -2373,7 +3977,7 @@
     "yard_r": [
      {
       "type": "horn_round",
-      "variant": "horn_round_red",
+      "variant": "horn_round_gold",
       "pos": [
        0.0,
        0.17
@@ -2383,7 +3987,47 @@
     "yard_g": [
      {
       "type": "horn_round",
+      "variant": "horn_round_gold",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "horn_round",
+      "variant": "horn_round_dark",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "horn_round",
+      "variant": "horn_round_yellow",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "horn_round",
       "variant": "horn_round_green",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "horn_round",
+      "variant": "horn_round_yellow",
       "pos": [
        0.0,
        0.17
@@ -2419,7 +4063,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -2515,7 +4163,7 @@
     "comic": [
      {
       "type": "bullet",
-      "variant": "bullet_dark",
+      "variant": "bullet_fromscheme",
       "pos": [
        -0.115,
        0.12
@@ -2523,7 +4171,7 @@
      },
      {
       "type": "bullet",
-      "variant": "bullet_dark",
+      "variant": "bullet_fromscheme",
       "pos": [
        0.115,
        0.12
@@ -2637,6 +4285,78 @@
        0.12
       ]
      }
+    ],
+    "yard_k": [
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
     ]
    },
    "drivers": [
@@ -2675,7 +4395,11 @@
     "ice",
     "mono",
     "yard_r",
-    "yard_g"
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "comic_g",
+    "comic_r"
    ],
    "driversByScheme": {
     "rasta": [
@@ -2731,7 +4455,7 @@
     "comic": [
      {
       "type": "horn_sm",
-      "variant": "horn_sm_green",
+      "variant": "horn_sm_fromscheme",
       "pos": [
        0.0,
        0.15
@@ -2781,7 +4505,7 @@
     "yard_r": [
      {
       "type": "horn_sm",
-      "variant": "horn_sm_red",
+      "variant": "horn_sm_gold",
       "pos": [
        0.0,
        0.15
@@ -2791,7 +4515,47 @@
     "yard_g": [
      {
       "type": "horn_sm",
-      "variant": "horn_sm_green",
+      "variant": "horn_sm_gold",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_dark",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_yellow",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_fromscheme",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_fromscheme",
       "pos": [
        0.0,
        0.15
@@ -2853,7 +4617,7 @@
    "accent": "#c98f1c"
   },
   "comic": {
-   "body": "black",
+   "body": "panel",
    "layout": "comic",
    "cap": "dark",
    "hornFrame": "green",
@@ -2896,7 +4660,7 @@
    "body": "red",
    "layout": "amber_red",
    "cap": "white",
-   "hornFrame": "red",
+   "hornFrame": "gold",
    "glow": null,
    "accent": "#b3261e"
   },
@@ -2904,9 +4668,41 @@
    "body": "green",
    "layout": "amber_green",
    "cap": "white",
-   "hornFrame": "green",
+   "hornFrame": "gold",
    "glow": null,
    "accent": "#2f7d3f"
+  },
+  "yard_k": {
+   "body": "black",
+   "layout": "amber_k",
+   "cap": "gold",
+   "hornFrame": "dark",
+   "glow": null,
+   "accent": "#e0a81e"
+  },
+  "yard_m": {
+   "body": "green",
+   "layout": "yard_m",
+   "cap": "gold",
+   "hornFrame": "yellow",
+   "glow": null,
+   "accent": "#2f7d3f"
+  },
+  "comic_g": {
+   "body": "gold",
+   "layout": "comic_g",
+   "cap": "dark",
+   "hornFrame": "green",
+   "glow": null,
+   "accent": "#f0c020"
+  },
+  "comic_r": {
+   "body": "red",
+   "layout": "comic_r",
+   "cap": "dark",
+   "hornFrame": "yellow",
+   "glow": null,
+   "accent": "#b3261e"
   }
  },
  "drivers": {
@@ -2925,6 +4721,11 @@
    "variant": "dark",
    "kind": "round"
   },
+  "driver18_fromscheme": {
+   "base": "driver18",
+   "variant": "fromscheme",
+   "kind": "round"
+  },
   "driver15_gold": {
    "base": "driver15",
    "variant": "gold",
@@ -2938,6 +4739,11 @@
   "driver15_dark": {
    "base": "driver15",
    "variant": "dark",
+   "kind": "round"
+  },
+  "driver15_fromscheme": {
+   "base": "driver15",
+   "variant": "fromscheme",
    "kind": "round"
   },
   "driver12_gold": {
@@ -2955,6 +4761,11 @@
    "variant": "dark",
    "kind": "round"
   },
+  "driver12_fromscheme": {
+   "base": "driver12",
+   "variant": "fromscheme",
+   "kind": "round"
+  },
   "driver10_gold": {
    "base": "driver10",
    "variant": "gold",
@@ -2970,6 +4781,11 @@
    "variant": "dark",
    "kind": "round"
   },
+  "driver10_fromscheme": {
+   "base": "driver10",
+   "variant": "fromscheme",
+   "kind": "round"
+  },
   "bullet_gold": {
    "base": "bullet",
    "variant": "gold",
@@ -2978,6 +4794,11 @@
   "bullet_dark": {
    "base": "bullet",
    "variant": "dark",
+   "kind": "bullet"
+  },
+  "bullet_fromscheme": {
+   "base": "bullet",
+   "variant": "fromscheme",
    "kind": "bullet"
   },
   "horn_sm_red": {
@@ -3005,6 +4826,11 @@
    "variant": "gold",
    "kind": "horn"
   },
+  "horn_sm_fromscheme": {
+   "base": "horn_sm",
+   "variant": "fromscheme",
+   "kind": "horn"
+  },
   "horn_md_red": {
    "base": "horn_md",
    "variant": "red",
@@ -3028,6 +4854,11 @@
   "horn_md_gold": {
    "base": "horn_md",
    "variant": "gold",
+   "kind": "horn"
+  },
+  "horn_md_fromscheme": {
+   "base": "horn_md",
+   "variant": "fromscheme",
    "kind": "horn"
   },
   "horn_lg_red": {
@@ -3055,6 +4886,11 @@
    "variant": "gold",
    "kind": "horn"
   },
+  "horn_lg_fromscheme": {
+   "base": "horn_lg",
+   "variant": "fromscheme",
+   "kind": "horn"
+  },
   "horn_tweet_red": {
    "base": "horn_tweet",
    "variant": "red",
@@ -3078,6 +4914,11 @@
   "horn_tweet_gold": {
    "base": "horn_tweet",
    "variant": "gold",
+   "kind": "horn"
+  },
+  "horn_tweet_fromscheme": {
+   "base": "horn_tweet",
+   "variant": "fromscheme",
    "kind": "horn"
   },
   "horn_round_red": {
@@ -3104,6 +4945,56 @@
    "base": "horn_round",
    "variant": "dark",
    "kind": "roundhorn"
+  },
+  "horn_round_fromscheme": {
+   "base": "horn_round",
+   "variant": "fromscheme",
+   "kind": "roundhorn"
+  },
+  "capsule_gold": {
+   "base": "capsule",
+   "variant": "gold",
+   "kind": "bullet"
+  },
+  "capsule_dark": {
+   "base": "capsule",
+   "variant": "dark",
+   "kind": "bullet"
+  },
+  "capsule_fromscheme": {
+   "base": "capsule",
+   "variant": "fromscheme",
+   "kind": "bullet"
+  },
+  "horn_cell_red": {
+   "base": "horn_cell",
+   "variant": "red",
+   "kind": "horn"
+  },
+  "horn_cell_green": {
+   "base": "horn_cell",
+   "variant": "green",
+   "kind": "horn"
+  },
+  "horn_cell_yellow": {
+   "base": "horn_cell",
+   "variant": "yellow",
+   "kind": "horn"
+  },
+  "horn_cell_dark": {
+   "base": "horn_cell",
+   "variant": "dark",
+   "kind": "horn"
+  },
+  "horn_cell_gold": {
+   "base": "horn_cell",
+   "variant": "gold",
+   "kind": "horn"
+  },
+  "horn_cell_fromscheme": {
+   "base": "horn_cell",
+   "variant": "fromscheme",
+   "kind": "horn"
   }
  },
  "stacks": {
@@ -3118,7 +5009,8 @@
        "x": 0,
        "w": 1.16,
        "h": 0.94,
-       "d": 0.8
+       "d": 0.8,
+       "scheme": "rasta"
       }
      ]
     },
@@ -3131,7 +5023,8 @@
        "x": 0,
        "w": 0.96,
        "h": 0.74,
-       "d": 0.62
+       "d": 0.62,
+       "scheme": "gold"
       }
      ]
     },
@@ -3144,7 +5037,8 @@
        "x": 0,
        "w": 0.9,
        "h": 0.78,
-       "d": 0.56
+       "d": 0.56,
+       "scheme": "yard_m"
       }
      ]
     },
@@ -3157,7 +5051,8 @@
        "x": 0,
        "w": 0.8,
        "h": 0.64,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     },
@@ -3170,7 +5065,8 @@
        "x": 0,
        "w": 0.92,
        "h": 0.5,
-       "d": 0.54
+       "d": 0.54,
+       "scheme": "black"
       }
      ]
     },
@@ -3183,7 +5079,8 @@
        "x": 0,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "black"
       }
      ]
     }
@@ -3201,7 +5098,8 @@
        "x": 0,
        "w": 1.16,
        "h": 0.94,
-       "d": 0.8
+       "d": 0.8,
+       "scheme": "rasta"
       }
      ]
     },
@@ -3214,7 +5112,8 @@
        "x": 0,
        "w": 1.1,
        "h": 0.98,
-       "d": 0.86
+       "d": 0.86,
+       "scheme": "yard_k"
       }
      ]
     },
@@ -3227,7 +5126,8 @@
        "x": 0,
        "w": 0.96,
        "h": 0.74,
-       "d": 0.62
+       "d": 0.62,
+       "scheme": "gold"
       }
      ]
     },
@@ -3240,7 +5140,8 @@
        "x": 0,
        "w": 0.9,
        "h": 0.78,
-       "d": 0.56
+       "d": 0.56,
+       "scheme": "yard_m"
       }
      ]
     },
@@ -3253,7 +5154,8 @@
        "x": 0,
        "w": 0.8,
        "h": 0.64,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     },
@@ -3266,7 +5168,8 @@
        "x": 0,
        "w": 0.92,
        "h": 0.5,
-       "d": 0.54
+       "d": 0.54,
+       "scheme": "black"
       }
      ]
     }
@@ -3284,7 +5187,8 @@
        "x": 0,
        "w": 1.16,
        "h": 0.94,
-       "d": 0.8
+       "d": 0.8,
+       "scheme": "rasta_g"
       }
      ]
     },
@@ -3297,7 +5201,8 @@
        "x": 0,
        "w": 1.16,
        "h": 0.94,
-       "d": 0.8
+       "d": 0.8,
+       "scheme": "rasta_g"
       }
      ]
     },
@@ -3310,7 +5215,8 @@
        "x": 0,
        "w": 0.98,
        "h": 0.42,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     },
@@ -3323,7 +5229,8 @@
        "x": 0,
        "w": 0.98,
        "h": 0.42,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     },
@@ -3336,7 +5243,8 @@
        "x": 0,
        "w": 0.98,
        "h": 0.42,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     },
@@ -3349,7 +5257,8 @@
        "x": 0,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "black"
       }
      ]
     }
@@ -3367,7 +5276,8 @@
        "x": 0,
        "w": 1.16,
        "h": 0.94,
-       "d": 0.8
+       "d": 0.8,
+       "scheme": "rasta"
       }
      ]
     },
@@ -3380,7 +5290,8 @@
        "x": 0,
        "w": 0.9,
        "h": 0.78,
-       "d": 0.56
+       "d": 0.56,
+       "scheme": "yard_m"
       }
      ]
     },
@@ -3393,14 +5304,16 @@
        "x": -0.44,
        "w": 0.84,
        "h": 0.58,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "yard_m"
       },
       {
        "kind": "mid12",
        "x": 0.44,
        "w": 0.84,
        "h": 0.58,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "yard_m"
       }
      ]
     },
@@ -3413,7 +5326,8 @@
        "x": 0,
        "w": 0.8,
        "h": 0.64,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     },
@@ -3426,7 +5340,8 @@
        "x": 0,
        "w": 0.92,
        "h": 0.5,
-       "d": 0.54
+       "d": 0.54,
+       "scheme": "black"
       }
      ]
     },
@@ -3439,7 +5354,8 @@
        "x": 0,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "black"
       }
      ]
     }
@@ -3457,7 +5373,8 @@
        "x": 0,
        "w": 1.16,
        "h": 0.94,
-       "d": 0.8
+       "d": 0.8,
+       "scheme": "rasta"
       }
      ]
     },
@@ -3470,7 +5387,8 @@
        "x": 0,
        "w": 0.96,
        "h": 0.74,
-       "d": 0.62
+       "d": 0.62,
+       "scheme": "gold"
       }
      ]
     },
@@ -3483,7 +5401,8 @@
        "x": 0,
        "w": 0.84,
        "h": 0.58,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "yard_m"
       }
      ]
     },
@@ -3496,7 +5415,8 @@
        "x": 0,
        "w": 0.8,
        "h": 0.64,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     }
@@ -3514,7 +5434,8 @@
        "x": 0,
        "w": 0.96,
        "h": 0.74,
-       "d": 0.62
+       "d": 0.62,
+       "scheme": "gold"
       }
      ]
     },
@@ -3527,7 +5448,8 @@
        "x": 0,
        "w": 0.8,
        "h": 0.64,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     }
@@ -3545,7 +5467,8 @@
        "x": 0,
        "w": 1.1,
        "h": 0.98,
-       "d": 0.86
+       "d": 0.86,
+       "scheme": "yard_k"
       }
      ]
     },
@@ -3558,7 +5481,8 @@
        "x": 0,
        "w": 0.9,
        "h": 0.78,
-       "d": 0.56
+       "d": 0.56,
+       "scheme": "yard_m"
       }
      ]
     },
@@ -3571,7 +5495,8 @@
        "x": 0,
        "w": 0.8,
        "h": 0.64,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "black"
       }
      ]
     },
@@ -3584,7 +5509,8 @@
        "x": 0,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "black"
       }
      ]
     }
@@ -3602,7 +5528,8 @@
        "x": 0,
        "w": 1.16,
        "h": 0.94,
-       "d": 0.8
+       "d": 0.8,
+       "scheme": "rasta"
       }
      ]
     },
@@ -3615,7 +5542,8 @@
        "x": 0,
        "w": 0.9,
        "h": 0.78,
-       "d": 0.56
+       "d": 0.56,
+       "scheme": "yard_m"
       }
      ]
     },
@@ -3628,14 +5556,16 @@
        "x": -0.45,
        "w": 0.84,
        "h": 0.58,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "yard_m"
       },
       {
        "kind": "mid12",
        "x": 0.45,
        "w": 0.84,
        "h": 0.58,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "yard_m"
       }
      ]
     },
@@ -3648,14 +5578,16 @@
        "x": 0.27,
        "w": 0.44,
        "h": 0.34,
-       "d": 0.3
+       "d": 0.3,
+       "scheme": "yard_g"
       },
       {
        "kind": "bullet_cab",
        "x": -0.27,
        "w": 0.5,
        "h": 0.24,
-       "d": 0.3
+       "d": 0.3,
+       "scheme": "black"
       }
      ]
     },
@@ -3668,14 +5600,16 @@
        "x": 0.27,
        "w": 0.44,
        "h": 0.34,
-       "d": 0.3
+       "d": 0.3,
+       "scheme": "yard_g"
       },
       {
        "kind": "hornbanner",
        "x": -0.27,
        "w": 0.56,
        "h": 0.3,
-       "d": 0.36
+       "d": 0.36,
+       "scheme": "comic_r"
       }
      ]
     },
@@ -3688,7 +5622,8 @@
        "x": 0,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "black"
       }
      ]
     }
@@ -3703,17 +5638,19 @@
      "items": [
       {
        "kind": "scoop",
-       "x": -0.6,
+       "x": -0.62,
        "w": 1.1,
        "h": 0.98,
-       "d": 0.86
+       "d": 0.86,
+       "scheme": "yard_k"
       },
       {
        "kind": "scoop",
-       "x": 0.6,
+       "x": 0.62,
        "w": 1.1,
        "h": 0.98,
-       "d": 0.86
+       "d": 0.86,
+       "scheme": "yard_k"
       }
      ]
     },
@@ -3726,73 +5663,81 @@
        "x": -0.87,
        "w": 0.56,
        "h": 0.72,
-       "d": 0.46
+       "d": 0.46,
+       "scheme": "yard_m"
       },
       {
        "kind": "mid_narrow",
        "x": -0.29,
        "w": 0.56,
        "h": 0.72,
-       "d": 0.46
+       "d": 0.46,
+       "scheme": "yard_m"
       },
       {
        "kind": "mid_narrow",
        "x": 0.29,
        "w": 0.56,
        "h": 0.72,
-       "d": 0.46
+       "d": 0.46,
+       "scheme": "yard_m"
       },
       {
        "kind": "mid_narrow",
        "x": 0.87,
        "w": 0.56,
        "h": 0.72,
-       "d": 0.46
+       "d": 0.46,
+       "scheme": "yard_m"
       }
      ]
     },
     {
      "z": 1.7,
-     "h": 0.5,
+     "h": 0.32,
      "items": [
       {
-       "kind": "horncab",
-       "x": -0.48,
-       "w": 0.92,
-       "h": 0.5,
-       "d": 0.54
+       "kind": "hornrow",
+       "x": -0.52,
+       "w": 1.02,
+       "h": 0.32,
+       "d": 0.36,
+       "scheme": "comic_g"
       },
       {
-       "kind": "horncab",
-       "x": 0.48,
-       "w": 0.92,
-       "h": 0.5,
-       "d": 0.54
+       "kind": "hornrow",
+       "x": 0.52,
+       "w": 1.02,
+       "h": 0.32,
+       "d": 0.36,
+       "scheme": "comic_g"
       }
      ]
     },
     {
-     "z": 2.2,
+     "z": 2.02,
      "h": 0.24,
      "items": [
       {
        "kind": "tweeter",
-       "x": -0.4,
+       "x": -0.42,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "comic_r"
       },
       {
        "kind": "tweeter",
-       "x": 0.4,
+       "x": 0.42,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "comic_r"
       }
      ]
     },
     {
-     "z": 2.44,
+     "z": 2.26,
      "h": 0.24,
      "items": [
       {
@@ -3800,12 +5745,13 @@
        "x": 0,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "comic_r"
       }
      ]
     }
    ],
-   "height": 2.68
+   "height": 2.5
   },
   "wall": {
    "levels": [
@@ -3818,14 +5764,16 @@
        "x": -0.52,
        "w": 0.96,
        "h": 0.74,
-       "d": 0.62
+       "d": 0.62,
+       "scheme": "comic_g"
       },
       {
        "kind": "kick15",
        "x": 0.52,
        "w": 0.96,
        "h": 0.74,
-       "d": 0.62
+       "d": 0.62,
+       "scheme": "comic_g"
       }
      ]
     },
@@ -3838,54 +5786,60 @@
        "x": -0.44,
        "w": 0.8,
        "h": 0.64,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "comic_r"
       },
       {
        "kind": "top12",
        "x": 0.44,
        "w": 0.8,
        "h": 0.64,
-       "d": 0.5
+       "d": 0.5,
+       "scheme": "comic_r"
       }
      ]
     },
     {
      "z": 1.38,
-     "h": 0.42,
+     "h": 0.5,
      "items": [
       {
-       "kind": "line",
-       "x": -0.52,
-       "w": 0.98,
-       "h": 0.42,
-       "d": 0.5
+       "kind": "horncab",
+       "x": -0.5,
+       "w": 0.92,
+       "h": 0.5,
+       "d": 0.54,
+       "scheme": "comic_g"
       },
       {
-       "kind": "line",
-       "x": 0.52,
-       "w": 0.98,
-       "h": 0.42,
-       "d": 0.5
+       "kind": "horncab",
+       "x": 0.5,
+       "w": 0.92,
+       "h": 0.5,
+       "d": 0.54,
+       "scheme": "comic_g"
       }
      ]
     },
     {
-     "z": 1.8,
-     "h": 0.3,
+     "z": 1.88,
+     "h": 0.22,
      "items": [
       {
-       "kind": "hornbanner",
-       "x": -0.3,
-       "w": 0.56,
-       "h": 0.3,
-       "d": 0.36
+       "kind": "tweeter_c",
+       "x": -0.36,
+       "w": 0.66,
+       "h": 0.22,
+       "d": 0.26,
+       "scheme": "comic_g"
       },
       {
-       "kind": "hornbanner",
-       "x": 0.3,
-       "w": 0.56,
-       "h": 0.3,
-       "d": 0.36
+       "kind": "tweeter_c",
+       "x": 0.36,
+       "w": 0.66,
+       "h": 0.22,
+       "d": 0.26,
+       "scheme": "comic_g"
       }
      ]
     },
@@ -3898,14 +5852,16 @@
        "x": -0.42,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "comic_g"
       },
       {
        "kind": "tweeter",
        "x": 0.42,
        "w": 0.78,
        "h": 0.24,
-       "d": 0.28
+       "d": 0.28,
+       "scheme": "comic_g"
       }
      ]
     }
@@ -3916,628 +5872,964 @@
  "stats": {
   "cabinets": {
    "sub18__rasta": {
-    "tris": 1466,
-    "bytes": 94240
+    "tris": 1902,
+    "bytes": 126240
    },
    "sub18__rasta_g": {
-    "tris": 1466,
-    "bytes": 94248
+    "tris": 1902,
+    "bytes": 126248
    },
    "sub18__rasta_y": {
-    "tris": 1466,
-    "bytes": 94248
+    "tris": 1902,
+    "bytes": 126248
    },
    "sub18__gold": {
-    "tris": 1514,
-    "bytes": 97980
+    "tris": 1974,
+    "bytes": 131852
    },
    "sub18__amber": {
-    "tris": 1538,
-    "bytes": 99856
+    "tris": 1998,
+    "bytes": 133728
    },
    "sub18__comic": {
-    "tris": 1418,
-    "bytes": 90496
+    "tris": 1890,
+    "bytes": 125304
    },
    "sub18__black": {
-    "tris": 1430,
-    "bytes": 91624
+    "tris": 1866,
+    "bytes": 123624
    },
    "sub18__wood": {
-    "tris": 1406,
-    "bytes": 89556
+    "tris": 1842,
+    "bytes": 121556
    },
    "sub18__ice": {
-    "tris": 1442,
-    "bytes": 92552
+    "tris": 1878,
+    "bytes": 124552
    },
    "sub18__mono": {
-    "tris": 1406,
-    "bytes": 89556
+    "tris": 1842,
+    "bytes": 121556
    },
    "sub18__yard_r": {
-    "tris": 1538,
-    "bytes": 99860
+    "tris": 1974,
+    "bytes": 131860
    },
    "sub18__yard_g": {
-    "tris": 1538,
-    "bytes": 99860
+    "tris": 1974,
+    "bytes": 131860
+   },
+   "sub18__yard_k": {
+    "tris": 1890,
+    "bytes": 125308
+   },
+   "sub18__yard_m": {
+    "tris": 1890,
+    "bytes": 125308
+   },
+   "sub18__comic_g": {
+    "tris": 1914,
+    "bytes": 127184
+   },
+   "sub18__comic_r": {
+    "tris": 1914,
+    "bytes": 127184
    },
    "kick15__rasta": {
-    "tris": 1584,
-    "bytes": 96500
+    "tris": 2020,
+    "bytes": 128500
    },
    "kick15__rasta_g": {
-    "tris": 1584,
-    "bytes": 96508
+    "tris": 2020,
+    "bytes": 128508
    },
    "kick15__rasta_y": {
-    "tris": 1584,
-    "bytes": 96508
+    "tris": 2020,
+    "bytes": 128508
    },
    "kick15__gold": {
-    "tris": 1632,
-    "bytes": 100240
+    "tris": 2092,
+    "bytes": 134112
    },
    "kick15__amber": {
-    "tris": 1656,
-    "bytes": 102116
+    "tris": 2116,
+    "bytes": 135988
    },
    "kick15__comic": {
-    "tris": 1536,
-    "bytes": 92756
+    "tris": 2008,
+    "bytes": 127564
    },
    "kick15__black": {
-    "tris": 1548,
-    "bytes": 93888
+    "tris": 1984,
+    "bytes": 125888
    },
    "kick15__wood": {
-    "tris": 1524,
-    "bytes": 91816
+    "tris": 1960,
+    "bytes": 123816
    },
    "kick15__ice": {
-    "tris": 1560,
-    "bytes": 94816
+    "tris": 1996,
+    "bytes": 126816
    },
    "kick15__mono": {
-    "tris": 1524,
-    "bytes": 91816
+    "tris": 1960,
+    "bytes": 123816
    },
    "kick15__yard_r": {
-    "tris": 1656,
-    "bytes": 102120
+    "tris": 2092,
+    "bytes": 134120
    },
    "kick15__yard_g": {
-    "tris": 1656,
-    "bytes": 102120
+    "tris": 2092,
+    "bytes": 134120
+   },
+   "kick15__yard_k": {
+    "tris": 2008,
+    "bytes": 127568
+   },
+   "kick15__yard_m": {
+    "tris": 2008,
+    "bytes": 127568
+   },
+   "kick15__comic_g": {
+    "tris": 2032,
+    "bytes": 129444
+   },
+   "kick15__comic_r": {
+    "tris": 2032,
+    "bytes": 129444
    },
    "scoop__rasta": {
-    "tris": 1888,
-    "bytes": 120516
+    "tris": 2336,
+    "bytes": 153444
    },
    "scoop__rasta_g": {
-    "tris": 1888,
-    "bytes": 120520
+    "tris": 2336,
+    "bytes": 153448
    },
    "scoop__rasta_y": {
-    "tris": 1888,
-    "bytes": 120520
+    "tris": 2336,
+    "bytes": 153448
    },
    "scoop__gold": {
-    "tris": 1936,
-    "bytes": 124256
+    "tris": 2384,
+    "bytes": 157184
    },
    "scoop__amber": {
-    "tris": 1960,
-    "bytes": 126132
+    "tris": 2408,
+    "bytes": 159060
    },
    "scoop__comic": {
-    "tris": 1840,
-    "bytes": 116772
+    "tris": 2312,
+    "bytes": 151572
    },
    "scoop__black": {
-    "tris": 1900,
-    "bytes": 123216
+    "tris": 2336,
+    "bytes": 155208
    },
    "scoop__wood": {
-    "tris": 1828,
-    "bytes": 115832
+    "tris": 2264,
+    "bytes": 147824
    },
    "scoop__ice": {
-    "tris": 1912,
-    "bytes": 124144
+    "tris": 2348,
+    "bytes": 156136
    },
    "scoop__mono": {
-    "tris": 1828,
-    "bytes": 115832
+    "tris": 2264,
+    "bytes": 147824
    },
    "scoop__yard_r": {
-    "tris": 1960,
-    "bytes": 126132
+    "tris": 2396,
+    "bytes": 158124
    },
    "scoop__yard_g": {
-    "tris": 1960,
-    "bytes": 126132
+    "tris": 2396,
+    "bytes": 158124
+   },
+   "scoop__yard_k": {
+    "tris": 2312,
+    "bytes": 151572
+   },
+   "scoop__yard_m": {
+    "tris": 2312,
+    "bytes": 151572
+   },
+   "scoop__comic_g": {
+    "tris": 2336,
+    "bytes": 153448
+   },
+   "scoop__comic_r": {
+    "tris": 2336,
+    "bytes": 153448
    },
    "mid15__rasta": {
-    "tris": 1120,
-    "bytes": 79460
+    "tris": 1724,
+    "bytes": 126580
    },
    "mid15__rasta_g": {
-    "tris": 1120,
-    "bytes": 79468
+    "tris": 1724,
+    "bytes": 126588
    },
    "mid15__rasta_y": {
-    "tris": 1156,
-    "bytes": 82276
+    "tris": 1760,
+    "bytes": 129396
    },
    "mid15__gold": {
-    "tris": 1168,
-    "bytes": 83200
+    "tris": 1772,
+    "bytes": 130320
    },
    "mid15__amber": {
-    "tris": 1192,
-    "bytes": 85076
+    "tris": 1796,
+    "bytes": 132196
    },
    "mid15__comic": {
-    "tris": 1072,
-    "bytes": 75716
+    "tris": 1736,
+    "bytes": 127516
    },
    "mid15__black": {
-    "tris": 1120,
-    "bytes": 79652
+    "tris": 1700,
+    "bytes": 124900
    },
    "mid15__wood": {
-    "tris": 1060,
-    "bytes": 74776
+    "tris": 1640,
+    "bytes": 120020
    },
    "mid15__ice": {
-    "tris": 1096,
-    "bytes": 77772
+    "tris": 1700,
+    "bytes": 124892
    },
    "mid15__mono": {
-    "tris": 1060,
-    "bytes": 74776
+    "tris": 1640,
+    "bytes": 120020
    },
    "mid15__yard_r": {
-    "tris": 1192,
-    "bytes": 85080
+    "tris": 1772,
+    "bytes": 130328
    },
    "mid15__yard_g": {
-    "tris": 1192,
-    "bytes": 85080
+    "tris": 1772,
+    "bytes": 130328
+   },
+   "mid15__yard_k": {
+    "tris": 1688,
+    "bytes": 123772
+   },
+   "mid15__yard_m": {
+    "tris": 1724,
+    "bytes": 126580
+   },
+   "mid15__comic_g": {
+    "tris": 1712,
+    "bytes": 125648
+   },
+   "mid15__comic_r": {
+    "tris": 1712,
+    "bytes": 125648
    },
    "mid12__rasta": {
-    "tris": 1000,
-    "bytes": 68516
+    "tris": 1592,
+    "bytes": 114696
    },
    "mid12__rasta_g": {
-    "tris": 1000,
-    "bytes": 68520
+    "tris": 1592,
+    "bytes": 114700
    },
    "mid12__rasta_y": {
-    "tris": 1036,
-    "bytes": 71328
+    "tris": 1628,
+    "bytes": 117508
    },
    "mid12__gold": {
-    "tris": 1048,
-    "bytes": 72260
+    "tris": 1652,
+    "bytes": 119372
    },
    "mid12__amber": {
-    "tris": 1072,
-    "bytes": 74132
+    "tris": 1676,
+    "bytes": 121248
    },
    "mid12__comic": {
-    "tris": 952,
-    "bytes": 64772
+    "tris": 1604,
+    "bytes": 115632
    },
    "mid12__black": {
-    "tris": 1048,
-    "bytes": 74024
+    "tris": 1628,
+    "bytes": 119272
    },
    "mid12__wood": {
-    "tris": 940,
-    "bytes": 63836
+    "tris": 1520,
+    "bytes": 109076
    },
    "mid12__ice": {
-    "tris": 1024,
-    "bytes": 72144
+    "tris": 1628,
+    "bytes": 119264
    },
    "mid12__mono": {
-    "tris": 940,
-    "bytes": 63836
+    "tris": 1520,
+    "bytes": 109076
    },
    "mid12__yard_r": {
-    "tris": 1072,
-    "bytes": 74136
+    "tris": 1652,
+    "bytes": 119376
    },
    "mid12__yard_g": {
-    "tris": 1072,
-    "bytes": 74136
+    "tris": 1652,
+    "bytes": 119376
+   },
+   "mid12__yard_k": {
+    "tris": 1568,
+    "bytes": 112824
+   },
+   "mid12__yard_m": {
+    "tris": 1568,
+    "bytes": 112824
+   },
+   "mid12__comic_g": {
+    "tris": 1604,
+    "bytes": 115636
+   },
+   "mid12__comic_r": {
+    "tris": 1604,
+    "bytes": 115636
    },
    "top12__rasta": {
-    "tris": 720,
-    "bytes": 52148
+    "tris": 1076,
+    "bytes": 79916
    },
    "top12__rasta_g": {
-    "tris": 720,
-    "bytes": 52152
+    "tris": 1076,
+    "bytes": 79920
    },
    "top12__rasta_y": {
-    "tris": 756,
-    "bytes": 54960
+    "tris": 1112,
+    "bytes": 82728
    },
    "top12__gold": {
-    "tris": 768,
-    "bytes": 55888
+    "tris": 1136,
+    "bytes": 84592
    },
    "top12__amber": {
-    "tris": 792,
-    "bytes": 57764
+    "tris": 1160,
+    "bytes": 86468
    },
    "top12__comic": {
-    "tris": 672,
-    "bytes": 48404
+    "tris": 1088,
+    "bytes": 80852
    },
    "top12__black": {
-    "tris": 768,
-    "bytes": 57652
+    "tris": 1112,
+    "bytes": 84484
    },
    "top12__wood": {
-    "tris": 660,
-    "bytes": 47464
+    "tris": 1004,
+    "bytes": 74296
    },
    "top12__ice": {
-    "tris": 744,
-    "bytes": 55772
+    "tris": 1088,
+    "bytes": 82604
    },
    "top12__mono": {
-    "tris": 660,
-    "bytes": 47464
+    "tris": 1004,
+    "bytes": 74296
    },
    "top12__yard_r": {
-    "tris": 792,
-    "bytes": 57764
+    "tris": 1136,
+    "bytes": 84596
    },
    "top12__yard_g": {
-    "tris": 792,
-    "bytes": 57764
+    "tris": 1136,
+    "bytes": 84596
+   },
+   "top12__yard_k": {
+    "tris": 1052,
+    "bytes": 78044
+   },
+   "top12__yard_m": {
+    "tris": 1052,
+    "bytes": 78044
+   },
+   "top12__comic_g": {
+    "tris": 1052,
+    "bytes": 78048
+   },
+   "top12__comic_r": {
+    "tris": 1052,
+    "bytes": 78048
    },
    "line__rasta": {
-    "tris": 816,
-    "bytes": 59636
+    "tris": 1372,
+    "bytes": 103004
    },
    "line__rasta_g": {
-    "tris": 816,
-    "bytes": 59640
+    "tris": 1372,
+    "bytes": 103008
    },
    "line__rasta_y": {
-    "tris": 816,
-    "bytes": 59640
+    "tris": 1372,
+    "bytes": 103008
    },
    "line__gold": {
-    "tris": 864,
-    "bytes": 63376
+    "tris": 1456,
+    "bytes": 109552
    },
    "line__amber": {
-    "tris": 888,
-    "bytes": 65252
+    "tris": 1480,
+    "bytes": 111428
    },
    "line__comic": {
-    "tris": 768,
-    "bytes": 55892
+    "tris": 1360,
+    "bytes": 102068
    },
    "line__black": {
-    "tris": 828,
-    "bytes": 62328
+    "tris": 1372,
+    "bytes": 104764
    },
    "line__wood": {
-    "tris": 756,
-    "bytes": 54952
+    "tris": 1300,
+    "bytes": 97384
    },
    "line__ice": {
-    "tris": 840,
-    "bytes": 63256
+    "tris": 1408,
+    "bytes": 107564
    },
    "line__mono": {
-    "tris": 756,
-    "bytes": 54952
+    "tris": 1300,
+    "bytes": 97384
    },
    "line__yard_r": {
-    "tris": 888,
-    "bytes": 65252
+    "tris": 1432,
+    "bytes": 107684
    },
    "line__yard_g": {
-    "tris": 888,
-    "bytes": 65252
+    "tris": 1432,
+    "bytes": 107684
+   },
+   "line__yard_k": {
+    "tris": 1348,
+    "bytes": 101132
+   },
+   "line__yard_m": {
+    "tris": 1384,
+    "bytes": 103940
+   },
+   "line__comic_g": {
+    "tris": 1384,
+    "bytes": 103944
+   },
+   "line__comic_r": {
+    "tris": 1384,
+    "bytes": 103944
    },
    "horncab__rasta": {
-    "tris": 816,
-    "bytes": 59656
+    "tris": 912,
+    "bytes": 67144
    },
    "horncab__rasta_g": {
-    "tris": 816,
-    "bytes": 59660
+    "tris": 912,
+    "bytes": 67148
    },
    "horncab__rasta_y": {
-    "tris": 816,
-    "bytes": 59660
+    "tris": 912,
+    "bytes": 67148
    },
    "horncab__gold": {
-    "tris": 864,
-    "bytes": 63396
+    "tris": 972,
+    "bytes": 71820
    },
    "horncab__amber": {
-    "tris": 888,
-    "bytes": 65272
+    "tris": 996,
+    "bytes": 73696
    },
    "horncab__comic": {
-    "tris": 768,
-    "bytes": 55912
+    "tris": 888,
+    "bytes": 65272
    },
    "horncab__black": {
-    "tris": 828,
-    "bytes": 62356
+    "tris": 912,
+    "bytes": 68908
    },
    "horncab__wood": {
-    "tris": 756,
-    "bytes": 54972
+    "tris": 840,
+    "bytes": 61524
    },
    "horncab__ice": {
-    "tris": 840,
-    "bytes": 63284
+    "tris": 924,
+    "bytes": 69836
    },
    "horncab__mono": {
-    "tris": 756,
-    "bytes": 54972
+    "tris": 840,
+    "bytes": 61524
    },
    "horncab__yard_r": {
-    "tris": 888,
-    "bytes": 65272
+    "tris": 972,
+    "bytes": 71824
    },
    "horncab__yard_g": {
+    "tris": 972,
+    "bytes": 71824
+   },
+   "horncab__yard_k": {
     "tris": 888,
     "bytes": 65272
    },
+   "horncab__yard_m": {
+    "tris": 924,
+    "bytes": 68080
+   },
+   "horncab__comic_g": {
+    "tris": 912,
+    "bytes": 67148
+   },
+   "horncab__comic_r": {
+    "tris": 912,
+    "bytes": 67148
+   },
    "tweeter__rasta": {
-    "tris": 96,
-    "bytes": 8648
+    "tris": 252,
+    "bytes": 20820
    },
    "tweeter__rasta_g": {
-    "tris": 96,
-    "bytes": 8652
+    "tris": 252,
+    "bytes": 20824
    },
    "tweeter__rasta_y": {
-    "tris": 96,
-    "bytes": 8652
+    "tris": 252,
+    "bytes": 20824
    },
    "tweeter__gold": {
-    "tris": 144,
-    "bytes": 12412
+    "tris": 360,
+    "bytes": 29264
    },
    "tweeter__amber": {
-    "tris": 168,
-    "bytes": 14288
+    "tris": 408,
+    "bytes": 33012
    },
    "tweeter__comic": {
-    "tris": 48,
-    "bytes": 4904
+    "tris": 240,
+    "bytes": 19884
    },
    "tweeter__black": {
-    "tris": 108,
-    "bytes": 11340
+    "tris": 228,
+    "bytes": 20712
    },
    "tweeter__wood": {
-    "tris": 36,
-    "bytes": 3960
+    "tris": 156,
+    "bytes": 13328
    },
    "tweeter__ice": {
-    "tris": 120,
-    "bytes": 12272
+    "tris": 264,
+    "bytes": 23512
    },
    "tweeter__mono": {
-    "tris": 36,
-    "bytes": 3960
+    "tris": 156,
+    "bytes": 13328
    },
    "tweeter__yard_r": {
-    "tris": 168,
-    "bytes": 14292
+    "tris": 264,
+    "bytes": 21780
    },
    "tweeter__yard_g": {
-    "tris": 168,
-    "bytes": 14292
+    "tris": 264,
+    "bytes": 21780
+   },
+   "tweeter__yard_k": {
+    "tris": 180,
+    "bytes": 15208
+   },
+   "tweeter__yard_m": {
+    "tris": 228,
+    "bytes": 18952
+   },
+   "tweeter__comic_g": {
+    "tris": 264,
+    "bytes": 21760
+   },
+   "tweeter__comic_r": {
+    "tris": 264,
+    "bytes": 21760
    },
    "mid_narrow__rasta": {
-    "tris": 780,
-    "bytes": 56856
+    "tris": 1088,
+    "bytes": 80880
    },
    "mid_narrow__rasta_g": {
-    "tris": 780,
-    "bytes": 56860
+    "tris": 1088,
+    "bytes": 80884
    },
    "mid_narrow__rasta_y": {
-    "tris": 780,
-    "bytes": 56860
+    "tris": 1088,
+    "bytes": 80884
    },
    "mid_narrow__gold": {
-    "tris": 828,
-    "bytes": 60596
+    "tris": 1124,
+    "bytes": 83684
    },
    "mid_narrow__amber": {
-    "tris": 852,
-    "bytes": 62472
+    "tris": 1148,
+    "bytes": 85560
    },
    "mid_narrow__comic": {
-    "tris": 732,
-    "bytes": 53112
+    "tris": 1076,
+    "bytes": 79944
    },
    "mid_narrow__black": {
-    "tris": 792,
-    "bytes": 59564
+    "tris": 1100,
+    "bytes": 83588
    },
    "mid_narrow__wood": {
-    "tris": 720,
-    "bytes": 52172
+    "tris": 1028,
+    "bytes": 76196
    },
    "mid_narrow__ice": {
-    "tris": 804,
-    "bytes": 60492
+    "tris": 1136,
+    "bytes": 86388
    },
    "mid_narrow__mono": {
-    "tris": 720,
-    "bytes": 52172
+    "tris": 1028,
+    "bytes": 76196
    },
    "mid_narrow__yard_r": {
-    "tris": 852,
-    "bytes": 62472
+    "tris": 1160,
+    "bytes": 86496
    },
    "mid_narrow__yard_g": {
-    "tris": 852,
-    "bytes": 62472
+    "tris": 1160,
+    "bytes": 86496
+   },
+   "mid_narrow__yard_k": {
+    "tris": 1076,
+    "bytes": 79944
+   },
+   "mid_narrow__yard_m": {
+    "tris": 1112,
+    "bytes": 82752
+   },
+   "mid_narrow__comic_g": {
+    "tris": 1100,
+    "bytes": 81820
+   },
+   "mid_narrow__comic_r": {
+    "tris": 1100,
+    "bytes": 81820
+   },
+   "tweeter_c__rasta": {
+    "tris": 900,
+    "bytes": 71376
+   },
+   "tweeter_c__rasta_g": {
+    "tris": 900,
+    "bytes": 71380
+   },
+   "tweeter_c__rasta_y": {
+    "tris": 900,
+    "bytes": 71380
+   },
+   "tweeter_c__gold": {
+    "tris": 996,
+    "bytes": 78884
+   },
+   "tweeter_c__amber": {
+    "tris": 1044,
+    "bytes": 82628
+   },
+   "tweeter_c__comic": {
+    "tris": 864,
+    "bytes": 68568
+   },
+   "tweeter_c__black": {
+    "tris": 888,
+    "bytes": 72212
+   },
+   "tweeter_c__wood": {
+    "tris": 816,
+    "bytes": 64824
+   },
+   "tweeter_c__ice": {
+    "tris": 924,
+    "bytes": 75012
+   },
+   "tweeter_c__mono": {
+    "tris": 816,
+    "bytes": 64824
+   },
+   "tweeter_c__yard_r": {
+    "tris": 996,
+    "bytes": 78888
+   },
+   "tweeter_c__yard_g": {
+    "tris": 996,
+    "bytes": 78888
+   },
+   "tweeter_c__yard_k": {
+    "tris": 912,
+    "bytes": 72316
+   },
+   "tweeter_c__yard_m": {
+    "tris": 948,
+    "bytes": 75124
+   },
+   "tweeter_c__comic_g": {
+    "tris": 936,
+    "bytes": 74188
+   },
+   "tweeter_c__comic_r": {
+    "tris": 936,
+    "bytes": 74188
+   },
+   "hornrow__rasta": {
+    "tris": 792,
+    "bytes": 57784
+   },
+   "hornrow__rasta_g": {
+    "tris": 792,
+    "bytes": 57788
+   },
+   "hornrow__rasta_y": {
+    "tris": 792,
+    "bytes": 57788
+   },
+   "hornrow__gold": {
+    "tris": 900,
+    "bytes": 66208
+   },
+   "hornrow__amber": {
+    "tris": 948,
+    "bytes": 69952
+   },
+   "hornrow__comic": {
+    "tris": 792,
+    "bytes": 57784
+   },
+   "hornrow__black": {
+    "tris": 792,
+    "bytes": 59536
+   },
+   "hornrow__wood": {
+    "tris": 720,
+    "bytes": 52168
+   },
+   "hornrow__ice": {
+    "tris": 828,
+    "bytes": 62336
+   },
+   "hornrow__mono": {
+    "tris": 720,
+    "bytes": 52168
+   },
+   "hornrow__yard_r": {
+    "tris": 876,
+    "bytes": 64340
+   },
+   "hornrow__yard_g": {
+    "tris": 876,
+    "bytes": 64340
+   },
+   "hornrow__yard_k": {
+    "tris": 792,
+    "bytes": 57788
+   },
+   "hornrow__yard_m": {
+    "tris": 840,
+    "bytes": 61532
+   },
+   "hornrow__comic_g": {
+    "tris": 744,
+    "bytes": 54044
+   },
+   "hornrow__comic_r": {
+    "tris": 744,
+    "bytes": 54044
    },
    "tweeter_r__rasta": {
-    "tris": 96,
-    "bytes": 8652
+    "tris": 416,
+    "bytes": 33616
    },
    "tweeter_r__rasta_g": {
-    "tris": 96,
-    "bytes": 8656
+    "tris": 416,
+    "bytes": 33620
    },
    "tweeter_r__rasta_y": {
-    "tris": 96,
-    "bytes": 8656
+    "tris": 416,
+    "bytes": 33620
    },
    "tweeter_r__gold": {
-    "tris": 144,
-    "bytes": 12396
+    "tris": 476,
+    "bytes": 38300
    },
    "tweeter_r__amber": {
-    "tris": 168,
-    "bytes": 14272
+    "tris": 500,
+    "bytes": 40176
    },
    "tweeter_r__comic": {
-    "tris": 48,
-    "bytes": 4904
+    "tris": 392,
+    "bytes": 31744
    },
    "tweeter_r__black": {
-    "tris": 108,
-    "bytes": 11348
+    "tris": 416,
+    "bytes": 35388
    },
    "tweeter_r__wood": {
-    "tris": 36,
-    "bytes": 3964
+    "tris": 344,
+    "bytes": 28000
    },
    "tweeter_r__ice": {
-    "tris": 120,
-    "bytes": 12280
+    "tris": 452,
+    "bytes": 38188
    },
    "tweeter_r__mono": {
-    "tris": 36,
-    "bytes": 3964
+    "tris": 344,
+    "bytes": 28000
    },
    "tweeter_r__yard_r": {
-    "tris": 168,
-    "bytes": 14272
+    "tris": 464,
+    "bytes": 37368
    },
    "tweeter_r__yard_g": {
-    "tris": 168,
-    "bytes": 14272
+    "tris": 464,
+    "bytes": 37368
+   },
+   "tweeter_r__yard_k": {
+    "tris": 380,
+    "bytes": 30812
+   },
+   "tweeter_r__yard_m": {
+    "tris": 440,
+    "bytes": 35496
+   },
+   "tweeter_r__comic_g": {
+    "tris": 416,
+    "bytes": 33620
+   },
+   "tweeter_r__comic_r": {
+    "tris": 416,
+    "bytes": 33620
    },
    "bullet_cab__rasta": {
-    "tris": 96,
-    "bytes": 8628
+    "tris": 652,
+    "bytes": 52008
    },
    "bullet_cab__rasta_g": {
-    "tris": 96,
-    "bytes": 8632
+    "tris": 652,
+    "bytes": 52012
    },
    "bullet_cab__rasta_y": {
-    "tris": 96,
-    "bytes": 8632
+    "tris": 652,
+    "bytes": 52012
    },
    "bullet_cab__gold": {
-    "tris": 144,
-    "bytes": 12392
+    "tris": 736,
+    "bytes": 58576
    },
    "bullet_cab__amber": {
-    "tris": 168,
-    "bytes": 14264
+    "tris": 760,
+    "bytes": 60452
    },
    "bullet_cab__comic": {
-    "tris": 48,
-    "bytes": 4880
+    "tris": 640,
+    "bytes": 51072
    },
    "bullet_cab__black": {
-    "tris": 108,
-    "bytes": 11324
+    "tris": 652,
+    "bytes": 53780
    },
    "bullet_cab__wood": {
-    "tris": 36,
-    "bytes": 3936
+    "tris": 580,
+    "bytes": 46388
    },
    "bullet_cab__ice": {
-    "tris": 120,
-    "bytes": 12256
+    "tris": 688,
+    "bytes": 56580
    },
    "bullet_cab__mono": {
-    "tris": 36,
-    "bytes": 3936
+    "tris": 580,
+    "bytes": 46388
    },
    "bullet_cab__yard_r": {
-    "tris": 168,
-    "bytes": 14268
+    "tris": 712,
+    "bytes": 56708
    },
    "bullet_cab__yard_g": {
-    "tris": 168,
-    "bytes": 14268
+    "tris": 712,
+    "bytes": 56708
+   },
+   "bullet_cab__yard_k": {
+    "tris": 628,
+    "bytes": 50136
+   },
+   "bullet_cab__yard_m": {
+    "tris": 688,
+    "bytes": 54816
+   },
+   "bullet_cab__comic_g": {
+    "tris": 664,
+    "bytes": 52948
+   },
+   "bullet_cab__comic_r": {
+    "tris": 664,
+    "bytes": 52948
    },
    "hornbanner__rasta": {
-    "tris": 96,
-    "bytes": 8656
+    "tris": 204,
+    "bytes": 17080
    },
    "hornbanner__rasta_g": {
-    "tris": 96,
-    "bytes": 8660
+    "tris": 204,
+    "bytes": 17084
    },
    "hornbanner__rasta_y": {
-    "tris": 96,
-    "bytes": 8660
+    "tris": 204,
+    "bytes": 17084
    },
    "hornbanner__gold": {
-    "tris": 144,
-    "bytes": 12400
+    "tris": 252,
+    "bytes": 20824
    },
    "hornbanner__amber": {
+    "tris": 276,
+    "bytes": 22700
+   },
+   "hornbanner__comic": {
     "tris": 168,
     "bytes": 14272
    },
-   "hornbanner__comic": {
-    "tris": 48,
-    "bytes": 4908
-   },
    "hornbanner__black": {
-    "tris": 108,
-    "bytes": 11352
+    "tris": 192,
+    "bytes": 17916
    },
    "hornbanner__wood": {
-    "tris": 36,
-    "bytes": 3964
+    "tris": 120,
+    "bytes": 10524
    },
    "hornbanner__ice": {
-    "tris": 120,
-    "bytes": 12284
+    "tris": 228,
+    "bytes": 20716
    },
    "hornbanner__mono": {
-    "tris": 36,
-    "bytes": 3964
+    "tris": 120,
+    "bytes": 10524
    },
    "hornbanner__yard_r": {
+    "tris": 252,
+    "bytes": 20828
+   },
+   "hornbanner__yard_g": {
+    "tris": 252,
+    "bytes": 20828
+   },
+   "hornbanner__yard_k": {
     "tris": 168,
     "bytes": 14276
    },
-   "hornbanner__yard_g": {
-    "tris": 168,
-    "bytes": 14276
+   "hornbanner__yard_m": {
+    "tris": 204,
+    "bytes": 17084
+   },
+   "hornbanner__comic_g": {
+    "tris": 192,
+    "bytes": 16148
+   },
+   "hornbanner__comic_r": {
+    "tris": 192,
+    "bytes": 16148
    }
   },
   "drivers": {
@@ -4553,6 +6845,10 @@
     "tris": 1316,
     "bytes": 42916
    },
+   "driver18_fromscheme": {
+    "tris": 1316,
+    "bytes": 42952
+   },
    "driver15_gold": {
     "tris": 1184,
     "bytes": 39456
@@ -4564,6 +6860,10 @@
    "driver15_dark": {
     "tris": 1184,
     "bytes": 39456
+   },
+   "driver15_fromscheme": {
+    "tris": 1184,
+    "bytes": 39492
    },
    "driver12_gold": {
     "tris": 1052,
@@ -4577,6 +6877,10 @@
     "tris": 1052,
     "bytes": 36004
    },
+   "driver12_fromscheme": {
+    "tris": 1052,
+    "bytes": 36040
+   },
    "driver10_gold": {
     "tris": 920,
     "bytes": 32544
@@ -4589,6 +6893,10 @@
     "tris": 920,
     "bytes": 32544
    },
+   "driver10_fromscheme": {
+    "tris": 920,
+    "bytes": 32580
+   },
    "bullet_gold": {
     "tris": 260,
     "bytes": 9812
@@ -4596,6 +6904,10 @@
    "bullet_dark": {
     "tris": 260,
     "bytes": 9812
+   },
+   "bullet_fromscheme": {
+    "tris": 260,
+    "bytes": 9836
    },
    "horn_sm_red": {
     "tris": 204,
@@ -4617,6 +6929,10 @@
     "tris": 204,
     "bytes": 14236
    },
+   "horn_sm_fromscheme": {
+    "tris": 204,
+    "bytes": 14260
+   },
    "horn_md_red": {
     "tris": 204,
     "bytes": 14236
@@ -4636,6 +6952,10 @@
    "horn_md_gold": {
     "tris": 204,
     "bytes": 14240
+   },
+   "horn_md_fromscheme": {
+    "tris": 204,
+    "bytes": 14264
    },
    "horn_lg_red": {
     "tris": 204,
@@ -4657,6 +6977,10 @@
     "tris": 204,
     "bytes": 14232
    },
+   "horn_lg_fromscheme": {
+    "tris": 204,
+    "bytes": 14256
+   },
    "horn_tweet_red": {
     "tris": 204,
     "bytes": 14248
@@ -4677,6 +7001,10 @@
     "tris": 204,
     "bytes": 14252
    },
+   "horn_tweet_fromscheme": {
+    "tris": 204,
+    "bytes": 14276
+   },
    "horn_round_red": {
     "tris": 356,
     "bytes": 12708
@@ -4696,6 +7024,46 @@
    "horn_round_dark": {
     "tris": 356,
     "bytes": 12712
+   },
+   "horn_round_fromscheme": {
+    "tris": 356,
+    "bytes": 12736
+   },
+   "capsule_gold": {
+    "tris": 312,
+    "bytes": 11352
+   },
+   "capsule_dark": {
+    "tris": 312,
+    "bytes": 11352
+   },
+   "capsule_fromscheme": {
+    "tris": 312,
+    "bytes": 11376
+   },
+   "horn_cell_red": {
+    "tris": 204,
+    "bytes": 14240
+   },
+   "horn_cell_green": {
+    "tris": 204,
+    "bytes": 14248
+   },
+   "horn_cell_yellow": {
+    "tris": 204,
+    "bytes": 14252
+   },
+   "horn_cell_dark": {
+    "tris": 204,
+    "bytes": 14244
+   },
+   "horn_cell_gold": {
+    "tris": 204,
+    "bytes": 14244
+   },
+   "horn_cell_fromscheme": {
+    "tris": 204,
+    "bytes": 14268
    }
   }
  }

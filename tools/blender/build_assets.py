@@ -193,7 +193,8 @@ def build_manifest(report):
         for lvl in levels:
             out_levels.append(dict(
                 z=round(lvl['z'], 4), h=round(lvl['h'], 4),
-                items=[dict(kind=it['kind'], x=round(it['x'], 4), w=it['w'], h=it['h'], d=it['d'])
+                items=[dict(kind=it['kind'], x=round(it['x'], 4), w=it['w'], h=it['h'], d=it['d'],
+                            scheme=it.get('scheme'))
                        for it in lvl['items']]))
         stacks[sid] = dict(levels=out_levels, height=round(height, 4))
     drivers = {}
@@ -257,8 +258,11 @@ def main():
 
     # ---- drivers ------------------------------------------------------------
     if only in ('all', 'drivers'):
+        base_ctx = dict(cap='white', horn_frame='red', horn_inner='green',
+                        bullet_plate='frame_grey', bullet='chassis')
         for (vname, base_type, variant) in export_driver_variants():
-            d = cabgen.build_driver(base_type, variant)
+            # 'fromscheme' fallbacks use a neutral default ctx for the standalone GLB
+            d = cabgen.build_driver(base_type, variant, base_ctx)
             objs = []
             for part in ('frame', 'ring', 'cone', 'cap'):
                 src = d.get(part)

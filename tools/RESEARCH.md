@@ -11,7 +11,7 @@ encodes it as parameters):
 
 | Element | Reference | Implementation |
 |---|---|---|
-| **Colour blocking** | vertical red/yellow/green panels (rasta), gold bands, black cabs, navy/cream comic variant | `SCHEMES` in `cabgen.py` (v2, 12): `rasta`, `rasta_g`, `rasta_y`, `gold`, `amber`, `comic`, `black`, `wood`, `ice`, `mono`, `yard_r`, `yard_g`. Pattern modes `v` (vertical stripes), `h` (horizontal), `diag` (diagonal band, polygon-clipped), `n` (plain). |
+| **Colour blocking** | vertical red/yellow/green panels (rasta), gold bands, black cabs, navy/cream comic variant | `SCHEMES` in `cabgen.py` (v3, 16): `rasta`, `rasta_g`, `rasta_y`, `gold`, `amber`, `comic`, `black`, `wood`, `ice`, `mono`, `yard_r`, `yard_g`, `yard_k`, `yard_m`, `comic_g`, `comic_r`. Pattern modes `v` (vertical stripes), `h` (horizontal), `diag` (diagonal band, polygon-clipped), `n` (plain). |
 | **Woofers** | 18″/15″ cones with visible surround, ribbed look, gold or white dust caps, 4–6 screws | `build_driver()`: flat basket ring + screws + dark rubber surround torus + closed cone funnel + dust-cap dome. Caps: `cap_gold`, `cap_white`, `cap_silver`. |
 | **Horns / tweeters** | square horn mouths with darker throat, 4-small-tweeter packs | `horn_sq` (0.46×0.17 m), `horn_rect` (0.72×0.30), `horn_line`; `tweeter` (4 per cab in the `tweeter` kind). Horn walls use `ring_quads` (outer mouth → throat, double shell). |
 | **Bass-reflex ports** | slotted ports under the big sub, round ports on the kick | `port_slot` (recessed rectangular tunnel), `port_round` (flange annulus + dark tube). |
@@ -76,6 +76,40 @@ first-class: `soundsystem` (3.84 m, 6 cabs), `dub` (4.58 m, 6), `festival`
 stage layouts to them: `classic` (soundsystem+dub), `arena` (yard+festival),
 `symmetric` (symmetric), `minimal` (bank), `wall` (wall+scoop).
 
+### v3 gap analysis (references re-checked crop by crop)
+
+A second pass against the zoom crops found one structural bug and several
+missing reference elements; all are fixed in `cabgen.py`:
+
+* **Driver cones were hidden.** Cabinets were a solid box with the baffle
+  painted on; the cone shell sits ~1 cm behind the baffle plane, so only the
+  frame ring showed. Cabinets are now a real cavity (22 mm side/top/bottom
+  walls, back plate, dark inner backing) and every driver opening is punched
+  out of the colour blocks: rectangular holes for horns, circle holes for
+  round drivers / bullets / round horns with a panel-coloured ring fill between
+  circle and bounding square (`cut_rect`, `ring_circle_square`,
+  `driver_cutout`). This is why the cones + dust caps are visible now.
+* **Reference A mid (`yard_m` scheme)**: green main panel, yellow top band,
+  black control column on the right with two rocker switches + knobs, thin
+  yellow/red vertical stripes beside it; round port moved to the top-left;
+  driver centre at x = −0.06.
+* **Reference A horns / bullets**: square horns with coloured frames (red /
+  green / yellow) and dark inner funnels; round gold-ring horns; dark
+  bullet-cabs with chrome (silver) bullet domes on grey plates
+  (`bullet` variant `gold` = chrome capsule look).
+* **Reference B (comic)**: schemes `comic_g` (yellow/black/green frame) and
+  `comic_r` (red/yellow frame) use `drv_variant: fromscheme` — horn frames and
+  inner funnels take the scheme colours (`horn_frame` / `horn_inner`),
+  `bullet_plate`, `bullet`. New kinds: `tweeter_c` (3 chrome capsule tweeters
+  in a row) and `hornrow` (3 square horn cells in a dark frame).
+* **Reference C**: `yard_k` scheme (amber centre, black side columns, yellow
+  top/bottom strips) for the twin dark subs; `hornrow` ×2 as the horn row;
+  `tweeter_c`-style rows on top; white dust caps.
+* **Feet**: rubber pucks under floor cabinets (`feet`, ref A bottom).
+* **Per-stack colour schemes**: `STACK_SCHEMES` in `cabgen.py` gives every
+  stack preset explicit schemes per kind (manifest `items[].scheme`), so the
+  `wall` preset reads as the comic reference instead of defaulting to black.
+
 ### Blender pipeline (headless, Python only)
 
 * Entry: `tools/blender/build_assets.py` — run as
@@ -108,26 +142,29 @@ stage layouts to them: `classic` (soundsystem+dub), `arena` (yard+festival),
 
 ### Results (this build, v2)
 
-* **13 cabinet kinds**: `sub18` (1.16×0.94×0.80, 18″ + round ports), `kick15`
+* **15 cabinet kinds**: `sub18` (1.16×0.94×0.80, 18″ + round ports), `kick15`
   (0.96×0.74×0.62), `scoop` (1.10×0.98×0.86, 18″ + 2×2 braced scoop bay +
   perforated ports), `mid15` (0.90×0.78×0.56), `mid12` (0.84×0.58×0.50),
   `mid_narrow` (0.56×0.72×0.46, 12″ + braced port bay, ref C 4-row),
   `top12` (0.80×0.64×0.50), `line` (0.98×0.42×0.50), `horncab` (0.92×0.50×0.54),
   `tweeter` (0.78×0.24×0.28, 4× square horn), `tweeter_r` (0.44×0.34×0.30,
   round gold horn), `bullet_cab` (0.50×0.24×0.30, bullet pair), `hornbanner`
-  (0.56×0.30×0.36).
-* **12 schemes × 13 kinds = 156 cabinet GLBs** (8.6 MB, 36–1960 tris, median 816)
-  + **39 driver variant GLBs** (0.8 MB, 204–1316 tris): round
-  `driver18/15/12/10_{gold|white|dark}`, horns
-  `horn_{sm|md|lg}_{red|green|yellow|dark|gold}`, `horn_tweet_*`,
-  `horn_round_{red|green|yellow|gold|dark}`, `bullet_{gold|dark}`.
+  (0.56×0.30×0.36), `tweeter_c` (0.66×0.22×0.26, 3× capsule), `hornrow`
+  (1.02×0.32×0.36, 3× square horn cell).
+* **16 schemes × 15 kinds = 240 cabinet GLBs** (19.5 MB, 120–2408 tris, median 1076)
+  + **58 driver variant GLBs** (1.1 MB, 204–1316 tris): round
+  `driver18/15/12/10_{gold|white|dark|fromscheme}`, horns
+  `horn_{sm|md|lg}_{red|green|yellow|dark|gold|fromscheme}`,
+  `horn_tweet_*`, `horn_cell_*`, `horn_round_{red|green|yellow|gold|dark|fromscheme}`,
+  `bullet_{gold|dark|fromscheme}`, `capsule_{gold|dark|fromscheme}`.
   A driver GLB has up to 4 nodes: `frame`, `cone`, `cap` (+ `ring` glow when
   emitted); the runtime instantiates `frame`/`cone`/`cap` (cone + cap animate).
 * **manifest v2**: `kinds` (dims + `driversByScheme`), `schemes`, `drivers`
   (`{base, variant, kind}`), `stacks` (levels with `items:[{kind,x,w,h,d}]`),
   `stats`. `tools/blender/ci_report.py` cross-checks every stack item ↔ kind,
   every `(kind, scheme)` ↔ GLB and every driver slot ↔ driver GLB.
-* **10 stack presets**: see the stack list above (heights 1.38 – 4.58 m).
+* **10 stack presets**: see the stack list above (heights 1.38 – 4.58 m); each item
+  carries an explicit scheme from `STACK_SCHEMES`.
 * **Runtime**: `CabinetLibrary` (v2) builds stacks from `manifest.stacks` or from
   a custom level list; `SpeakerStack` builds an `InstancedMesh` bank for
   `frame`/`cone`/`cap` per variant and pushes cone + cap on bass/beat. The body
@@ -135,9 +172,9 @@ stage layouts to them: `classic` (soundsystem+dub), `arena` (yard+festival),
   (`onBeforeCompile`, 0.32) so the rasta blocking stays readable under the neon
   lighting; front + side wash lights raised to 1.45 / 0.7.
 * **Measured frame cost** (headless SwiftShader, default `classic` layout):
-  full wide cam **177 calls / 67 775 tris**, film cam **154 / 58 755**; low-end
-  (2 stacks, no postfx) **80 / 34 386** (v1: 179 / 48 103). The higher tri count
-  is the added detail: ears, bolts, corner shells, braced ports, driver variants.
+  wide cam **168 calls / 76 095 tris**, film cam **154 / 58 755**; the higher tri
+  count (v1: 48 103) is real detail: driver openings + ring fills, cavity walls,
+  ears, bolts, corner shells, braced ports, horn cells, feet.
 * In-sandbox testing without a GPU: `/tmp/bpyenv` (bpy 4.2.23 pip module) needs
   `LD_LIBRARY_PATH=/tmp/xstub` — the sandbox has no system Blender. The CI
   runner (`ubuntu-latest`) downloads the official Blender 4.2.23 LTS tarball.

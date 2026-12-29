@@ -32,7 +32,7 @@ def main():
         if b['glow'].v:
             parts.append((b['glow'], True))
         for (dt, dx, dz) in b['drivers']:
-            d = cabgen.build_driver(dt, cabgen.driver_variant_for(dt, sc))
+            d = cabgen.build_driver(dt, cabgen.driver_variant_for(dt, sc), cabgen.driver_ctx(sc))
             for pname in ('frame', 'cone', 'cap'):
                 part = d.get(pname)
                 if part is not None and part.v:

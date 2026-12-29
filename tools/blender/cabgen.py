@@ -68,6 +68,10 @@ C = {
     'led_r':      hexcol('#ff4d4d'),
     'led_y':      hexcol('#ffe066'),
     'grille':     hexcol('#2a2c33'),
+    'steel':      hexcol('#3c3f46'),
+    'chassis':    hexcol('#c9ced6'),
+    'frame_grey': hexcol('#6a6f78'),
+    'horn_dk':    hexcol('#22252b'),
 }
 
 
@@ -89,13 +93,24 @@ SCHEMES = {
     'rasta_y': dict(body='black',  layout='rasta_c',    cap='dark',  horn_frame='yellow', horn_inner='dark',   trim='metal', glow=None,    accent='#f0c020'),
     'gold':    dict(body='black',  layout='amber_a',    cap='gold',  horn_frame='yellow', horn_inner='amber',  trim='metal', glow=None,    accent='#d9a520'),
     'amber':   dict(body='green',  layout='amber_b',    cap='white', horn_frame='gold',   horn_inner='green',  trim='metal', glow=None,    accent='#c98f1c'),
-    'comic':   dict(body='black',  layout='comic',      cap='dark',  horn_frame='green',  horn_inner='dark',   trim='metal_lt', glow=None, accent='#9bd13a'),
+    'comic':   dict(body='panel',  layout='comic',      cap='dark',  horn_frame='green',  horn_inner='horn_dk', trim='metal_lt', glow=None, accent='#9bd13a',
+                    drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'bullet': 'fromscheme'},
+                    bullet_plate='frame_grey', bullet='chassis'),
     'black':   dict(body='panel',  layout='dark',       cap='dark',  horn_frame='dark',   horn_inner='dark',   trim='metal_dk', glow='led', accent='#9aa4b2'),
     'wood':    dict(body='wood',   layout='wood',       cap='gold',  horn_frame='dark',   horn_inner='dark',   trim='metal_dk', glow=None,   accent='#c98f1c'),
     'ice':     dict(body='navy',   layout='ice',        cap='white', horn_frame='dark',   horn_inner='ice_dk', trim='metal_dk', glow='ice',  accent='#4fc3ff'),
     'mono':    dict(body='black',  layout='mono',       cap='white', horn_frame='dark',   horn_inner='dark',   trim='metal_lt', glow=None,   accent='#e6e6e6'),
-    'yard_r':  dict(body='red',    layout='amber_red',  cap='white',  horn_frame='red',    horn_inner='green',  trim='metal', glow=None,    accent='#b3261e'),
-    'yard_g':  dict(body='green',  layout='amber_green',cap='white',  horn_frame='green',  horn_inner='red',    trim='metal', glow=None,    accent='#2f7d3f'),
+    'yard_r':  dict(body='red',    layout='amber_red',  cap='white',  horn_frame='gold',   horn_inner='amber',  trim='metal', glow=None,    accent='#b3261e'),
+    'yard_g':  dict(body='green',  layout='amber_green',cap='white',  horn_frame='gold',   horn_inner='amber',  trim='metal', glow=None,    accent='#2f7d3f'),
+    'yard_k':  dict(body='black',  layout='amber_k',    cap='gold',  horn_frame='dark',   horn_inner='dark',   trim='metal_dk', glow=None, accent='#e0a81e'),
+    'yard_m':  dict(body='green',  layout='yard_m',     cap='gold',  horn_frame='yellow', horn_inner='green',  trim='metal', glow=None,    accent='#2f7d3f',
+                    controls_right=True, horn_band=True),
+    'comic_g': dict(body='gold',   layout='comic_g',    cap='dark',  horn_frame='green',  horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#f0c020',
+                    drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'bullet': 'fromscheme'},
+                    bullet_plate='frame_grey', bullet='chassis', horn_band=True),
+    'comic_r': dict(body='red',    layout='comic_r',    cap='dark',  horn_frame='yellow', horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#b3261e',
+                    drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'bullet': 'fromscheme'},
+                    bullet_plate='frame_grey', bullet='chassis', horn_band=True),
 }
 
 
@@ -125,6 +140,54 @@ def _cols(w, h, cols):
     return out
 
 
+def cut_rect(rect, hole):
+    """Subtract an axis-aligned hole rect from rect → list of remaining rects."""
+    x0, x1, z0, z1 = rect
+    hx0, hx1, hz0, hz1 = hole
+    if x1 <= hx0 or x0 >= hx1 or z1 <= hz0 or z0 >= hz1:
+        return [rect]
+    out = []
+    if z0 < hz0:
+        out.append((x0, x1, z0, min(z1, hz0)))
+    if z1 > hz1:
+        out.append((x0, x1, max(z0, hz1), z1))
+    mz0, mz1 = max(z0, hz0), min(z1, hz1)
+    if x0 < hx0 and mz1 > mz0:
+        out.append((x0, min(x1, hx0), mz0, mz1))
+    if x1 > hx1 and mz1 > mz0:
+        out.append((max(x0, hx1), x1, mz0, mz1))
+    return [r for r in out if r[1] - r[0] > 1e-4 and r[3] - r[2] > 1e-4]
+
+
+def ring_circle_square(S, cx, cz, r, half, y, color, segs=16):
+    """Flat ring from a circle out to its bounding square (panel colour fill)."""
+    for i in range(segs):
+        a0 = 2 * math.pi * i / segs
+        a1 = 2 * math.pi * (i + 1) / segs
+        c0, s0 = math.cos(a0), math.sin(a0)
+        c1, s1 = math.cos(a1), math.sin(a1)
+        t0 = half / max(abs(c0), abs(s0))
+        t1 = half / max(abs(c1), abs(s1))
+        quad = [(cx + c0 * t0, cz + s0 * t0), (cx + c1 * t1, cz + s1 * t1),
+                (cx + c1 * r, cz + s1 * r), (cx + c0 * r, cz + s0 * r)]
+        S.merge(poly_prism(quad, y - 0.003, y, C[color]))
+
+
+def driver_cutout(base_type):
+    """Baffle opening for a driver → ('circle', r) or ('rect', w, h)."""
+    spec = DRIVERS[base_type]
+    k = spec['kind']
+    if k == 'round':
+        return ('circle', spec['r'] * 0.95)
+    if k == 'bullet':
+        return ('circle', spec['r'] * 1.34)
+    if k == 'horn':
+        return ('rect', spec['w'] - 2 * spec['lip'], spec['h'] - 2 * spec['lip'])
+    if k == 'roundhorn':
+        return ('circle', spec['r'] * 1.02)
+    return None
+
+
 def baffle_blocks(layout, w, h, scheme=None):
     """Return (blocks, main_cx) — blocks covering the baffle + centre x of the
     main driver panel (so the driver sits in the big panel, not on a seam)."""
@@ -141,6 +204,41 @@ def baffle_blocks(layout, w, h, scheme=None):
         out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, h - t, h - GAP / 2, side_c))
         out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2, GAP / 2 + t, side_c))
         out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2 + t + GAP / 2, h - t - GAP / 2, 'amber'))
+        return out, 0.0
+
+    # --- ref C dark twin-subs: amber centre, red/green outer columns, black sides
+    if layout == 'amber_k':
+        b = w * 0.085
+        side_c = 'black' if (int(w * 100) // 3) % 2 == 0 else 'panel'
+        out.append((-w / 2 + GAP / 2, -w / 2 + b, GAP / 2, h - GAP / 2, side_c))
+        out.append((w / 2 - b, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, side_c))
+        t = 0.045
+        out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, h - t, h - GAP / 2, 'yellow'))
+        out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2, GAP / 2 + t, 'yellow'))
+        out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2 + t + GAP / 2, h - t - GAP / 2, 'amber_dk'))
+        return out, 0.0
+
+    # --- ref A mid: green main panel, yellow top band, black control column right
+    if layout == 'yard_m':
+        cw = 0.19
+        out.append((-w / 2 + GAP / 2, w / 2 - cw - GAP / 2, GAP / 2, h - GAP / 2, 'green'))
+        out.append((-w / 2 + GAP / 2, w / 2 - cw - GAP / 2, h - 0.06, h - GAP / 2, 'yellow'))
+        out.append((w / 2 - cw, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, 'black2'))
+        # thin red/yellow vertical stripe just left of the control column
+        out.append((w / 2 - cw - 0.030, w / 2 - cw - 0.012, GAP / 2, h - GAP / 2, 'yellow'))
+        out.append((w / 2 - cw - 0.012, w / 2 - cw + 0.006, GAP / 2, h - GAP / 2, 'red'))
+        return out, -0.06
+
+    # --- ref B halo mids: yellow panel with a coloured frame + dark base w/ ports
+    if layout in ('comic_g', 'comic_r'):
+        fr = 'green' if layout == 'comic_g' else 'red'
+        t = 0.05
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, h - t, h - GAP / 2, fr))
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, GAP / 2, GAP / 2 + t, fr))
+        out.append((-w / 2 + GAP / 2, -w / 2 + t, GAP / 2 + t + GAP / 2, h - t - GAP / 2, fr))
+        out.append((w / 2 - t, w / 2 - GAP / 2, GAP / 2 + t + GAP / 2, h - t - GAP / 2, fr))
+        out.append((-w / 2 + t + GAP / 2, w / 2 - t - GAP / 2, GAP / 2 + t + GAP / 2, h * 0.52, 'yellow'))
+        out.append((-w / 2 + t + GAP / 2, w / 2 - t - GAP / 2, h * 0.52 + GAP / 2, h - t - GAP / 2, 'black2'))
         return out, 0.0
 
     # --- ref C mid cabs: yellow driver panel, coloured band, dark braced-port base
@@ -220,6 +318,15 @@ def bolt(S, x, z, y=-0.008, r=0.008, color=None):
     """Small bolt head on the front face (13 tris)."""
     c = color or C['metal_lt']
     S.merge(cylinder_z(r, 0.0, 0.007, 5, c, False), offset=(x, y, z), rot=mat_rot_x(90))
+
+
+def feet(S, w, h, d, size=0.075, color=None):
+    """Rubber cabinet feet (black pucks) under the bottom edge (ref A)."""
+    c = color or C['rubber']
+    for sx in (-1, 1):
+        for sy in (0.14, d - 0.14):
+            S.merge(cylinder_z(size * 0.5, -0.024, 0.002, 8, c, False)
+                    .transformed((sx * (w / 2 - 0.13), sy, 0.0)))
 
 
 def corner_caps_v2(S, w, h, d, trim, size=0.115, thick=0.018):
@@ -444,6 +551,10 @@ DRIVERS = {
     'horn_lg':  dict(kind='horn', w=0.70, h=0.30, depth=0.30, throat=0.30, segs=0, lip=0.030),
     'horn_tweet': dict(kind='horn', w=0.15, h=0.15, depth=0.13, throat=0.26, segs=0, lip=0.022, tweet=True),
     'horn_round': dict(kind='roundhorn', r=0.115, depth=0.14, segs=14),
+    # chrome capsule tweeter (ref B: silver dome in a ring)
+    'capsule':  dict(kind='bullet', r=0.062, depth=0.04, segs=12),
+    # square horn cell for horn rows (ref C: dark frame, deep throat)
+    'horn_cell': dict(kind='horn', w=0.30, h=0.26, depth=0.11, throat=0.24, segs=0, lip=0.024),
 }
 
 CAP_VARIANTS = ('gold', 'white', 'dark')
@@ -458,30 +569,54 @@ def driver_variant_list():
     out = []
     for t, spec in DRIVERS.items():
         if spec['kind'] == 'round':
-            for cap in CAP_VARIANTS:
+            for cap in CAP_VARIANTS + ('fromscheme',):
                 out.append((f'{t}_{cap}', t, cap))
         elif spec['kind'] == 'horn':
-            for hf in HORN_VARIANTS:
+            for hf in HORN_VARIANTS + ('fromscheme',):
                 out.append((f'{t}_{hf}', t, hf))
         elif spec['kind'] == 'bullet':
-            for cap in ('gold', 'dark'):
+            for cap in ('gold', 'dark', 'fromscheme'):
                 out.append((f'{t}_{cap}', t, cap))
         elif spec['kind'] == 'roundhorn':
-            for hf in ('red', 'green', 'yellow', 'gold', 'dark'):
+            for hf in ('red', 'green', 'yellow', 'gold', 'dark', 'fromscheme'):
                 out.append((f'{t}_{hf}', t, hf))
     return out
 
 
+def driver_ctx(scheme):
+    """Context passed to build_driver for variant 'fromscheme'."""
+    hf = scheme.get('horn_frame', 'dark')
+    hi = scheme.get('horn_inner', 'cone_lt')
+    return dict(
+        cap=scheme.get('cap', 'gold'),
+        horn_frame=hf,
+        horn_inner=hi,
+        bullet_plate=scheme.get('bullet_plate', 'panel'),
+        bullet=scheme.get('bullet', 'cone_lt'),
+    )
+
+
 def driver_variant_for(slot_type, scheme):
-    """Resolve the variant suffix ('gold', 'red', …) for a slot under a scheme."""
+    """Resolve the variant for a driver slot under a scheme.
+
+    Schemes can override the look per base type:
+      drv_variant = {'round': 'gold', 'horn': 'fromscheme', 'roundhorn': 'red',
+                     'bullet': 'gold', 'tweet': 'chrome'}
+    A horn/bullet variant of 'fromscheme' means "use horn_frame / horn_inner".
+    """
     spec = DRIVERS[slot_type]
-    if spec['kind'] == 'round':
+    k = spec['kind']
+    ov = scheme.get('drv_variant') or {}
+    key = 'tweet' if slot_type == 'horn_tweet' else k
+    if key in ov:
+        return ov[key]
+    if k == 'round':
         return scheme.get('cap', 'gold')
-    if spec['kind'] == 'horn':
+    if k == 'horn':
         return scheme.get('horn_frame', 'dark')
-    if spec['kind'] == 'bullet':
+    if k == 'bullet':
         return 'gold' if scheme.get('cap') == 'gold' else 'dark'
-    if spec['kind'] == 'roundhorn':
+    if k == 'roundhorn':
         return scheme.get('horn_frame', 'red')
     return 'dark'
 
@@ -494,8 +629,12 @@ def driver_glb_name(slot_type, scheme):
 # Driver geometry (local frame: +Z out of the baffle, centred, z=0 mounting plane)
 # ---------------------------------------------------------------------------
 
-def build_driver(base_type, variant):
-    """Returns dict of Solids: frame, cone, cap (parts that exist)."""
+def build_driver(base_type, variant, horns=None):
+    """Returns dict of Solids: frame, cone, cap (parts that exist).
+
+    `horns` = optional (frame_col, inner_col) pair used for variant 'fromscheme'.
+    """
+    scheme_cap_col = (horns or {}).get('cap') if isinstance(horns, dict) else None
     spec = DRIVERS[base_type]
     out = dict(frame=Solid(), cone=Solid(), cap=Solid())
     frame, cone, cap = out['frame'], out['cone'], out['cap']
@@ -545,7 +684,10 @@ def build_driver(base_type, variant):
         cone.merge(cylinder_z(R * 0.40, -d_ + 0.036, -d_ + 0.028, segs, C['cone_lt'], False))
         # --- dust cap: dome + rim line
         cap_r = R * 0.31
-        cap_col = C[CAP_COL.get(variant, 'gold')]
+        if variant == 'fromscheme':
+            cap_col = C[scheme_cap_col or 'white']
+        else:
+            cap_col = C[CAP_COL.get(variant, 'gold')]
         cap.merge(sphere_cap_z(cap_r, 0.0, cap_r * 0.62, segs, 4, cap_col, True)
                   .transformed((0, 0, -depth + 0.030)))
         cap.merge(annulus_z(cap_r * 0.98, cap_r * 1.10, -depth + 0.026, -depth + 0.033, segs, C['cone_lt'], True))
@@ -555,22 +697,33 @@ def build_driver(base_type, variant):
         r = spec['r']
         segs = spec['segs']
         # round mini-horn: faceplate ring + flared throat + dome
-        frame.merge(annulus_z(r * 1.35, r * 1.9, 0.0, 0.012, segs, C['panel'], True))
-        flare = revolve([(r * 1.3, 0.010), (r * 0.62, -0.035), (r * 0.55, -0.035), (r * 1.22, 0.012)], segs, C['cone_lt'], True)
+        if variant == 'fromscheme' and isinstance(horns, dict):
+            plate_col = C[horns.get('bullet_plate', 'panel')]
+            bullet_col = C[horns.get('bullet', 'dark')]
+            flare_col = C[horns.get('horn_inner', 'cone_lt')]
+        else:
+            plate_col = C['frame_grey'] if variant == 'gold' else C['panel']
+            bullet_col = C['chassis'] if variant == 'gold' else C['cone_lt']
+            flare_col = C['steel'] if variant == 'gold' else C['cone_lt']
+        frame.merge(annulus_z(r * 1.35, r * 1.9, 0.0, 0.012, segs, plate_col, True))
+        flare = revolve([(r * 1.3, 0.010), (r * 0.62, -0.035), (r * 0.55, -0.035), (r * 1.22, 0.012)], segs, flare_col, True)
         frame.merge(flare)
         frame.merge(cylinder_z(r * 0.62, -0.05, -0.03, segs, C['port'], False))
-        cap_col = C[CAP_COL.get(variant, 'dark')]
-        cap.merge(sphere_cap_z(r * 0.52, 0.0, r * 0.42, segs, 3, cap_col, True).transformed((0, 0, -0.040)))
+        cap.merge(sphere_cap_z(r * 0.52, 0.0, r * 0.42, segs, 3, bullet_col, True).transformed((0, 0, -0.040)))
         return out
 
     if kind == 'horn':
         w, h, depth, throat, lip = spec['w'], spec['h'], spec['depth'], spec['throat'], spec['lip']
-        fcol = C[HORN_FRAME_COL.get(variant, 'panel')]
-        icol = C['green'] if variant == 'red' else (C['red'] if variant == 'green' else C['amber'])
-        if variant == 'dark':
-            icol = C['cone_lt']
-        elif variant == 'gold':
-            icol = C['gold_dk']
+        if variant == 'fromscheme' and isinstance(horns, dict):
+            fcol = C[horns.get('horn_frame', 'dark')]
+            icol = C[horns.get('horn_inner', 'cone_lt')]
+        else:
+            fcol = C[HORN_FRAME_COL.get(variant, 'panel')]
+            icol = C['green'] if variant == 'red' else (C['red'] if variant == 'green' else C['amber'])
+            if variant == 'dark':
+                icol = C['cone_lt']
+            elif variant == 'gold':
+                icol = C['gold_dk']
         hw, hh = w / 2, h / 2
         # faceplate frame (4 bars) at z = 0..0.026, proud of the baffle
         z0, z1 = 0.0, 0.026
@@ -596,6 +749,8 @@ def build_driver(base_type, variant):
         frame.merge(box_c(0, 0, z1 - depth - 0.006, tw * 2, th * 2, 0.012, C['port']))
         if spec.get('tweet'):
             bcol = C['metal_lt']
+        elif variant == 'fromscheme' and isinstance(horns, dict):
+            bcol = C[horns.get('bullet', 'cone_lt')]
         else:
             bcol = C['cone_lt'] if variant == 'dark' else C['panel']
         cap.merge(sphere_cap_z(min(tw, th) * 0.9, 0.0, min(tw, th) * 0.55, 8, 3, bcol, True)
@@ -607,8 +762,12 @@ def build_driver(base_type, variant):
         R = spec['r']
         segs = spec['segs']
         depth = spec['depth']
-        fcol = C[HORN_FRAME_COL.get(variant, 'red')]
-        icol = C['amber'] if variant in ('red', 'green', 'yellow') else (C['cone_lt'] if variant == 'dark' else C['gold'])
+        if variant == 'fromscheme' and isinstance(horns, dict):
+            fcol = C[horns.get('horn_frame', 'red')]
+            icol = C[horns.get('horn_inner', 'amber')]
+        else:
+            fcol = C[HORN_FRAME_COL.get(variant, 'red')]
+            icol = C['amber'] if variant in ('red', 'green', 'yellow') else (C['cone_lt'] if variant == 'dark' else C['gold'])
         # faceplate ring + rim
         frame.merge(annulus_z(R * 1.02, R * 1.42, 0.0, 0.024, segs, fcol, True))
         # flared inner cone (mouth at z=0.022, throat at -depth)
@@ -689,6 +848,18 @@ KINDS = {
         braced_ports=dict(x=0.0, z=0.20, w=0.40, h=0.26),
         corners=True, side_handles=False,
     ),
+    # ref B: 3 chrome capsule tweeters in a row
+    'tweeter_c': dict(
+        w=0.66, h=0.22, d=0.26, category='top',
+        drivers=[('capsule', -0.20, 0.11), ('capsule', 0.0, 0.11), ('capsule', 0.20, 0.11)],
+        corners=False, stripes=False,
+    ),
+    # ref C: row of 3 square horn cells in a dark frame
+    'hornrow': dict(
+        w=1.02, h=0.32, d=0.36, category='top',
+        drivers=[('horn_cell', -0.33, 0.16), ('horn_cell', 0.0, 0.16), ('horn_cell', 0.33, 0.16)],
+        corners=True, side_handles=False,
+    ),
     # single round gold horn (reference A: green cabs with one round horn)
     'tweeter_r': dict(
         w=0.44, h=0.34, d=0.30, category='top',
@@ -745,23 +916,45 @@ STACKS = {
         [('tweeter_r', 0.27), ('hornbanner', -0.27)],
         ('tweeter', 0),
     ],
-    # Reference C symmetric twin-sub stack (front view): twin scoops → 4 narrow
-    # mids → horn row → 2 tweeter rows → top tweeter 4-pack
+    # Reference C symmetric twin-sub stack (front view): twin dark subs → 4 narrow
+    # mids → horn row → tweeter rows → top tweeter 4-pack
     'symmetric': [
-        [('scoop', -0.60), ('scoop', 0.60)],
+        [('scoop', -0.62), ('scoop', 0.62)],
         [('mid_narrow', -0.87), ('mid_narrow', -0.29), ('mid_narrow', 0.29), ('mid_narrow', 0.87)],
-        [('horncab', -0.48), ('horncab', 0.48)],
-        [('tweeter', -0.40), ('tweeter', 0.40)],
+        [('hornrow', -0.52), ('hornrow', 0.52)],
+        [('tweeter', -0.42), ('tweeter', 0.42)],
         ('tweeter', 0),
     ],
-    # Reference B comic double sub wall: twin subs → grille mids → horns → tweeters
+    # Reference B comic double sub wall: twin subs → horn cabs → capsules
     'wall': [
         [('kick15', -0.52), ('kick15', 0.52)],
         [('top12', -0.44), ('top12', 0.44)],
-        [('line', -0.52), ('line', 0.52)],
-        [('hornbanner', -0.30), ('hornbanner', 0.30)],
+        [('horncab', -0.50), ('horncab', 0.50)],
+        [('tweeter_c', -0.36), ('tweeter_c', 0.36)],
         [('tweeter', -0.42), ('tweeter', 0.42)],
     ],
+}
+
+
+# Per-stack colour scheme overrides (kind -> scheme id).  Anything not listed
+# falls back to assemble.DEFAULT_SCHEMES / the runtime default.
+STACK_SCHEMES = {
+    'wall': dict(kick15='comic_g', top12='comic_r', horncab='comic_g',
+                 tweeter_c='comic_g', tweeter='comic_g'),
+    'symmetric': dict(scoop='yard_k', mid_narrow='yard_m', hornrow='comic_g',
+                      tweeter='comic_r'),
+    'yard': dict(sub18='rasta', mid15='yard_m', mid12='yard_m', tweeter_r='yard_g',
+                 bullet_cab='black', hornbanner='comic_r', tweeter='black'),
+    'soundsystem': dict(sub18='rasta', kick15='gold', mid15='yard_m', top12='black',
+                        horncab='black', tweeter='black'),
+    'scoop': dict(scoop='yard_k', mid15='yard_m', top12='black', tweeter='black'),
+    'dub': dict(sub18='rasta', scoop='yard_k', kick15='gold', mid15='yard_m',
+                top12='black', horncab='black'),
+    'rasta': dict(sub18='rasta', mid15='yard_m', mid12='yard_m', top12='black',
+                  horncab='black', tweeter='black'),
+    'festival': dict(sub18='rasta_g', line='black', tweeter='black'),
+    'bank': dict(sub18='rasta', kick15='gold', mid12='yard_m', top12='black'),
+    'club': dict(kick15='gold', top12='black'),
 }
 
 
@@ -795,15 +988,52 @@ def build_cabinet(kind_id, scheme_id):
     body_col = colname(S_scheme, 'body')
     trim_col = colname(S_scheme, 'trim')
 
-    # ---- shell (sides, back, top, bottom) behind the baffle
-    body.merge(box(-w / 2, w / 2, 0.026, d, 0.0, h, body_col))
-    # dark seam backing across the whole face
-    body.merge(box(-w / 2 + 0.004, w / 2 - 0.004, 0.0, 0.03, 0.004, h - 0.004, C['seam']))
+    # ---- shell: side/top/bottom walls + back + dark inner backing (the cavity
+    # is open at the front so driver cones/horn funnels are visible through the
+    # baffle openings; the 8 mm gaps between colour blocks read as dark seams)
+    tw_ = 0.022
+    body.merge(box(-w / 2, -w / 2 + tw_, 0.0, d, 0.0, h, body_col))
+    body.merge(box(w / 2 - tw_, w / 2, 0.0, d, 0.0, h, body_col))
+    body.merge(box(-w / 2, w / 2, 0.0, d, h - tw_, h, body_col))
+    body.merge(box(-w / 2, w / 2, 0.0, d, 0.0, tw_, body_col))
+    body.merge(box(-w / 2, w / 2, d - tw_, d, 0.0, h, body_col))
+    body.merge(box(-w / 2 + 0.008, w / 2 - 0.008, d - 0.075, d - 0.05, 0.008, h - 0.008, C['port']))
 
-    # ---- colour-block baffle panels (proud by 8 mm)
+    # ---- colour-block baffle panels (proud by 8 mm) with driver openings
     blocks, main_cx = baffle_blocks(S_scheme['layout'], w, h, S_scheme)
+    drv = [(dt, (main_cx if dx == 'main' else dx), dz) for (dt, dx, dz) in K['drivers']]
+    holes = []
+    for (dt, dx, dz) in drv:
+        co = driver_cutout(dt)
+        if not co:
+            continue
+        if co[0] == 'circle':
+            r = co[1]
+            holes.append((dx - r, dx + r, dz - r, dz + r, 'circle', r, dx, dz))
+        else:
+            holes.append((dx - co[1] / 2, dx + co[1] / 2, dz - co[2] / 2, dz + co[2] / 2, 'rect', 0, dx, dz))
+    cut_blocks = []
     for (x0, x1, z0, z1, cname) in blocks:
+        pieces = [(x0, x1, z0, z1)]
+        for hl in holes:
+            nxt = []
+            for pc in pieces:
+                nxt.extend(cut_rect(pc, hl[:4]))
+            pieces = nxt
+        for pc in pieces:
+            cut_blocks.append((pc[0], pc[1], pc[2], pc[3], cname))
+    for (x0, x1, z0, z1, cname) in cut_blocks:
         body.merge(box(x0, x1, -0.008, 0.002, z0, z1, C[cname]))
+    # fill the corners between each circular opening and its bounding square
+    for hl in holes:
+        if hl[4] == 'circle':
+            r, hx, hz = hl[5], hl[6], hl[7]
+            col = None
+            for (x0, x1, z0, z1, cname) in blocks:
+                if x0 <= hx <= x1 and z0 <= hz <= z1:
+                    col = cname
+                    break
+            ring_circle_square(body, hx, hz, r * 0.99, r, -0.0078, col or 'seam')
 
     # ---- rasta diagonal flashes on amber panels
     if S_scheme['layout'] in ('amber_a', 'amber_b', 'amber_red', 'amber_green'):
@@ -837,13 +1067,13 @@ def build_cabinet(kind_id, scheme_id):
             for sz_ in sp['zs']:
                 port_scoop(body, sx_, sz_, sp['size'], depth=0.26, frame=frame_col, inner=inner_col)
 
-    # ---- hardware plates (left column area)
-    left_x = -w / 2 + 0.145
+    # ---- hardware plates (left column area; right column for ref A mids)
+    left_x = (-w / 2 + 0.145) if not S_scheme.get('controls_right') else (w / 2 - 0.145)
     if K.get('switches'):
         rocker_switch(body, left_x, h * 0.72, color=C['cream'] if S_scheme['layout'] != 'rasta_c' else C['panel_lt'])
         rocker_switch(body, left_x, h * 0.60, color=C['red_dk'])
     if K.get('knobs'):
-        kx = main_cx + (w / 2 - main_cx) * 0 + 0 if False else (w / 2 - 0.16)
+        kx = (w / 2 - 0.16) if not S_scheme.get('controls_right') else (w / 2 - 0.135)
         knob(body, kx, h * 0.42)
         knob(body, kx, h * 0.28)
     if K.get('speakon'):
@@ -858,6 +1088,9 @@ def build_cabinet(kind_id, scheme_id):
             for bzz in (0.13, h - 0.13):
                 bolt(body, bxx, bzz, y=-0.008, r=0.010)
 
+    # ---- rubber feet (floor cabinets)
+    if K.get('feet', True) and K.get('category') == 'sub':
+        feet(body, w, h, d)
     # ---- corner caps, handles
     if K.get('corners', True):
         corner_caps_v2(body, w, h, d, trim_col)
@@ -887,7 +1120,7 @@ def build_cabinet(kind_id, scheme_id):
         glow.merge(box_c(0, -0.012, h - 0.068, w * 0.28, 0.008, 0.009, gc))
 
     # ---- resolve driver slots
-    drivers = [(dt, (main_cx if dx == 'main' else dx), dz) for (dt, dx, dz) in K['drivers']]
+    drivers = drv
     _ = _scheme_or
     return dict(body=body, glow=glow, drivers=drivers, dims=(w, h, d), kind=kind_id, scheme=scheme_id)
 
