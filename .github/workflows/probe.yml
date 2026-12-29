@@ -7,8 +7,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Probe runner capabilities
         run: |
+          {
           echo "== blender =="; which blender || true; blender --version 2>/dev/null | head -2 || true
           echo "== python =="; python3 --version; pip --version
           echo "== node =="; node --version; npm --version
           echo "== cpu/mem =="; nproc; free -h | head -2
+          echo "== disk =="; df -h / | tail -1
           echo "== net =="; curl -sI https://download.blender.org/release/ | head -1
+          echo "== xvfb =="; which xvfb-run Xvfb || true
+          echo "== gpu =="; ls /dev/dri 2>/dev/null || echo "no dri"
+          } > probe.txt 2>&1
+          cat probe.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: probe.txt
