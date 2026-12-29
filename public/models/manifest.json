@@ -1,0 +1,1136 @@
+{
+ "version": 1,
+ "generator": "tools/blender/build_assets.py",
+ "kinds": {
+  "sub18": {
+   "w": 1.16,
+   "h": 0.96,
+   "d": 0.86,
+   "category": "sub",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "black",
+    "wood",
+    "cream",
+    "ice",
+    "vector",
+    "vector_r",
+    "mono"
+   ],
+   "drivers": [
+    {
+     "type": "driver18",
+     "pos": [
+      0.0,
+      0.63,
+      0.03
+     ]
+    }
+   ]
+  },
+  "kick15": {
+   "w": 0.98,
+   "h": 0.76,
+   "d": 0.68,
+   "category": "sub",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "black",
+    "wood",
+    "cream",
+    "ice",
+    "vector",
+    "vector_r",
+    "mono"
+   ],
+   "drivers": [
+    {
+     "type": "driver15",
+     "pos": [
+      0.0,
+      0.45,
+      0.03
+     ]
+    }
+   ]
+  },
+  "mid12": {
+   "w": 0.84,
+   "h": 0.64,
+   "d": 0.56,
+   "category": "mid",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "black",
+    "wood",
+    "cream",
+    "ice",
+    "vector",
+    "vector_r",
+    "mono"
+   ],
+   "drivers": [
+    {
+     "type": "driver12",
+     "pos": [
+      0.0,
+      0.36,
+      0.03
+     ]
+    }
+   ]
+  },
+  "top12": {
+   "w": 0.78,
+   "h": 0.62,
+   "d": 0.55,
+   "category": "top",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "black",
+    "wood",
+    "cream",
+    "ice",
+    "vector",
+    "vector_r",
+    "mono"
+   ],
+   "drivers": [
+    {
+     "type": "horn_sq",
+     "pos": [
+      0.0,
+      0.16,
+      0.03
+     ]
+    },
+    {
+     "type": "driver10",
+     "pos": [
+      0.0,
+      0.42,
+      0.03
+     ]
+    }
+   ]
+  },
+  "line": {
+   "w": 0.96,
+   "h": 0.42,
+   "d": 0.52,
+   "category": "line",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "black",
+    "wood",
+    "cream",
+    "ice",
+    "vector",
+    "vector_r",
+    "mono"
+   ],
+   "drivers": [
+    {
+     "type": "driver10",
+     "pos": [
+      -0.24,
+      0.21,
+      0.03
+     ]
+    },
+    {
+     "type": "driver10",
+     "pos": [
+      0.24,
+      0.21,
+      0.03
+     ]
+    }
+   ]
+  },
+  "horncab": {
+   "w": 0.88,
+   "h": 0.46,
+   "d": 0.62,
+   "category": "top",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "black",
+    "wood",
+    "cream",
+    "ice",
+    "vector",
+    "vector_r",
+    "mono"
+   ],
+   "drivers": [
+    {
+     "type": "horn_rect",
+     "pos": [
+      0.0,
+      0.23,
+      0.03
+     ]
+    }
+   ]
+  },
+  "tweeter": {
+   "w": 0.74,
+   "h": 0.2,
+   "d": 0.28,
+   "category": "top",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "black",
+    "wood",
+    "cream",
+    "ice",
+    "vector",
+    "vector_r",
+    "mono"
+   ],
+   "drivers": [
+    {
+     "type": "tweeter",
+     "pos": [
+      -0.24,
+      0.1,
+      0.03
+     ]
+    },
+    {
+     "type": "tweeter",
+     "pos": [
+      -0.08,
+      0.1,
+      0.03
+     ]
+    },
+    {
+     "type": "tweeter",
+     "pos": [
+      0.08,
+      0.1,
+      0.03
+     ]
+    },
+    {
+     "type": "tweeter",
+     "pos": [
+      0.24,
+      0.1,
+      0.03
+     ]
+    }
+   ]
+  },
+  "scoop": {
+   "w": 1.06,
+   "h": 0.86,
+   "d": 0.92,
+   "category": "sub",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "black",
+    "wood",
+    "cream",
+    "ice",
+    "vector",
+    "vector_r",
+    "mono"
+   ],
+   "drivers": [
+    {
+     "type": "driver18",
+     "pos": [
+      0.0,
+      0.6,
+      0.03
+     ]
+    }
+   ]
+  }
+ },
+ "schemes": {
+  "rasta": {
+   "body": "red",
+   "pattern": [
+    "v",
+    [
+     "yellow",
+     "green",
+     "red"
+    ]
+   ],
+   "trim": "metal",
+   "accent": "yellow",
+   "glow": null,
+   "cap": "cap_gold"
+  },
+  "rasta_g": {
+   "body": "green",
+   "pattern": [
+    "v",
+    [
+     "yellow",
+     "red",
+     "green"
+    ]
+   ],
+   "trim": "metal",
+   "accent": "yellow",
+   "glow": null,
+   "cap": "cap_gold"
+  },
+  "rasta_y": {
+   "body": "yellow",
+   "pattern": [
+    "v",
+    [
+     "red",
+     "green",
+     "yellow"
+    ]
+   ],
+   "trim": "metal",
+   "accent": "green",
+   "glow": null,
+   "cap": "cap_gold"
+  },
+  "gold": {
+   "body": "black",
+   "pattern": [
+    "h",
+    [
+     "yellow",
+     "black"
+    ]
+   ],
+   "trim": "metal",
+   "accent": "yellow",
+   "glow": null,
+   "cap": "cap_gold"
+  },
+  "black": {
+   "body": "black",
+   "pattern": [
+    "n",
+    [
+     "panel"
+    ]
+   ],
+   "trim": "metal_dk",
+   "accent": "metal",
+   "glow": "neon_cyan",
+   "cap": "cap_silver"
+  },
+  "wood": {
+   "body": "wood",
+   "pattern": [
+    "n",
+    [
+     "panel_dark"
+    ]
+   ],
+   "trim": "metal_dk",
+   "accent": "metal",
+   "glow": null,
+   "cap": "cap_gold"
+  },
+  "cream": {
+   "body": "cream",
+   "pattern": [
+    "h",
+    [
+     "red",
+     "cream"
+    ]
+   ],
+   "trim": "metal",
+   "accent": "red",
+   "glow": null,
+   "cap": "cap_white"
+  },
+  "ice": {
+   "body": "deep_blue",
+   "pattern": [
+    "n",
+    [
+     "panel"
+    ]
+   ],
+   "trim": "metal_dk",
+   "accent": "neon_cyan",
+   "glow": "neon_cyan",
+   "cap": "cap_silver"
+  },
+  "vector": {
+   "body": "black",
+   "pattern": [
+    "v",
+    [
+     "yellow",
+     "black"
+    ]
+   ],
+   "trim": "yellow",
+   "accent": "yellow",
+   "glow": "neon_pink",
+   "cap": "cap_gold"
+  },
+  "vector_r": {
+   "body": "black",
+   "pattern": [
+    "v",
+    [
+     "red",
+     "black"
+    ]
+   ],
+   "trim": "red",
+   "accent": "red",
+   "glow": "neon_pink",
+   "cap": "cap_gold"
+  },
+  "mono": {
+   "body": "panel",
+   "pattern": [
+    "n",
+    [
+     "grille"
+    ]
+   ],
+   "trim": "metal_dk",
+   "accent": "metal",
+   "glow": null,
+   "cap": "cap_silver"
+  }
+ },
+ "drivers": {
+  "driver18": {
+   "kind": "round",
+   "glow": true,
+   "ring": "neon_white",
+   "r": 0.225,
+   "w": null,
+   "h": null
+  },
+  "driver15": {
+   "kind": "round",
+   "glow": true,
+   "ring": "neon_white",
+   "r": 0.185,
+   "w": null,
+   "h": null
+  },
+  "driver12": {
+   "kind": "round",
+   "glow": true,
+   "ring": "neon_white",
+   "r": 0.15,
+   "w": null,
+   "h": null
+  },
+  "driver10": {
+   "kind": "round",
+   "glow": false,
+   "ring": "metal_lt",
+   "r": 0.125,
+   "w": null,
+   "h": null
+  },
+  "tweeter": {
+   "kind": "tweeter",
+   "glow": false,
+   "ring": "metal_lt",
+   "r": 0.055,
+   "w": null,
+   "h": null
+  },
+  "horn_sq": {
+   "kind": "horn",
+   "glow": false,
+   "ring": "metal_dk",
+   "r": null,
+   "w": 0.46,
+   "h": 0.17
+  },
+  "horn_rect": {
+   "kind": "horn",
+   "glow": false,
+   "ring": "metal_dk",
+   "r": null,
+   "w": 0.72,
+   "h": 0.3
+  },
+  "horn_line": {
+   "kind": "horn",
+   "glow": false,
+   "ring": "metal_dk",
+   "r": null,
+   "w": 0.7,
+   "h": 0.26
+  }
+ },
+ "stacks": {
+  "soundsystem": {
+   "levels": [
+    {
+     "kind": "sub18",
+     "z": 0.0,
+     "w": 1.16,
+     "h": 0.96,
+     "d": 0.86
+    },
+    {
+     "kind": "kick15",
+     "z": 0.96,
+     "w": 0.98,
+     "h": 0.76,
+     "d": 0.68
+    },
+    {
+     "kind": "top12",
+     "z": 1.72,
+     "w": 0.78,
+     "h": 0.62,
+     "d": 0.55
+    },
+    {
+     "kind": "horncab",
+     "z": 2.34,
+     "w": 0.88,
+     "h": 0.46,
+     "d": 0.62
+    }
+   ],
+   "height": 2.8
+  },
+  "dub": {
+   "levels": [
+    {
+     "kind": "sub18",
+     "z": 0.0,
+     "w": 1.16,
+     "h": 0.96,
+     "d": 0.86
+    },
+    {
+     "kind": "sub18",
+     "z": 0.96,
+     "w": 1.16,
+     "h": 0.96,
+     "d": 0.86
+    },
+    {
+     "kind": "kick15",
+     "z": 1.92,
+     "w": 0.98,
+     "h": 0.76,
+     "d": 0.68
+    },
+    {
+     "kind": "mid12",
+     "z": 2.68,
+     "w": 0.84,
+     "h": 0.64,
+     "d": 0.56
+    },
+    {
+     "kind": "horncab",
+     "z": 3.32,
+     "w": 0.88,
+     "h": 0.46,
+     "d": 0.62
+    },
+    {
+     "kind": "tweeter",
+     "z": 3.78,
+     "w": 0.74,
+     "h": 0.2,
+     "d": 0.28
+    }
+   ],
+   "height": 3.98
+  },
+  "festival": {
+   "levels": [
+    {
+     "kind": "sub18",
+     "z": 0.0,
+     "w": 1.16,
+     "h": 0.96,
+     "d": 0.86
+    },
+    {
+     "kind": "sub18",
+     "z": 0.96,
+     "w": 1.16,
+     "h": 0.96,
+     "d": 0.86
+    },
+    {
+     "kind": "line",
+     "z": 1.92,
+     "w": 0.96,
+     "h": 0.42,
+     "d": 0.52
+    },
+    {
+     "kind": "line",
+     "z": 2.34,
+     "w": 0.96,
+     "h": 0.42,
+     "d": 0.52
+    },
+    {
+     "kind": "line",
+     "z": 2.76,
+     "w": 0.96,
+     "h": 0.42,
+     "d": 0.52
+    },
+    {
+     "kind": "tweeter",
+     "z": 3.18,
+     "w": 0.74,
+     "h": 0.2,
+     "d": 0.28
+    }
+   ],
+   "height": 3.38
+  },
+  "rasta": {
+   "levels": [
+    {
+     "kind": "sub18",
+     "z": 0.0,
+     "w": 1.16,
+     "h": 0.96,
+     "d": 0.86
+    },
+    {
+     "kind": "mid12",
+     "z": 0.96,
+     "w": 0.84,
+     "h": 0.64,
+     "d": 0.56
+    },
+    {
+     "kind": "horncab",
+     "z": 1.6,
+     "w": 0.88,
+     "h": 0.46,
+     "d": 0.62
+    },
+    {
+     "kind": "tweeter",
+     "z": 2.06,
+     "w": 0.74,
+     "h": 0.2,
+     "d": 0.28
+    }
+   ],
+   "height": 2.26
+  },
+  "bank": {
+   "levels": [
+    {
+     "kind": "sub18",
+     "z": 0.0,
+     "w": 1.16,
+     "h": 0.96,
+     "d": 0.86
+    },
+    {
+     "kind": "kick15",
+     "z": 0.96,
+     "w": 0.98,
+     "h": 0.76,
+     "d": 0.68
+    },
+    {
+     "kind": "mid12",
+     "z": 1.72,
+     "w": 0.84,
+     "h": 0.64,
+     "d": 0.56
+    },
+    {
+     "kind": "top12",
+     "z": 2.36,
+     "w": 0.78,
+     "h": 0.62,
+     "d": 0.55
+    }
+   ],
+   "height": 2.98
+  },
+  "club": {
+   "levels": [
+    {
+     "kind": "kick15",
+     "z": 0.0,
+     "w": 0.98,
+     "h": 0.76,
+     "d": 0.68
+    },
+    {
+     "kind": "top12",
+     "z": 0.76,
+     "w": 0.78,
+     "h": 0.62,
+     "d": 0.55
+    }
+   ],
+   "height": 1.38
+  },
+  "scoop": {
+   "levels": [
+    {
+     "kind": "scoop",
+     "z": 0.0,
+     "w": 1.06,
+     "h": 0.86,
+     "d": 0.92
+    },
+    {
+     "kind": "mid12",
+     "z": 0.86,
+     "w": 0.84,
+     "h": 0.64,
+     "d": 0.56
+    },
+    {
+     "kind": "top12",
+     "z": 1.5,
+     "w": 0.78,
+     "h": 0.62,
+     "d": 0.55
+    },
+    {
+     "kind": "tweeter",
+     "z": 2.12,
+     "w": 0.74,
+     "h": 0.2,
+     "d": 0.28
+    }
+   ],
+   "height": 2.32
+  }
+ },
+ "stats": {
+  "cabinets": {
+   "sub18__rasta": {
+    "tris": 626,
+    "bytes": 51268
+   },
+   "sub18__rasta_g": {
+    "tris": 626,
+    "bytes": 51276
+   },
+   "sub18__rasta_y": {
+    "tris": 626,
+    "bytes": 51276
+   },
+   "sub18__gold": {
+    "tris": 624,
+    "bytes": 51108
+   },
+   "sub18__black": {
+    "tris": 586,
+    "bytes": 48244
+   },
+   "sub18__wood": {
+    "tris": 562,
+    "bytes": 45000
+   },
+   "sub18__cream": {
+    "tris": 612,
+    "bytes": 48904
+   },
+   "sub18__ice": {
+    "tris": 586,
+    "bytes": 48236
+   },
+   "sub18__vector": {
+    "tris": 636,
+    "bytes": 52148
+   },
+   "sub18__vector_r": {
+    "tris": 636,
+    "bytes": 52156
+   },
+   "sub18__mono": {
+    "tris": 562,
+    "bytes": 45000
+   },
+   "kick15__rasta": {
+    "tris": 1086,
+    "bytes": 56620
+   },
+   "kick15__rasta_g": {
+    "tris": 1086,
+    "bytes": 56628
+   },
+   "kick15__rasta_y": {
+    "tris": 1086,
+    "bytes": 56628
+   },
+   "kick15__gold": {
+    "tris": 1084,
+    "bytes": 56460
+   },
+   "kick15__black": {
+    "tris": 1046,
+    "bytes": 53600
+   },
+   "kick15__wood": {
+    "tris": 1022,
+    "bytes": 50356
+   },
+   "kick15__cream": {
+    "tris": 1072,
+    "bytes": 54256
+   },
+   "kick15__ice": {
+    "tris": 1046,
+    "bytes": 53592
+   },
+   "kick15__vector": {
+    "tris": 1096,
+    "bytes": 57504
+   },
+   "kick15__vector_r": {
+    "tris": 1096,
+    "bytes": 57512
+   },
+   "kick15__mono": {
+    "tris": 1022,
+    "bytes": 50356
+   },
+   "mid12__rasta": {
+    "tris": 522,
+    "bytes": 43156
+   },
+   "mid12__rasta_g": {
+    "tris": 522,
+    "bytes": 43164
+   },
+   "mid12__rasta_y": {
+    "tris": 522,
+    "bytes": 43164
+   },
+   "mid12__gold": {
+    "tris": 520,
+    "bytes": 42996
+   },
+   "mid12__black": {
+    "tris": 482,
+    "bytes": 40132
+   },
+   "mid12__wood": {
+    "tris": 458,
+    "bytes": 36888
+   },
+   "mid12__cream": {
+    "tris": 508,
+    "bytes": 40792
+   },
+   "mid12__ice": {
+    "tris": 482,
+    "bytes": 40124
+   },
+   "mid12__vector": {
+    "tris": 532,
+    "bytes": 44036
+   },
+   "mid12__vector_r": {
+    "tris": 532,
+    "bytes": 44044
+   },
+   "mid12__mono": {
+    "tris": 458,
+    "bytes": 36888
+   },
+   "top12__rasta": {
+    "tris": 342,
+    "bytes": 29108
+   },
+   "top12__rasta_g": {
+    "tris": 342,
+    "bytes": 29116
+   },
+   "top12__rasta_y": {
+    "tris": 342,
+    "bytes": 29116
+   },
+   "top12__gold": {
+    "tris": 340,
+    "bytes": 28948
+   },
+   "top12__black": {
+    "tris": 302,
+    "bytes": 26084
+   },
+   "top12__wood": {
+    "tris": 278,
+    "bytes": 22844
+   },
+   "top12__cream": {
+    "tris": 328,
+    "bytes": 26744
+   },
+   "top12__ice": {
+    "tris": 302,
+    "bytes": 26076
+   },
+   "top12__vector": {
+    "tris": 352,
+    "bytes": 29988
+   },
+   "top12__vector_r": {
+    "tris": 352,
+    "bytes": 29996
+   },
+   "top12__mono": {
+    "tris": 278,
+    "bytes": 22844
+   },
+   "line__rasta": {
+    "tris": 438,
+    "bytes": 36600
+   },
+   "line__rasta_g": {
+    "tris": 438,
+    "bytes": 36608
+   },
+   "line__rasta_y": {
+    "tris": 438,
+    "bytes": 36608
+   },
+   "line__gold": {
+    "tris": 436,
+    "bytes": 36440
+   },
+   "line__black": {
+    "tris": 398,
+    "bytes": 33572
+   },
+   "line__wood": {
+    "tris": 374,
+    "bytes": 30328
+   },
+   "line__cream": {
+    "tris": 424,
+    "bytes": 34236
+   },
+   "line__ice": {
+    "tris": 398,
+    "bytes": 33564
+   },
+   "line__vector": {
+    "tris": 448,
+    "bytes": 37480
+   },
+   "line__vector_r": {
+    "tris": 448,
+    "bytes": 37488
+   },
+   "line__mono": {
+    "tris": 374,
+    "bytes": 30328
+   },
+   "horncab__rasta": {
+    "tris": 438,
+    "bytes": 36608
+   },
+   "horncab__rasta_g": {
+    "tris": 438,
+    "bytes": 36616
+   },
+   "horncab__rasta_y": {
+    "tris": 438,
+    "bytes": 36616
+   },
+   "horncab__gold": {
+    "tris": 436,
+    "bytes": 36452
+   },
+   "horncab__black": {
+    "tris": 398,
+    "bytes": 33584
+   },
+   "horncab__wood": {
+    "tris": 374,
+    "bytes": 30336
+   },
+   "horncab__cream": {
+    "tris": 424,
+    "bytes": 34244
+   },
+   "horncab__ice": {
+    "tris": 398,
+    "bytes": 33576
+   },
+   "horncab__vector": {
+    "tris": 448,
+    "bytes": 37492
+   },
+   "horncab__vector_r": {
+    "tris": 448,
+    "bytes": 37500
+   },
+   "horncab__mono": {
+    "tris": 374,
+    "bytes": 30336
+   },
+   "tweeter__rasta": {
+    "tris": 150,
+    "bytes": 14136
+   },
+   "tweeter__rasta_g": {
+    "tris": 150,
+    "bytes": 14144
+   },
+   "tweeter__rasta_y": {
+    "tris": 150,
+    "bytes": 14144
+   },
+   "tweeter__gold": {
+    "tris": 148,
+    "bytes": 13976
+   },
+   "tweeter__black": {
+    "tris": 110,
+    "bytes": 11112
+   },
+   "tweeter__wood": {
+    "tris": 86,
+    "bytes": 7868
+   },
+   "tweeter__cream": {
+    "tris": 136,
+    "bytes": 11768
+   },
+   "tweeter__ice": {
+    "tris": 110,
+    "bytes": 11104
+   },
+   "tweeter__vector": {
+    "tris": 160,
+    "bytes": 15020
+   },
+   "tweeter__vector_r": {
+    "tris": 160,
+    "bytes": 15028
+   },
+   "tweeter__mono": {
+    "tris": 86,
+    "bytes": 7868
+   },
+   "scoop__rasta": {
+    "tris": 748,
+    "bytes": 50848
+   },
+   "scoop__rasta_g": {
+    "tris": 748,
+    "bytes": 50856
+   },
+   "scoop__rasta_y": {
+    "tris": 748,
+    "bytes": 50856
+   },
+   "scoop__gold": {
+    "tris": 746,
+    "bytes": 50688
+   },
+   "scoop__black": {
+    "tris": 708,
+    "bytes": 47824
+   },
+   "scoop__wood": {
+    "tris": 684,
+    "bytes": 44580
+   },
+   "scoop__cream": {
+    "tris": 734,
+    "bytes": 48484
+   },
+   "scoop__ice": {
+    "tris": 708,
+    "bytes": 47816
+   },
+   "scoop__vector": {
+    "tris": 758,
+    "bytes": 51728
+   },
+   "scoop__vector_r": {
+    "tris": 758,
+    "bytes": 51736
+   },
+   "scoop__mono": {
+    "tris": 684,
+    "bytes": 44580
+   }
+  },
+  "drivers": {
+   "driver18": {
+    "tris": 1024,
+    "bytes": 43228
+   },
+   "driver15": {
+    "tris": 936,
+    "bytes": 40220
+   },
+   "driver12": {
+    "tris": 848,
+    "bytes": 37200
+   },
+   "driver10": {
+    "tris": 712,
+    "bytes": 31176
+   },
+   "tweeter": {
+    "tris": 400,
+    "bytes": 16728
+   },
+   "horn_sq": {
+    "tris": 124,
+    "bytes": 9560
+   },
+   "horn_rect": {
+    "tris": 124,
+    "bytes": 9568
+   },
+   "horn_line": {
+    "tris": 124,
+    "bytes": 9564
+   }
+  }
+ }
+}

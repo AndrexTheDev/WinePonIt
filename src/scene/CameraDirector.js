@@ -21,16 +21,17 @@ function noise(t, seed = 0) {
 const PRESETS = {
   film: {
     label: 'Film',
-    pos: [0.0, 1.45, 5.6],
-    target: [0.0, 1.1, 0.2],
-    fov: 30,
+    pos: [0.0, 1.5, 7.4],
+    target: [0.0, 1.15, -0.4],
+    fov: 35,
     transition: 0.6,
     motion(t, s) {
-      // slow cinematic push-in + breathing drift
-      const push = Math.sin(t * 0.11) * 0.55;
-      s.pos.set(Math.sin(t * 0.23) * 0.22, 1.45 + Math.sin(t * 0.31) * 0.05, 5.6 - push);
-      s.target.set(Math.sin(t * 0.17) * 0.15, 1.1 + Math.sin(t * 0.21) * 0.03, 0.2);
-      s.fov = 30 - push * 0.7;
+      // slow cinematic push-in + breathing drift; frames the dancer with the
+      // two flanking stacks and the DJ booth behind.
+      const push = Math.sin(t * 0.11) * 0.6;
+      s.pos.set(Math.sin(t * 0.23) * 0.28, 1.5 + Math.sin(t * 0.31) * 0.05, 7.4 - push);
+      s.target.set(Math.sin(t * 0.17) * 0.18, 1.15 + Math.sin(t * 0.21) * 0.03, -0.4);
+      s.fov = 35 - push * 0.8;
     },
   },
   phone: {

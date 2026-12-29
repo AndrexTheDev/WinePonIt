@@ -1,53 +1,59 @@
 import * as THREE from 'three';
 import { store } from '../state.js';
 import { SpeakerStack } from './SpeakerStack.js';
-import { Dancer } from './Dancer.js';
+import { CabinetLibrary } from './CabinetLibrary.js';
+import { DancerGLB as Dancer } from './DancerGLB.js';
 
 // ---------------------------------------------------------------------------
 // Stage — the whole 3D world: floor, LED wall, truss, light rig, haze,
 // particles, speaker stacks and dancers. Owns everything except camera+post.
 // ---------------------------------------------------------------------------
 
+// Each layout = 4 stack positions: [x, z, side, stackPreset, scale, schemes]
+// schemes: per-level cabinet skin (bottom→top), null = default look.
+// Each layout = stack positions: [x, z, side, stackPreset, scale, schemes]
+// schemes: per-level cabinet skin (bottom→top), null = default look.
+// Stacks flank the DJ booth (booth spans x=-1.85..1.85 at z=-3.55) and sit
+// slightly forward (+z) so they are not hidden behind it in the film shot.
 const LAYOUTS = {
-  // [x, z, side, blueprint]
   classic: [
-    [-4.6, -1.6, -1, 'classic'],
-    [4.6, -1.6, 1, 'classic'],
-    [-7.4, -2.6, -1, 'arena'],
-    [7.4, -2.6, 1, 'arena'],
+    [-3.15, -2.3, -1, 'soundsystem', 0.98, ['rasta', 'gold', 'black', 'black']],
+    [3.15, -2.3, 1, 'soundsystem', 0.98, ['rasta_g', 'gold', 'black', 'black']],
+    [-6.1, -3.1, -1, 'dub', 1.28, ['rasta', 'rasta_g', 'gold', 'rasta_y', 'black', 'black']],
+    [6.1, -3.1, 1, 'dub', 1.28, ['rasta_g', 'rasta', 'gold', 'rasta_y', 'black', 'black']],
   ],
   arena: [
-    [-3.6, -2.2, -1, 'arena'],
-    [3.6, -2.2, 1, 'arena'],
-    [-7.0, -2.8, -1, 'arena'],
-    [7.0, -2.8, 1, 'arena'],
+    [-3.0, -2.3, -1, 'dub', 0.95, ['rasta', 'rasta_g', 'gold', 'black', 'black', 'black']],
+    [3.0, -2.3, 1, 'dub', 0.95, ['rasta_g', 'rasta', 'gold', 'black', 'black', 'black']],
+    [-6.2, -3.1, -1, 'festival', 1.12, ['rasta', 'rasta_g', 'black', 'black', 'black', 'black']],
+    [6.2, -3.1, 1, 'festival', 1.12, ['rasta_g', 'rasta', 'black', 'black', 'black', 'black']],
   ],
   symmetric: [
-    [-3.2, -1.4, -1, 'classic'],
-    [3.2, -1.4, 1, 'classic'],
+    [-3.4, -1.9, -1, 'rasta', 1.0, ['rasta', 'black', 'black', 'black']],
+    [3.4, -1.9, 1, 'rasta', 1.0, ['rasta_g', 'black', 'black', 'black']],
   ],
   minimal: [
-    [-4.2, -2.0, -1, 'classic'],
-    [4.2, -2.0, 1, 'classic'],
+    [-4.0, -2.2, -1, 'bank', 1.0, ['rasta', 'gold', 'black', 'black']],
+    [4.0, -2.2, 1, 'bank', 1.0, ['rasta_g', 'gold', 'black', 'black']],
   ],
 };
 
 const VIBES = {
   neon: {
     key: '#7a6cff', fill: '#ff2d75', rim: '#00e5ff', led: ['#ff2d75', '#7a6cff', '#00e5ff'],
-    fog: '#07060f', floor: '#0a0a12', accent: '#ff2d75', lamp: '#ff2d75', ledIntensity: 1.0,
+    fog: '#07060f', floor: '#0a0a12', accent: '#ff2d75', lamp: '#ff2d75', ledIntensity: 1.0, glowBoost: 1.6,
   },
   sunset: {
     key: '#ff8a3d', fill: '#ff2d75', rim: '#ffd166', led: ['#ff5e3a', '#ffb347', '#ff2d75'],
-    fog: '#160a08', floor: '#120b0a', accent: '#ff8a3d', lamp: '#ffb347', ledIntensity: 0.55,
+    fog: '#160a08', floor: '#120b0a', accent: '#ff8a3d', lamp: '#ffb347', ledIntensity: 0.55, glowBoost: 1.5,
   },
   ice: {
     key: '#4fc3ff', fill: '#7d8cff', rim: '#a7f3ff', led: ['#2f9bff', '#a7f3ff', '#6f7dff'],
-    fog: '#040a12', floor: '#080c14', accent: '#4fc3ff', lamp: '#7de3ff', ledIntensity: 1.0,
+    fog: '#040a12', floor: '#080c14', accent: '#4fc3ff', lamp: '#7de3ff', ledIntensity: 1.0, glowBoost: 1.6,
   },
   mono: {
     key: '#ffffff', fill: '#bbbbbb', rim: '#888888', led: ['#ffffff', '#bdbdbd', '#7c7c7c'],
-    fog: '#050505', floor: '#0b0b0b', accent: '#e6e6e6', lamp: '#ffffff', ledIntensity: 0.8,
+    fog: '#050505', floor: '#0b0b0b', accent: '#e6e6e6', lamp: '#ffffff', ledIntensity: 0.8, glowBoost: 1.2,
   },
 };
 
@@ -75,13 +81,22 @@ export class Stage {
     this._beatPulse = 0;
     this._floorKick = 0;
 
+    this.library = new CabinetLibrary();
+    this.libraryReady = this.library.load().then(() => {
+      this._buildLayout(store.get('speakerLayout') || 'classic');
+      return true;
+    }).catch((err) => {
+      console.warn('[Stage] cabinet library failed to load:', err?.message || err);
+      this.libraryError = err;
+      return false;
+    });
+
     this._buildEnvironment();
     this._buildLights();
 
     this.vibe = store.get('vibe');
     this._applyVibe(this.vibe);
 
-    this._buildLayout(store.get('speakerLayout') || 'classic');
     this._syncDancerCount(store.get('dancerCount') || 1);
     this._applyDancerOptions();
 
@@ -111,8 +126,8 @@ export class Stage {
     const floorGeo = new THREE.PlaneGeometry(60, 60, 1, 1);
     const floorMat = new THREE.MeshStandardMaterial({
       color: '#0a0a12',
-      roughness: 0.42,
-      metalness: 0.55,
+      roughness: 0.7,
+      metalness: 0.28,
       envMapIntensity: 0.7,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
@@ -583,13 +598,18 @@ export class Stage {
     if (this.rimLight) this.rimLight.color.set(v.rim);
     if (this.rimLight2) this.rimLight2.color.set(v.rim);
 
-    // speaker stack palettes
+    // speaker stack palettes: stacks take the accent colour; the shared glow
+    // material (rings + LED strips) is tinted with the vibe's lamp colour.
     for (const s of this.stacks) s.setPalette(v.accent);
+    if (this.library?.glowMaterial) {
+      this.library.glowMaterial.emissive.set(v.lamp);
+      this.library.glowMaterial.emissiveIntensity = v.glowBoost ?? 1.5;
+    }
   }
 
   _buildLights() {
     if (this.keyLight) return;
-    const hemi = new THREE.HemisphereLight('#4a4a8a', '#0a0a10', 0.5);
+    const hemi = new THREE.HemisphereLight('#4a4a8a', '#0a0a10', 0.62);
     this.scene.add(hemi);
     this._disposables.push(hemi);
 
@@ -609,6 +629,24 @@ export class Stage {
     this.rimLight2 = new THREE.PointLight('#7a6cff', 7, 26, 2);
     this.rimLight2.position.set(0, 3.2, -3.6);
     this.scene.add(this.rimLight2);
+
+    // Front wash for the speaker stacks: a neutral directional key from the
+    // audience side so the rasta / gold colour blocking reads at any distance
+    // (directional = no falloff, cheap, works on integrated GPUs).
+    this.stackWashes = [];
+    const frontKey = new THREE.DirectionalLight('#fff3e2', 0.95);
+    frontKey.position.set(2.5, 6.0, 9.0);
+    frontKey.target.position.set(0, 1.2, -1.6);
+    this.scene.add(frontKey, frontKey.target);
+    this.stackWashes.push(frontKey);
+    this._disposables.push(frontKey, frontKey.target);
+
+    const sideFill = new THREE.DirectionalLight('#8fd0ff', 0.35);
+    sideFill.position.set(-8.0, 3.0, 2.0);
+    sideFill.target.position.set(0, 1.0, -2.0);
+    this.scene.add(sideFill, sideFill.target);
+    this.stackWashes.push(sideFill);
+    this._disposables.push(sideFill, sideFill.target);
   }
 
   // -------------------------------------------------------------------------
@@ -620,27 +658,41 @@ export class Stage {
       s.dispose();
     }
     this.stacks = [];
+    if (!this.library.loaded) {
+      // library not loaded yet: the load promise calls _buildLayout again
+      return;
+    }
     const layout = LAYOUTS[name] || LAYOUTS.classic;
     const palette = this.vibeDef?.accent || '#ff2d75';
     const lowEnd = store.get('lowEnd');
-    for (const [x, z, side, bp] of layout) {
-      // low-end mode: keep 2 stacks on the classic layout only
+    const token = (this._layoutToken = (this._layoutToken || 0) + 1);
+    for (const [x, z, side, stackId, scale = 1, schemes = null] of layout) {
       if (lowEnd && this.stacks.length >= 2) break;
       const stack = new SpeakerStack({
         bus: this.bus,
-        blueprint: lowEnd ? 'classic' : bp,
+        library: this.library,
+        stackId: lowEnd ? 'soundsystem' : stackId,
         palette,
         side,
+        schemes: lowEnd ? null : schemes,
       });
-      // stacks face the audience (+z) with a slight inward turn
       stack.group.position.set(x, 0, z);
       stack.group.rotation.y = -x * 0.035;
-      const s = Math.abs(x) > 6 ? 1.28 : 1.0;
-      stack.group.scale.setScalar(s);
-      stack._baseScale = s;
+      stack.group.scale.setScalar(scale);
       this.group.add(stack.group);
       this.stacks.push(stack);
     }
+    // stale async stacks (layout switched while loading) remove themselves
+    const my = this.stacks;
+    Promise.all(my.map((st) => st._buildPromise)).then(() => {
+      if (this._layoutToken !== token) return;
+      for (const st of my) {
+        if (!this.stacks.includes(st)) {
+          this.group.remove(st.group);
+          st.dispose();
+        }
+      }
+    });
     this._applyVibe(this.vibe);
   }
 
@@ -712,11 +764,13 @@ export class Stage {
       for (const h of this.haze) h.mesh.visible = false;
       if (this.particles) this.particles.visible = false;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = 1.4;
+      for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 0.9 : 7;
     } else {
       for (const l of this.lamps) l.cone.visible = true;
       for (const h of this.haze) h.mesh.visible = true;
       if (this.particles) this.particles.visible = store.get('particles');
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = this._ledBaseIntensity ?? 1;
+      for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? (w === this.stackWashes[0] ? 0.95 : 0.35) : 9;
     }
   }
 
@@ -844,7 +898,12 @@ export class Stage {
 
     // --- speakers ---
     for (const s of this.stacks) {
-      s.update(bass, mid, treble, dt, playing);
+      if (s.ready) s.update(bass, mid, treble, dt, playing);
+    }
+    if (this.library?.glowMaterial) {
+      // emissive pulse of all rings / LED strips with bass + beat
+      const gm = this.library.glowMaterial;
+      gm.emissiveIntensity = (this.vibeDef?.glowBoost ?? 1.5) * (0.55 + this._bassAvg * 0.9 + beat * 1.1);
     }
 
     // --- dancers ---
