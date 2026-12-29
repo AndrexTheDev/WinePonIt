@@ -1,0 +1,17 @@
+== WinePonIt asset validation ==
+cabinets: 88 GLBs, 3269 KB, tris min/median/max 86/458/1096
+driver driver10     712 tris   30.4 KB  nodes=4
+driver driver12     848 tris   36.3 KB  nodes=4
+driver driver15     936 tris   39.3 KB  nodes=4
+driver driver18    1024 tris   42.2 KB  nodes=4
+driver horn_line    124 tris    9.3 KB  nodes=2
+driver horn_rect    124 tris    9.3 KB  nodes=2
+driver horn_sq      124 tris    9.3 KB  nodes=2
+driver tweeter      400 tris   16.3 KB  nodes=4
+drivers: 8 GLBs, 193 KB
+dancer rig: 1148 KB, 6916 tris, skins=1, 30 clips
+clips: Cheering(1.67s), Crouching(1.04s), Dodge_Left(0.38s), Dodge_Right(0.38s), Hit_A(0.67s), Hit_B(0.83s), Idle_A(1.04s), Idle_B(2.12s), Interact(1.29s), Jump_Full_Short(1.17s), Jump_Idle(1.04s), Jump_Land(0.67s), Jump_Start(0.58s), Melee_1H_Attack_Slice_Horizontal(1.33s), Melee_2H_Attack_Spin(2.38s), Melee_Unarmed_Attack_Kick(0.92s), Melee_Unarmed_Attack_Punch_A(1.17s), Melee_Unarmed_Idle(1.04s), PickUp(1.29s), Push_Ups(1s), Ranged_Magic_Raise(2.08s), Ranged_Magic_Shoot(0.92s), Running_A(0.79s), Sit_Floor_Idle(4s), Sit_Ups(1.71s), Sneaking(2.12s), Throw(1.33s), Use_Item(1.58s), Walking_A(1.04s), Waving(2.12s)
+kinds=8 schemes=11 drivers=8 stacks=7
+previews: 23 PNGs in docs/models
+
+RESULT: OK (all checks passed)
