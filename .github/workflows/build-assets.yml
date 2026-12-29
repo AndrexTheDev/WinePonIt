@@ -12,6 +12,7 @@ on:
   push:
     paths:
       - 'tools/blender/**'
+      - 'tools/fetch_kaykit.py'
       - '.github/workflows/build-assets.yml'
 
 permissions:
@@ -24,8 +25,6 @@ concurrency:
 env:
   BLENDER_VERSION: '4.2.23'
   BLENDER_SERIES: 'Blender4.2'
-  KAYKIT_REPO: 'GeorgeQLe/assets-kaykit-3d-characters'
-  KAYKIT_REF: 'HEAD'
 
 jobs:
   build-assets:
@@ -57,45 +56,7 @@ jobs:
           sudo apt-get install -y -qq libxkbcommon0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxrandr2 libgl1 libegl1 libsm6 libice6 || true
 
       - name: Fetch CC0 KayKit animation + mannequin GLBs
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/kaykit
-          API="https://api.github.com/repos/${KAYKIT_REPO}"
-          H=(-H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json")
-          # tree listing once
-          curl -fsSL "${H[@]}" "$API/git/trees/${KAYKIT_REF}?recursive=1" -o /tmp/kaykit_tree.json
-          python3 - <<'PY'
-import json
-tree = json.load(open('/tmp/kaykit_tree.json'))['tree']
-want = {}
-for it in tree:
-    p = it['path']
-    if p.startswith('assets/kaykit/character-animations-1.1/Animations/gltf/Rig_Medium/Rig_Medium_') and p.endswith('.glb'):
-        want[p.rsplit('/', 1)[-1]] = it['sha']
-    if p == 'assets/kaykit/character-animations-1.1/Mannequin Character/characters/Mannequin_Medium.glb':
-        want['Mannequin_Medium.glb'] = it['sha']
-json.dump(want, open('/tmp/kaykit_want.json', 'w'), indent=1)
-print('files to fetch:', len(want))
-for k in sorted(want): print(' ', k)
-PY
-          python3 - <<'PY'
-import json, base64, subprocess, os
-want = json.load(open('/tmp/kaykit_want.json'))
-token = os.environ['GITHUB_TOKEN']
-repo = os.environ['KAYKIT_REPO']
-for name, sha in want.items():
-    out = '/tmp/kaykit/' + name
-    if os.path.exists(out) and os.path.getsize(out) > 1000:
-        continue
-    r = subprocess.run(['curl', '-fsSL', '-H', f'Authorization: Bearer {token}',
-                        f'https://api.github.com/repos/{repo}/git/blobs/{sha}'], capture_output=True, check=True)
-    blob = json.loads(r.stdout)
-    data = base64.b64decode(blob['content'])
-    with open(out, 'wb') as fh:
-        fh.write(data)
-    print(name, len(data), 'bytes')
-PY
-          ls -la /tmp/kaykit | head -20
+        run: python3 tools/fetch_kaykit.py --out /tmp/kaykit
 
       - name: Build speaker cabinet + driver GLBs (headless Blender)
         run: |
@@ -119,13 +80,13 @@ PY
       - name: Soft-renderer previews (numpy, no GPU)
         run: |
           set -euo pipefail
-          pip install --quiet numpy pillow || pip3 install --quiet --break-system-packages numpy pillow
-          python3 tools/blender/preview_assets.py --out docs/models 2>&1 | tee /tmp/preview.log
-          ls -la docs/models
+          python3 -m pip install --quiet numpy pillow || python3 -m pip install --quiet --break-system-packages numpy pillow
+          python3 tools/blender/preview_assets.py --out docs/models
 
       - name: Validate GLBs + write CI report
         run: |
           set -euo pipefail
+          mkdir -p tools/reports
           python3 tools/blender/ci_report.py > tools/reports/build_assets.txt
           cat tools/reports/build_assets.txt
 
