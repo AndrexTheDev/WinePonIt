@@ -93,19 +93,6 @@ const PRESETS = {
       s.roll = t * 0.04;
     },
   },
-  dj: {
-    label: 'DJ',
-    pos: [0.0, 1.85, -4.2],
-    target: [0.0, 1.25, 0.8],
-    fov: 54,
-    transition: 0.55,
-    motion(t, s, beat) {
-      // POV from behind the decks: slight bob with the kick
-      s.pos.set(Math.sin(t * 0.4) * 0.12, 1.85 + beat * 0.04 + Math.sin(t * 0.8) * 0.02, -4.2);
-      s.target.set(Math.sin(t * 0.33) * 0.1, 1.25 + beat * 0.05, 0.8);
-      s.roll = Math.sin(t * 0.6) * 0.012;
-    },
-  },
   backdrop: {
     label: 'Projektor',
     // 16:9 projector framing: wide, slightly high, gentle drift only — the
@@ -124,7 +111,7 @@ const PRESETS = {
   },
 };
 
-const AUTO_POOL = ['film', 'phone', 'wide', 'close', 'topdown', 'dj', 'backdrop'];
+const AUTO_POOL = ['film', 'phone', 'wide', 'close', 'topdown', 'backdrop'];
 
 export class CameraDirector {
   constructor(camera) {

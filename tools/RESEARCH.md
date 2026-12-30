@@ -404,3 +404,31 @@ dance styles must be curated sequences of the closest movements.
   the manifest drives the library).
 * Dancers: swap in KayKit adventurer characters or Quaternius clips via the same
   merge script; style sequences are data in `DANCE_STYLES`.
+
+## v7 — 3D-Ausbau, kein virtueller DJ
+
+**Anforderung:** Der DJ ist echt und steht später zentral vor der Projektionsleinwand → kein
+DJ-Pult/DJ-POV im Szenario; Tänzerinnen stehen **neben** dem DJ; 3D generell aufwerten.
+
+**Umsetzung (gemessen/verifiziert via Playwright, 0 Fehler):**
+- **DJ-Pult entfernt**: `Stage._buildDJbooth()` + `deckRings` gelöscht; `dj`-Kamera-Preset
+  entfernt (`CAMERA_PRESETS` jetzt 7); Tastenbelegung `1–7`.
+- **Dancer-Slots**: `DANCER_SLOTS_BACKDROP` = (±1.25, −1.3) innen, (±2.3, −0.9) außen —
+  direkt links/rechts neben der dunklen DJ-Mitte, yaw leicht nach innen.
+- **Lattice-Truss** statt Vollbalken: 32 Chord-Röhren + 1056 Diagonalen als 2 InstancedMesh
+  (4-Kant-Fachwerk, 2 horizontale Träger + 4 Eck-Türme, 0.5 m Fachteilung).
+- **Venue-Shell**: Rückwand + 2 Seitenwände mit 18 Akustik-Boxen (InstancedMesh), LED-Wand
+  mit Rahmen (Posts/Rails, eigene `ledFrame`-Group, im Projektor-Modus mit ausgeblendet)
+  auf 0.5 m Riser.
+- **Boden**: satiniertes Beton-Material (r 0.5, m 0.22, env 0.4) + additiver Lichtpool
+  (Canvas-Radialgradient, beat-reaktiv).
+- **IBL**: prozedurale dunkle Club-Environment (schwarzer Raum + 6 farbige Leuchtstreifen)
+  → PMREM → `scene.environment`; lowEnd schaltet sie ab. `envMapIntensity`: Boden 0.4,
+  Matte 0.5, Gloss 1.0 (clearcoat 1.0, roughness 0.20), Steel 1.2, Tänzer 0.4, Crowd 0.05.
+- **Schatten**: Key-Spot `castShadow`, 1024² PCF-soft, near 3 / far 30, bias −0.0025;
+  Stacks (`CabinetLibrary` body) + Dancer-Meshes casten/receiven.
+- **Tänzerinnen**: Hair-Shell aus dem echten Kopf-Mesh (Dreiecke oberhalb Haaransatz-Kurve
+  `y = 1.62 + 1.36·t²`, entlang Normale +0.048 aufgeblasen, an dasselbe Skelett gebunden
+  → folgt jeder Animation), 4 Frisuren (lang / Pferdeschwanz / Dutt / Bob) am `head`-Bone,
+  Augen + Mund, Kopf-Scale 0.84.
+- **Performance**: full 193 calls / 128 743 Tris, lowEnd 80 / 60 182.

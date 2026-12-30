@@ -22,7 +22,6 @@ const CAMERA_LABELS = {
   wide: 'Wide',
   close: 'Close',
   topdown: 'Top-Down',
-  dj: 'DJ-POV',
   backdrop: 'Projektor',
   auto: 'Auto-Director',
 };
@@ -505,7 +504,7 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
       else document.exitFullscreen?.();
     } else if (key === 'p') {
       store.set('projectorMode', !store.get('projectorMode'));
-    } else if (key >= '1' && key <= '8') {
+    } else if (key >= '1' && key <= '7') {
       const idx = parseInt(key, 10) - 1;
       const preset = CAMERA_PRESETS[idx];
       if (preset) {

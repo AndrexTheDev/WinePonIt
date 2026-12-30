@@ -11,7 +11,7 @@ const DEFAULTS = {
   sensitivity: 1.0,
 
   // ---- camera ----
-  camera: 'film', // film | phone | wide | close | topdown | dj | auto
+  camera: 'film', // film | phone | wide | close | topdown | backdrop | auto
   autoDirector: false,
   cutEvery: 4, // beats between auto cuts
 
@@ -60,7 +60,7 @@ const DEFAULTS = {
   lowEnd: false,
 };
 
-export const CAMERA_PRESETS = ['film', 'phone', 'wide', 'close', 'topdown', 'dj', 'backdrop', 'auto'];
+export const CAMERA_PRESETS = ['film', 'phone', 'wide', 'close', 'topdown', 'backdrop', 'auto'];
 export const DANCE_STYLES = ['wine', 'bogle', 'williebounce', 'wackydip', 'skank', 'hype', 'gunfinger', 'spintrick', 'gunstep', 'auto'];
 export const LAYOUTS = ['classic', 'arena', 'symmetric', 'minimal', 'wall', 'pro'];
 export const TOWER_KINDS = ['sub18', 'kick15', 'scoop', 'mid15', 'mid12', 'mid_narrow', 'top12', 'line', 'horncab', 'hornrow', 'tweeter', 'tweeter_c', 'tweeter_r', 'bullet_cab', 'hornbanner', 'hornpair', 'mid_duo', 'sub2x2', 'hornbig', 'pro_top', 'pro_mid', 'air_top', 'air_bass', 'hyperfold', 'sub21', 'line_pro'];

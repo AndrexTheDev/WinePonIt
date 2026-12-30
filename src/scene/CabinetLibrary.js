@@ -103,13 +103,15 @@ export class CabinetLibrary {
     if (!this._materials) this._materials = new Map();
     if (this._materials.has(finish)) return this._materials.get(finish);
     const spec = {
-      matte: { roughness: 0.58, metalness: 0.06, emissiveIntensity: 0.32, envMapIntensity: 1.0 },
-      gloss: { roughness: 0.16, metalness: 0.28, emissiveIntensity: 0.20, envMapIntensity: 1.5 },
-      steel: { roughness: 0.34, metalness: 0.78, emissiveIntensity: 0.22, envMapIntensity: 1.7 },
-    }[finish] || { roughness: 0.58, metalness: 0.06, emissiveIntensity: 0.32, envMapIntensity: 1.0 };
+      matte: { roughness: 0.58, metalness: 0.06, emissiveIntensity: 0.32, envMapIntensity: 0.5, clearcoat: 0 },
+      gloss: { roughness: 0.20, metalness: 0.12, emissiveIntensity: 0.18, envMapIntensity: 1.0, clearcoat: 1.0 },
+      steel: { roughness: 0.28, metalness: 0.88, emissiveIntensity: 0.16, envMapIntensity: 1.2, clearcoat: 0.25 },
+    }[finish] || { roughness: 0.58, metalness: 0.06, emissiveIntensity: 0.32, envMapIntensity: 1.0, clearcoat: 0 };
     // Vertex-colour × soft emissive: keeps the rasta colour blocking readable
     // under the neon club lighting (pure PBR came out almost black).
-    const mat = new THREE.MeshStandardMaterial({
+    // Gloss / steel use MeshPhysicalMaterial so the lacquer gets a real
+    // clearcoat highlight from the environment map.
+    const base = {
       vertexColors: true,
       roughness: spec.roughness,
       metalness: spec.metalness,
@@ -118,7 +120,15 @@ export class CabinetLibrary {
       envMapIntensity: spec.envMapIntensity,
       emissiveMap: null,
       side: THREE.FrontSide,
-    });
+    };
+    const mat = spec.clearcoat > 0
+      ? new THREE.MeshPhysicalMaterial({
+        ...base,
+        clearcoat: spec.clearcoat,
+        clearcoatRoughness: 0.08,
+        reflectivity: 0.6,
+      })
+      : new THREE.MeshStandardMaterial(base);
     // Emissive must follow the per-vertex colours, so tint it via onBeforeCompile.
     mat.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace(
@@ -222,6 +232,8 @@ export class CabinetLibrary {
           if (cab.body) {
             const m = new THREE.Mesh(cab.body, bodyMat);
             m.matrixAutoUpdate = false;
+            m.castShadow = true;
+            m.receiveShadow = true;
             g.add(m);
           }
           if (cab.glow) {

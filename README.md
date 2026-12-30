@@ -4,8 +4,9 @@ Browser-based live stage / VJ tool: a fullscreen 3D stage with speaker stacks, b
 dancers, swappable camera presets and film effects — all synced to whatever is playing on the
 laptop or coming through the microphone.
 
-Built for **Concept A (Live Stage / VJ-Modus)**: a DJ stands behind the decks, the visualizer
-runs on a laptop and is beamed to a projector / second screen.
+Built for **Concept A (Live Stage / VJ-Modus)**: there is **no virtual DJ** in the scene — the
+real DJ stands centre-front in front of the projection, the dancers stand right next to him,
+and the visualizer runs on a laptop and is beamed to a projector / second screen.
 
 ---
 
@@ -108,16 +109,30 @@ the render frame rate:
   published on `lightRig.wash` for anything else.
 - **Projector / DJ-backdrop mode** (`projectorMode`, panel → Bühne or `P`): the visualizer
   becomes a 16:9 backdrop for a real DJ standing in front of the projection — the centre
-  column (|x| < ~1.6 m) stays **dark and empty** (centre LED wall, DJ booth, crowd and floor
-  rings are hidden/dimmed), two large **side LED screens** light up left + right, the big
-  tower stacks stand left/right (`backdrop` layout: `pro_stack` inner, `air_stack` outer),
-  dancers move to the left/right slots, and HUD + panel hide themselves (cursor hidden;
-  `H` peeks the panel, `P` toggles the mode). The `Projektor` camera preset frames it.
-- **Set dressing**: LED wall (shader: EQ columns, scan sweep), truss, haze layers, glowing
-  dance-floor rings, additive dust particles, crowd silhouettes with phone lights, DJ booth
-  with pulsing deck rings, side screens with ring/spoke/EQ shader.
+  column (|x| < ~1.6 m) stays **dark and empty** (centre LED wall + its bezel frame, crowd
+  and floor rings are hidden/dimmed), two large **side LED screens** light up left + right,
+  the big tower stacks stand left/right (`backdrop` layout: `pro_stack` inner, `air_stack`
+  outer), the dancers move to slots **right next to the DJ** (±1.25 m, behind the dark
+  centre column), and HUD + panel hide themselves (cursor hidden; `H` peeks the panel,
+  `P` toggles the mode). The `Projektor` camera preset frames it. There is no virtual DJ
+  booth — the space in front of the screen belongs to the real DJ.
+- **Set dressing (3D)**: LED wall (shader: EQ columns, scan sweep) in a physical bezel frame
+  on a low riser, a real **lattice box truss** (instanced tubes: chords + zig-zag diagonals,
+  two horizontal beams + four corner towers), venue shell (back wall + panelled side walls),
+  satin concrete floor with a beat-reactive **light pool**, glowing dance-floor rings,
+  additive dust particles + haze layers, crowd silhouettes with phone lights, side screens
+  with ring/spoke/EQ shader.
+- **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
+  image-based lighting map (coloured light strips on black) so the clear-coated gloss
+  lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts
+  **PCF-soft shadows** (stacks + dancers onto the floor) in full-quality mode; cabinet
+  finishes are PBR `MeshPhysicalMaterial`s (matte / gloss with clearcoat / steel).
+- **Dancers**: KayKit skeleton rig, per-dancer materials, a **hair shell** extracted from
+  the head mesh and skinned to the skeleton (so the hair follows every animation), four
+  hair styles (long / ponytail / bun / bob), eyes + mouth, slightly smaller head for
+  club-dancer proportions.
 - **Vibes**: `neon`, `sunset`, `ice`, `mono` (CRT scanlines + mono palette) — recolour lights,
-  LED wall, particles, decks and the stack glow material.
+  LED wall, particles and the stack glow material.
 
 ### Camera
 Seven presets + auto-director (`src/scene/CameraDirector.js`):
@@ -129,7 +144,6 @@ Seven presets + auto-director (`src/scene/CameraDirector.js`):
 | Wide | establishing shot |
 | Close | slow orbit around the centre dancer |
 | Top-Down | hovering crane, slow rotation |
-| DJ-POV | from behind the decks, looking over the booth at the dancers |
 | Projektor | 16:9 backdrop framing (wide, slightly high, centre empty for the real DJ) |
 | Auto-Director | hard cuts between presets on `downbeat` / `drop` |
 
@@ -167,11 +181,11 @@ every beat, and a jolt + roll on drops (`onBeat` / `onDrop` → `kickPulse` / `d
 
 | Key | Action |
 |---|---|
-| `1`–`8` | Camera: Film, Phone, Wide, Close, Top-Down, DJ-POV, Projektor, Auto-Director |
+| `1`–`7` | Camera: Film, Phone, Wide, Close, Top-Down, Projektor, Auto-Director |
 | `Space` | Play / Pause the loaded file |
 | `M` | Toggle microphone |
 | `H` | Show / hide the control panel (peeks it in projector mode) |
-| `P` | Toggle projector / DJ-backdrop mode |
+| `P` | Toggle projector / DJ-backdrop mode (no DJ booth — the real DJ stands centre-front) |
 | `F` | Fullscreen |
 
 Drag & drop an audio file anywhere on the page to load it.
@@ -188,7 +202,7 @@ src/core/bus.js             tiny pub/sub
 src/audio/AudioEngine.js    Web Audio graph, file + mic inputs, worklet wiring
 src/audio/analysis-worklet.js  AudioWorkletProcessor (bands, flux, tempo)
 src/audio/BeatDetector.js   beat/downbeat/drop detection, BPM
-src/scene/Stage.js          world: floor, LED wall + side screens, truss, crowd, DJ booth, stacks, dancers, projector mode
+src/scene/Stage.js          world: floor, walls, LED wall + bezel + side screens, lattice truss, crowd, stacks, dancers, projector mode
 src/scene/CabinetLibrary.js loads manifest.json + cabinet/driver GLBs, builds stacks + instanced driver banks
 src/scene/SpeakerStack.js   GLB stack: cabinet meshes + InstancedMesh driver bank, per-driver excursion animation
 src/scene/LightRig.js       club light rig: 10 moving heads, 3 laser fans, 4 strobes, 6 light presets

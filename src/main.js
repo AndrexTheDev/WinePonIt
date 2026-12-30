@@ -74,6 +74,38 @@ scene.fog = new THREE.FogExp2('#07060f', 0.012);
 const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 200);
 camera.position.set(0, 1.62, 6.8);
 
+// Image-based lighting: a procedural *dark club* environment (black room with
+// a few coloured emissive light strips) is PMREM-filtered into an env map, so
+// the glossy cabinet lacquers, chrome dust caps and steel frames pick up
+// coloured highlights instead of flat black — while the scene stays dark.
+// (three r160 has no scene.environmentIntensity: the materials carry their own
+// envMapIntensity — floor 0.4, cabinets 0.5/1.0/1.2, dancers 0.4.)
+function makeClubEnvironment() {
+  const env = new THREE.Scene();
+  env.background = new THREE.Color('#05060c');
+  const strip = (color, intensity, x, y, z, w, h) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide })
+    );
+    m.position.set(x, y, z);
+    m.lookAt(0, 0, 0);
+    env.add(m);
+  };
+  // a handful of soft club light panels around the stage
+  strip('#ff2d75', 2.2, -6, 5, 4, 3.5, 1.2);
+  strip('#7a6cff', 2.0, 6, 6, 2, 4.0, 1.2);
+  strip('#00e5ff', 1.6, 0, 7, -5, 5.0, 0.9);
+  strip('#ffd166', 1.2, 2, 2.5, 7, 2.5, 0.8);
+  strip('#ffffff', 0.7, 0, 8, 0, 7.0, 0.5);
+  strip('#ff5c8f', 1.4, -7, 3, -3, 2.5, 0.8);
+  return env;
+}
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envRT = pmrem.fromScene(makeClubEnvironment(), 0.04);
+scene.environment = envRT.texture;
+pmrem.dispose();
+
 // ---------------------------------------------------------------------------
 // Core systems
 // ---------------------------------------------------------------------------
@@ -108,6 +140,7 @@ bus.on('strobe', (e) => {
 const applyLowEnd = (on) => {
   renderer.setPixelRatio(pixelRatioCap());
   renderer.shadowMap.enabled = !on;
+  scene.environment = on ? null : envRT.texture;
   postfx.enabled = !on;
   stage.refreshLayout();
   applySize();

@@ -78,22 +78,27 @@ export class DancerGLB {
     // pickers in the UI.
     const outfitCol = new THREE.Color(this._outfitHex);
     const skinCol = new THREE.Color(this._skinHex);
-    const matOutfit = new THREE.MeshStandardMaterial({ color: outfitCol, roughness: 0.48, metalness: 0.12 });
-    const matSkin = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.62, metalness: 0.02 });
-    const matPants = new THREE.MeshStandardMaterial({ color: outfitCol.clone().multiplyScalar(0.45), roughness: 0.55, metalness: 0.08 });
-    const matHair = new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.85, metalness: 0.0 });
+    const matOutfit = new THREE.MeshStandardMaterial({ color: outfitCol, roughness: 0.48, metalness: 0.12, envMapIntensity: 0.4 });
+    const matSkin = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.62, metalness: 0.02, envMapIntensity: 0.4 });
+    const matPants = new THREE.MeshStandardMaterial({ color: outfitCol.clone().multiplyScalar(0.45), roughness: 0.55, metalness: 0.08, envMapIntensity: 0.4 });
+    const matHair = new THREE.MeshStandardMaterial({ color: 0x1a1410, roughness: 0.85, metalness: 0.0, envMapIntensity: 0.25 });
     this._ownedMats = [matOutfit, matSkin, matPants, matHair];
     this.mats = { outfit: matOutfit, outfitDark: matPants, skin: matSkin, hair: matHair, shoe: matPants, eye: matSkin };
     this._byName = {};
     root.traverse((o) => {
       if (!o.isMesh) return;
       o.frustumCulled = false;
+      o.castShadow = true;
       if (/Arm/i.test(o.name)) o.material = matSkin;
       else if (/Head/i.test(o.name)) o.material = matSkin;
       else if (/Leg/i.test(o.name)) o.material = matPants;
       else o.material = matOutfit; // Body
       this._byName[o.name] = o;
     });
+
+    // chibi mannequin → give each dancer a hair style + eyes attached to the
+    // head bone (so they follow all animations) and shrink the oversized head
+    this._decorateHead(root, matHair, skinCol, seed);
 
     this.mixer = new THREE.AnimationMixer(root);
     this.clips = {};
@@ -108,6 +113,119 @@ export class DancerGLB {
     this._startSequence(this.currentStyle);
 
     this.ready = true;
+  }
+
+  // Hair shell + accessories for the chibi mannequin head.
+  //  1. A *skinned hair shell* is extracted from the real head mesh: keep only
+  //     the triangles above a hairline curve (high on the forehead, dropping
+  //     down behind the ears), inflate along the normals and bind it to the
+  //     same skeleton → perfectly fitting hair that follows every animation.
+  //  2. A per-seed accessory (long hair / ponytail / bun / bob) is parented to
+  //     the `head` bone, so it moves with the head.
+  //  3. Eyes + mouth are small meshes on the face.
+  _decorateHead(root, matHair, skinCol, seed) {
+    const head = root.getObjectByName('head');
+    if (!head) return;
+    // slightly smaller head → less bobblehead, more club-dancer proportions
+    head.scale.setScalar(0.84);
+
+    const hairCols = ['#2a1a12', '#120f0e', '#c9a24b', '#7a2a18', '#e8e3d8', '#3a2060'];
+    if (matHair) matHair.color.set(hairCols[Math.abs(seed) % hairCols.length]);
+    const hairMat = matHair || new THREE.MeshStandardMaterial({ color: '#1a1410', roughness: 0.85 });
+
+    // --- 1. skinned hair shell from the head mesh ---
+    let headMesh = null;
+    root.traverse((o) => { if (o.isSkinnedMesh && /Head/i.test(o.name)) headMesh = o; });
+    if (headMesh && headMesh.geometry) {
+      const src = headMesh.geometry;
+      const pos = src.attributes.position;
+      const nor = src.attributes.normal;
+      const idx = src.index;
+      // hairline: rig-space height threshold as a function of z
+      const hairlineY = (z) => {
+        const zt = Math.max(0, Math.min(1, (z + 0.25) / 0.55)); // 0 back → 1 front
+        return 1.62 + zt * zt * 0.36;                             // 1.62 back → 1.98 forehead
+      };
+      const keep = new Uint8Array(pos.count);
+      for (let i = 0; i < pos.count; i++) {
+        keep[i] = pos.getY(i) > hairlineY(pos.getZ(i)) ? 1 : 0;
+      }
+      const triCount = idx ? idx.count / 3 : pos.count / 3;
+      const newIdx = [];
+      for (let t = 0; t < triCount; t++) {
+        const a = idx ? idx.getX(t * 3) : t * 3;
+        const b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
+        const c = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+        if (keep[a] && keep[b] && keep[c]) newIdx.push(a, b, c);
+      }
+      if (newIdx.length > 0) {
+        const g2 = src.clone();
+        g2.setIndex(newIdx);
+        const p2 = g2.attributes.position;
+        const n2 = g2.attributes.normal;
+        for (let i = 0; i < p2.count; i++) {
+          if (!keep[i]) continue;
+          // inflate along the normal; slightly thinner at the hairline edge
+          const k = 0.048;
+          p2.setXYZ(i, p2.getX(i) + n2.getX(i) * k, p2.getY(i) + n2.getY(i) * k, p2.getZ(i) + n2.getZ(i) * k);
+        }
+        p2.needsUpdate = true;
+        const shell = new THREE.SkinnedMesh(g2, hairMat);
+        shell.frustumCulled = false;
+        shell.castShadow = true;
+        shell.bind(headMesh.skeleton, headMesh.bindMatrix);
+        headMesh.parent.add(shell);
+        this._hairShell = shell;
+      }
+    }
+
+    // --- 2. accessory on the head bone ---
+    this._headExtra = new THREE.Group();
+    head.add(this._headExtra);
+    const g = this._headExtra;
+    const variant = Math.abs(seed) % 4;
+    if (variant === 0) {
+      // long hair falling down the back to the shoulders
+      const long = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.62, 6, 12), hairMat);
+      long.position.set(0, 0.32, -0.36);
+      long.scale.set(1.0, 1.0, 0.48);
+      g.add(long);
+    } else if (variant === 1) {
+      // high ponytail
+      const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.60, 6, 10), hairMat);
+      tail.position.set(0, 0.56, -0.62);
+      tail.rotation.x = -0.62;
+      g.add(tail);
+    } else if (variant === 2) {
+      // top bun
+      const bun = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 10), hairMat);
+      bun.position.set(0, 0.98, -0.10);
+      g.add(bun);
+    } else {
+      // bob: two side curtains hugging the cheeks
+      for (const sx of [-1, 1]) {
+        const side = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.34, 5, 10), hairMat);
+        side.position.set(sx * 0.37, 0.34, -0.10);
+        side.scale.set(0.62, 1.0, 1.0);
+        g.add(side);
+      }
+    }
+
+    // --- 3. eyes + mouth (bone-local; face surface is at z ≈ 0.53) ---
+    const eyeMat = new THREE.MeshStandardMaterial({ color: '#0c0c10', roughness: 0.25, metalness: 0.1, envMapIntensity: 0.6 });
+    if (this._ownedMats && !this._ownedMats.includes(eyeMat)) this._ownedMats.push(eyeMat);
+    for (const sx of [-1, 1]) {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), eyeMat);
+      eye.position.set(sx * 0.17, 0.36, 0.50);
+      eye.scale.set(0.85, 1.1, 0.5);
+      g.add(eye);
+    }
+    const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), eyeMat);
+    mouth.position.set(0, 0.17, 0.545);
+    mouth.scale.set(1.35, 0.4, 0.35);
+    g.add(mouth);
+
+    g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
   }
 
   // --- style / mixer control -------------------------------------------------

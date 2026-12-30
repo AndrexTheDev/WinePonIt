@@ -15,8 +15,9 @@ import { LightRig, LIGHT_PRESET_DEFS } from './LightRig.js';
 // Each layout = stack positions: [x, z, side, stackPreset, scale]
 // Stack presets (manifest v2): soundsystem, dub, festival, rasta, bank, club,
 // scoop, yard (ref A), symmetric (ref C twin-sub wall), wall (ref B).
-// Stacks flank the DJ booth (x = -1.85..1.85 at z = -3.55) and sit slightly
-// forward (+z) so they are not hidden behind it in the film shot.
+// Stacks flank the stage centre and sit slightly forward (+z) so they read
+// clearly in the film shot.  There is no virtual DJ: the real DJ stands in
+// front of the projection (projector mode keeps the centre column empty).
 const LAYOUTS = {
   classic: [
     [-3.35, -2.35, -1, 'soundsystem', 0.92],
@@ -89,13 +90,14 @@ const DANCER_SLOTS = [
   { x: 0.0, z: 1.75, yaw: 0.12, seed: 3 },
 ];
 
-// Projector mode: dancers sit left and right of the (empty) centre column so
-// the real DJ standing in front of the projection is never covered.
+// Projector mode: the real DJ stands centre-front — the two main dancers stand
+// right NEXT to him (left / right of the dark centre column), the two extra
+// slots for 3–4 dancers fill out the sides.
 const DANCER_SLOTS_BACKDROP = [
-  { x: -2.5, z: -1.1, yaw: 0.24, seed: 0 },
-  { x: 2.5, z: -1.1, yaw: -0.24, seed: 1 },
-  { x: -5.0, z: -1.5, yaw: 0.36, seed: 2 },
-  { x: 5.0, z: -1.5, yaw: -0.36, seed: 3 },
+  { x: -1.25, z: -1.3, yaw: 0.22, seed: 0 },
+  { x: 1.25, z: -1.3, yaw: -0.22, seed: 1 },
+  { x: -2.3, z: -0.9, yaw: 0.3, seed: 2 },
+  { x: 2.3, z: -0.9, yaw: -0.3, seed: 3 },
 ];
 
 export class Stage {
@@ -165,13 +167,14 @@ export class Stage {
   // Static environment: floor, back wall, LED screen, truss + lamps, haze planes
   // -------------------------------------------------------------------------
   _buildEnvironment() {
-    // floor
+    // floor: satin dark concrete — low roughness + env reflections give the
+    // light beams and LED wall a real glossy pool instead of a flat black plane
     const floorGeo = new THREE.PlaneGeometry(60, 60, 1, 1);
     const floorMat = new THREE.MeshStandardMaterial({
       color: '#0a0a12',
-      roughness: 0.7,
-      metalness: 0.28,
-      envMapIntensity: 0.7,
+      roughness: 0.5,
+      metalness: 0.22,
+      envMapIntensity: 0.4,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
@@ -179,6 +182,67 @@ export class Stage {
     this.group.add(floor);
     this.floorMat = floorMat;
     this._disposables.push(floorGeo, floorMat);
+
+    // soft light pool under the dance floor (additive radial glow, beat-reactive)
+    const poolCv = document.createElement('canvas');
+    poolCv.width = 128; poolCv.height = 128;
+    const pctx = poolCv.getContext('2d');
+    const pg = pctx.createRadialGradient(64, 64, 4, 64, 64, 64);
+    pg.addColorStop(0, 'rgba(255,255,255,0.85)');
+    pg.addColorStop(0.45, 'rgba(255,255,255,0.32)');
+    pg.addColorStop(1, 'rgba(255,255,255,0)');
+    pctx.fillStyle = pg;
+    pctx.fillRect(0, 0, 128, 128);
+    const poolTex = new THREE.CanvasTexture(poolCv);
+    const poolMat = new THREE.MeshBasicMaterial({
+      map: poolTex, transparent: true, opacity: 0.16,
+      blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+      color: '#ff2d75',
+    });
+    const poolGeo = new THREE.PlaneGeometry(16, 16);
+    const pool = new THREE.Mesh(poolGeo, poolMat);
+    pool.rotation.x = -Math.PI / 2;
+    pool.position.set(0, 0.016, -1.2);
+    this.group.add(pool);
+    this.lightPoolMat = poolMat;
+    this._disposables.push(poolGeo, poolMat, poolTex);
+
+    // venue shell: back wall + two side walls (large, dark, slightly glossy) so
+    // the truss, stacks and beams sit inside a real room instead of a void
+    const shellMat = new THREE.MeshStandardMaterial({
+      color: '#0c0c15', roughness: 0.8, metalness: 0.08, envMapIntensity: 0.18, side: THREE.DoubleSide,
+    });
+    const backWallGeo = new THREE.PlaneGeometry(40, 18);
+    const backWall = new THREE.Mesh(backWallGeo, shellMat);
+    backWall.position.set(0, 8.4, -11.5);
+    this.group.add(backWall);
+    const sideWallGeo = new THREE.PlaneGeometry(34, 18);
+    for (const sx of [-1, 1]) {
+      const w = new THREE.Mesh(sideWallGeo, shellMat);
+      w.position.set(sx * 15.5, 8.4, 0.5);
+      w.rotation.y = -sx * Math.PI / 2;
+      this.group.add(w);
+    }
+    // acoustic bifold panels on the side walls (breaks up the flat plane)
+    const panelGeo = new THREE.BoxGeometry(0.12, 6.4, 1.25);
+    const panelMat = new THREE.MeshStandardMaterial({ color: '#14151d', roughness: 0.9, metalness: 0.05 });
+    const panelList = [];
+    for (const sx of [-1, 1]) {
+      for (let i = 0; i < 9; i++) {
+        panelList.push({ x: sx * 15.38, z: -6.2 + i * 1.55, ry: sx === 1 ? 0.18 : -0.18 });
+      }
+    }
+    const panelIM = new THREE.InstancedMesh(panelGeo, panelMat, panelList.length);
+    const pd = new THREE.Object3D();
+    panelList.forEach((pl, i) => {
+      pd.position.set(pl.x, 4.0, pl.z);
+      pd.rotation.set(0, pl.ry, 0);
+      pd.updateMatrix();
+      panelIM.setMatrixAt(i, pd.matrix);
+    });
+    panelIM.instanceMatrix.needsUpdate = true;
+    this.group.add(panelIM);
+    this._disposables.push(backWallGeo, sideWallGeo, shellMat, panelGeo, panelMat);
 
     // glowing dance-floor rings (emissive, beat reactive)
     const ringGeo = new THREE.RingGeometry(3.2, 3.32, 64);
@@ -281,38 +345,38 @@ export class Stage {
     this.group.add(this.led);
     this._disposables.push(ledGeo, this.ledMat);
 
-    // truss bar above the stage
-    const trussMat = new THREE.MeshStandardMaterial({ color: '#1a1c22', roughness: 0.55, metalness: 0.75 });
+    // LED wall frame: dark bezel posts + top/bottom rails give the screen a
+    // physical cabinet instead of a floating rectangle (hidden with the wall)
+    const bezelMat = new THREE.MeshStandardMaterial({ color: '#0d0e14', roughness: 0.55, metalness: 0.6, envMapIntensity: 0.3 });
+    const bezelGeo = new THREE.BoxGeometry(0.18, 9.3, 0.22);
+    this.ledFrame = new THREE.Group();
+    for (const sx of [-1, 1]) {
+      const post = new THREE.Mesh(bezelGeo, bezelMat);
+      post.position.set(sx * 12.1, 4.1, -8.62);
+      this.ledFrame.add(post);
+    }
+    const railGeo = new THREE.BoxGeometry(24.4, 0.2, 0.24);
+    for (const yy of [0.0, 8.2]) {
+      const rail = new THREE.Mesh(railGeo, bezelMat);
+      rail.position.set(0, 4.1 + (yy ? 4.12 : -4.12), -8.62);
+      this.ledFrame.add(rail);
+    }
+    this.group.add(this.ledFrame);
+    // stage riser behind the dance floor: a low dark plinth under the LED wall
+    const riserGeo = new THREE.BoxGeometry(26, 0.5, 5.2);
+    const riserMat = new THREE.MeshStandardMaterial({ color: '#0e0f17', roughness: 0.6, metalness: 0.25 });
+    const riser = new THREE.Mesh(riserGeo, riserMat);
+    riser.position.set(0, 0.25, -6.3);
+    riser.receiveShadow = true;
+    this.group.add(riser);
+    this._disposables.push(bezelMat, bezelGeo, railGeo, riserGeo, riserMat);
+
+    // ---- lattice truss (real triangular box truss, instanced chords + diagonals) ----
+    const trussMat = new THREE.MeshStandardMaterial({
+      color: '#24262e', roughness: 0.42, metalness: 0.8, envMapIntensity: 0.55,
+    });
     this.trussMat = trussMat;
-    const beamGeo = new THREE.BoxGeometry(18, 0.22, 0.22);
-    const beam = new THREE.Mesh(beamGeo, trussMat);
-    beam.position.set(0, 7.6, -2.4);
-    this.group.add(beam);
-    this._disposables.push(beamGeo, trussMat);
-
-    const beam2 = new THREE.Mesh(beamGeo, trussMat);
-    beam2.position.set(0, 7.6, 4.6);
-    this.group.add(beam2);
-
-    // cross members
-    const strutGeo = new THREE.BoxGeometry(0.12, 0.12, 7.2);
-    for (const x of [-8.8, -4.4, 0, 4.4, 8.8]) {
-      const s = new THREE.Mesh(strutGeo, trussMat);
-      s.position.set(x, 7.6, 1.1);
-      this.group.add(s);
-    }
-    this._disposables.push(strutGeo);
-
-    // vertical truss towers
-    const towerGeo = new THREE.BoxGeometry(0.28, 7.6, 0.28);
-    for (const x of [-8.8, 8.8]) {
-      for (const z of [-2.4, 4.6]) {
-        const t = new THREE.Mesh(towerGeo, trussMat);
-        t.position.set(x, 3.8, z);
-        this.group.add(t);
-      }
-    }
-    this._disposables.push(towerGeo);
+    this._buildTruss(trussMat);
 
     // light rig: the moving heads / lasers / strobes now live in LightRig;
     // keep an empty lamps array for the low-end helpers
@@ -341,12 +405,128 @@ export class Stage {
       this._disposables.push(hazeMat);
     }
 
-    // ---- audience side (what the DJ-POV sees): crowd silhouettes + backdrop ----
+    // ---- audience side: crowd silhouettes + backdrop ----
     this._buildAudience();
-    this._buildDJbooth();
 
     // particles: floating dust/confetti motes, spawned around the stage
     this._buildParticles();
+  }
+
+  // Real triangular box truss built from instanced tubes: 4 chords + zig-zag
+  // diagonals, for horizontal beams and vertical towers.
+  _buildTruss(mat) {
+    const chordR = 0.028;
+    const diagR = 0.014;
+    // unit tube: cylinder along +Y of length 1
+    const tubeGeo = new THREE.CylinderGeometry(chordR, chordR, 1, 6, 1, false);
+    tubeGeo.translate(0, 0.5, 0);
+    const diagGeo = new THREE.CylinderGeometry(diagR, diagR, 1, 5, 1, false);
+    diagGeo.translate(0, 0.5, 0);
+    this._disposables.push(tubeGeo, diagGeo);
+
+    const chords = []; // {a: Vector3, b: Vector3}
+    const diags = [];
+    const seg = 0.5; // bay length
+
+    // horizontal beam: a→b along X, 0.42 m square section
+    const addBeam = (x0, x1, y, z, sec = 0.42) => {
+      const h = sec / 2;
+      const corners = [[-h, -h], [h, -h], [h, h], [-h, h]];
+      for (const [cy, cz] of corners) {
+        chords.push({ a: new THREE.Vector3(x0, y + cy, z + cz), b: new THREE.Vector3(x1, y + cy, z + cz) });
+      }
+      const n = Math.max(1, Math.round((x1 - x0) / seg));
+      for (let i = 0; i < n; i++) {
+        const xa = x0 + (x1 - x0) * (i / n);
+        const xb = x0 + (x1 - x0) * ((i + 1) / n);
+        for (let k = 0; k < 4; k++) {
+          const [ay, az] = corners[k];
+          const [by, bz] = corners[(k + 1) % 4];
+          // zig-zag: alternate diagonal direction per bay
+          const flip = (i + k) % 2 === 0;
+          const p0 = new THREE.Vector3(flip ? xa : xb, y + ay, z + az);
+          const p1 = new THREE.Vector3(flip ? xb : xa, y + by, z + bz);
+          diags.push({ a: p0, b: p1 });
+        }
+        // horizontal ties every bay on all 4 sides
+        for (let k = 0; k < 4; k++) {
+          const [ay, az] = corners[k];
+          const [by, bz] = corners[(k + 1) % 4];
+          diags.push({ a: new THREE.Vector3(xa, y + ay, z + az), b: new THREE.Vector3(xa, y + by, z + bz) });
+        }
+      }
+    };
+    // vertical tower: along Y from y0 to y1 at x,z, 0.34 m square
+    const addTower = (x, y0, y1, z, sec = 0.34) => {
+      const h = sec / 2;
+      const corners = [[-h, -h], [h, -h], [h, h], [-h, h]];
+      for (const [cx, cz] of corners) {
+        chords.push({ a: new THREE.Vector3(x + cx, y0, z + cz), b: new THREE.Vector3(x + cx, y1, z + cz) });
+      }
+      const n = Math.max(1, Math.round((y1 - y0) / seg));
+      for (let i = 0; i < n; i++) {
+        const ya = y0 + (y1 - y0) * (i / n);
+        const yb = y0 + (y1 - y0) * ((i + 1) / n);
+        for (let k = 0; k < 4; k++) {
+          const [ax, az] = corners[k];
+          const [bx, bz] = corners[(k + 1) % 4];
+          const flip = (i + k) % 2 === 0;
+          diags.push({
+            a: new THREE.Vector3(x + (flip ? ax : bx), flip ? ya : yb, z + (flip ? az : bz)),
+            b: new THREE.Vector3(x + (flip ? bx : ax), flip ? yb : ya, z + (flip ? bz : az)),
+          });
+        }
+        for (let k = 0; k < 4; k++) {
+          const [ax, az] = corners[k];
+          const [bx, bz] = corners[(k + 1) % 4];
+          diags.push({ a: new THREE.Vector3(x + ax, ya, z + az), b: new THREE.Vector3(x + bx, ya, z + bz) });
+        }
+      }
+    };
+
+    // horizontal beams: back truss (z = -2.4) and front truss (z = 4.6)
+    addBeam(-9.0, 9.0, 7.6, -2.4);
+    addBeam(-9.0, 9.0, 7.6, 4.6);
+    // side bridges between back and front beam (top chords)
+    for (const x of [-8.8, 8.8]) {
+      const h = 0.21;
+      for (const [cy, cx] of [[-h, -h], [-h, h], [h, h], [h, -h]]) {
+        chords.push({ a: new THREE.Vector3(x + cx, 7.6 + cy, -2.4), b: new THREE.Vector3(x + cx, 7.6 + cy, 4.6) });
+      }
+    }
+    // vertical towers at the 4 corners
+    for (const x of [-8.8, 8.8]) {
+      for (const z of [-2.4, 4.6]) addTower(x, 0, 7.6, z);
+    }
+
+    const mkInstanced = (geo, list) => {
+      const im = new THREE.InstancedMesh(geo, mat, list.length);
+      const up = new THREE.Vector3(0, 1, 0);
+      const dir = new THREE.Vector3();
+      const q = new THREE.Quaternion();
+      const s = new THREE.Vector3();
+      const m = new THREE.Matrix4();
+      const p = new THREE.Vector3();
+      list.forEach((segm, i) => {
+        dir.subVectors(segm.b, segm.a);
+        const len = dir.length();
+        dir.normalize();
+        q.setFromUnitVectors(up, dir);
+        p.copy(segm.a);
+        s.set(1, len, 1);
+        m.compose(p, q, s);
+        im.setMatrixAt(i, m);
+      });
+      im.instanceMatrix.needsUpdate = true;
+      im.frustumCulled = false;
+      im.castShadow = false;
+      im.receiveShadow = false;
+      this.group.add(im);
+      return im;
+    };
+    mkInstanced(tubeGeo, chords);
+    mkInstanced(diagGeo, diags);
+    this.trussCounts = { chords: chords.length, diags: diags.length };
   }
 
   // Two large VJ screens left + right of the stage for the projector backdrop.
@@ -455,7 +635,7 @@ export class Stage {
     // crowd: dark silhouettes in three depth rows — instanced (3 draw calls total)
     const bodyGeo = new THREE.CylinderGeometry(0.17, 0.24, 1.05, 7);
     const headGeo = new THREE.SphereGeometry(0.125, 8, 8);
-    const crowdMat = new THREE.MeshStandardMaterial({ color: '#0b0b13', roughness: 1, metalness: 0 });
+    const crowdMat = new THREE.MeshStandardMaterial({ color: '#0b0b13', roughness: 1, metalness: 0, envMapIntensity: 0.05 });
     const phoneMat = new THREE.MeshBasicMaterial({ color: '#cfe9ff', toneMapped: false });
     const phoneGeo = new THREE.SphereGeometry(0.035, 6, 6);
     this._disposables.push(bodyGeo, headGeo, crowdMat, phoneMat, phoneGeo);
@@ -507,58 +687,6 @@ export class Stage {
 
     this.crowd = crowd;
     this.group.add(crowd);
-  }
-
-  // Simple DJ booth at -Z so the DJ-POV camera looks over real decks.
-  _buildDJbooth() {
-    const booth = new THREE.Group();
-    booth.position.set(0, 0, -3.55);
-    const darkMat = new THREE.MeshStandardMaterial({ color: '#12131a', roughness: 0.45, metalness: 0.6 });
-    const topMat = new THREE.MeshStandardMaterial({ color: '#1b1d27', roughness: 0.35, metalness: 0.7 });
-    const bodyGeo = new THREE.BoxGeometry(3.6, 1.0, 0.75);
-    const body = new THREE.Mesh(bodyGeo, darkMat);
-    body.position.y = 0.5;
-    booth.add(body);
-    const topGeo = new THREE.BoxGeometry(3.7, 0.06, 0.85);
-    const top = new THREE.Mesh(topGeo, topMat);
-    top.position.y = 1.03;
-    booth.add(top);
-    this._disposables.push(bodyGeo, topGeo, darkMat, topMat);
-
-    // two decks: platter + emissive ring
-    const deckGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.045, 24);
-    const ringGeo = new THREE.TorusGeometry(0.3, 0.022, 8, 28);
-    const deckMat = new THREE.MeshStandardMaterial({ color: '#0c0d12', roughness: 0.3, metalness: 0.8 });
-    this._disposables.push(deckGeo, ringGeo, deckMat);
-    this.deckRings = [];
-    for (const dx of [-0.95, 0.95]) {
-      const deck = new THREE.Mesh(deckGeo, deckMat);
-      deck.position.set(dx, 1.08, -0.02);
-      booth.add(deck);
-      const ringMat = new THREE.MeshBasicMaterial({ color: '#ff2d75', toneMapped: false });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.rotation.x = -Math.PI / 2;
-      ring.position.set(dx, 1.1, -0.02);
-      booth.add(ring);
-      this.deckRings.push(ringMat);
-      this._disposables.push(ringMat);
-    }
-    // mixer block with small pads
-    const mixGeo = new THREE.BoxGeometry(0.62, 0.07, 0.42);
-    const mixer = new THREE.Mesh(mixGeo, topMat);
-    mixer.position.set(0, 1.09, -0.05);
-    booth.add(mixer);
-    const padGeo = new THREE.BoxGeometry(0.07, 0.02, 0.05);
-    const padMat = new THREE.MeshBasicMaterial({ color: '#00e5ff', toneMapped: false });
-    for (let i = 0; i < 6; i++) {
-      const pad = new THREE.Mesh(padGeo, padMat);
-      pad.position.set(-0.2 + (i % 2) * 0.4, 1.14, -0.16 + Math.floor(i / 2) * 0.1);
-      booth.add(pad);
-    }
-    this._disposables.push(mixGeo, padGeo, padMat);
-
-    this.booth = booth;
-    this.group.add(booth);
   }
 
   _buildParticles() {
@@ -667,7 +795,6 @@ export class Stage {
       u.uColB.value.set(v.led[1]);
       u.uColC.value.set(v.led[2]);
     }
-    if (this.deckRings) for (const m of this.deckRings) m.color.set(v.lamp);
     for (const h of this.haze) h.mat.color.set(v.rim);
 
     if (this.particleMat) {
@@ -688,6 +815,7 @@ export class Stage {
       this.library.glowMaterial.emissive.set(v.lamp);
       this.library.glowMaterial.emissiveIntensity = v.glowBoost ?? 1.5;
     }
+    if (this.lightPoolMat) this.lightPoolMat.color.set(v.accent);
   }
 
   _buildLights() {
@@ -699,6 +827,15 @@ export class Stage {
     this.keyLight = new THREE.SpotLight('#7a6cff', 90, 45, Math.PI / 5, 0.55, 1.8);
     this.keyLight.position.set(0, 9.5, 5.5);
     this.keyLight.target.position.set(0, 1.0, 0.4);
+    // the key spot is the only shadow caster: one 1024² PCF-soft map covering
+    // the whole stage (stacks + dancers + truss cast onto the glossy floor)
+    this.keyLight.castShadow = true;
+    this.keyLight.shadow.mapSize.set(1024, 1024);
+    this.keyLight.shadow.camera.near = 3;
+    this.keyLight.shadow.camera.far = 30;
+    this.keyLight.shadow.bias = -0.0025;
+    this.keyLight.shadow.normalBias = 0.03;
+    this.keyLight.shadow.camera.updateProjectionMatrix?.();
     this.scene.add(this.keyLight, this.keyLight.target);
 
     this.fillLight = new THREE.PointLight('#ff2d75', 10, 30, 2);
@@ -802,8 +939,8 @@ export class Stage {
     const bd = this.projectorMode;
     // centre LED wall hides behind the DJ; the two side screens take over
     if (this.led) this.led.visible = !bd;
+    if (this.ledFrame) this.ledFrame.visible = !bd;
     for (const sc of this.screens || []) sc.mesh.visible = bd;
-    if (this.booth) this.booth.visible = !bd;
     if (this.crowd) this.crowd.visible = !bd;
     if (this.backdropMat) this.backdropMat.visible = !bd;
     // dancers move to the left / right slots
@@ -975,6 +1112,10 @@ export class Stage {
     this.ringMat.opacity = (0.24 + this._bassAvg * 0.4 + beat * 0.35) * ringMul;
     this.floorRing2.scale.setScalar(1 + this._midAvg * 0.1 + beat * 0.06 + this._floorKick * 0.14);
     this.ringMat2.opacity = (0.2 + this._midAvg * 0.36 + beat * 0.28) * ringMul;
+    if (this.lightPoolMat) {
+      const pm = this.projectorMode ? 0.4 : 1;
+      this.lightPoolMat.opacity = (0.10 + this._bassAvg * 0.16 + beat * 0.10) * pm;
+    }
 
     // --- lamps: sweep + react ---
     const lampEnergy = Math.max(this._bassAvg, this._midAvg, beat * 0.8);
@@ -1003,15 +1144,6 @@ export class Stage {
       const h = this.haze[i];
       h.mat.opacity = h.baseOpacity * (0.6 + this._bassAvg * 1.2 + beat * 0.8);
       h.mesh.position.x = Math.sin(this._t * 0.08 + i * 2) * 1.2;
-    }
-
-    // --- deck rings: alternate pulsing with the beat ---
-    if (this.deckRings) {
-      for (let i = 0; i < this.deckRings.length; i++) {
-        const active = (Math.floor(this._t * 2) % 2 === 0) === (i === 0);
-        const s = active ? 0.6 + beat * 1.2 + this._bassAvg * 0.4 : 0.16;
-        this.deckRings[i].color.set(v.lamp).multiplyScalar(s);
-      }
     }
 
     // --- particles ---
