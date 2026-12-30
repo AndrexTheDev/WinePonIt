@@ -413,13 +413,13 @@ export class Stage {
       `,
       depthWrite: false,
     });
-    const geo = new THREE.PlaneGeometry(6.2, 4.2, 1, 1);
+    const geo = new THREE.PlaneGeometry(5.2, 3.9, 1, 1);
     this._disposables.push(geo);
     this.screens = [];
     for (const sx of [-1, 1]) {
       const mat = makeMat();
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(sx * 5.9, 3.4, -7.8);
+      mesh.position.set(sx * 6.2, 3.75, -7.8);
       mesh.rotation.y = -sx * 0.10;
       mesh.visible = false;
       this.group.add(mesh);
