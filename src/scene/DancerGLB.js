@@ -15,6 +15,10 @@ export const DANCE_STYLES = {
   wackydip:    { clips: ['Crouching', 'Idle_B', 'Melee_Unarmed_Attack_Kick', 'Idle_A', 'Crouching', 'Throw'], speed: 1.0 },
   skank:       { clips: ['Walking_A', 'Hit_A', 'Idle_A', 'Melee_1H_Attack_Slice_Horizontal', 'Idle_B', 'Waving'], speed: 1.2 },
   hype:        { clips: ['Cheering', 'Jump_Full_Short', 'Ranged_Magic_Raise', 'Waving', 'Cheering', 'Melee_2H_Attack_Spin'], speed: 1.15 },
+  // v6 styles: gun finger (point up + step), spin trick, full hype loop
+  gunfinger:   { clips: ['Ranged_Magic_Shoot', 'Dodge_Left', 'Ranged_Magic_Raise', 'Dodge_Right', 'Ranged_Magic_Shoot', 'Cheering'], speed: 1.3 },
+  spintrick:   { clips: ['Melee_2H_Attack_Spin', 'Jump_Full_Short', 'Melee_2H_Attack_Spin', 'Dodge_Right', 'Melee_2H_Attack_Spin', 'Waving'], speed: 1.25 },
+  gunstep:     { clips: ['Walking_A', 'Ranged_Magic_Shoot', 'Dodge_Left', 'Walking_A', 'Ranged_Magic_Raise', 'Melee_Unarmed_Attack_Punch_A'], speed: 1.2 },
 };
 export const STYLE_NAMES = Object.keys(DANCE_STYLES);
 
@@ -41,6 +45,7 @@ export class DancerGLB {
     this.group = new THREE.Group();
     this.ready = false;
     this.beatPulse = 0;
+    this.dropPulse = 0;
     this.beatPhase = 0;
     this.t = 0;
     this.baseX = 0;
@@ -189,11 +194,17 @@ export class DancerGLB {
     this.beatPulse = 1.1;
   }
 
+  onDrop() {
+    this.dropPulse = 1;
+    this.beatPulse = 1.3;
+  }
+
   // --- per-frame -------------------------------------------------------------
 
   update(dt, { bass = 0, beatPhase = 0, energy = 1, playing = true } = {}) {
     this.t += dt;
     this.beatPulse = Math.max(0, this.beatPulse - dt * 2.4);
+    this.dropPulse *= Math.pow(0.05, dt);
     this.beatPhase = beatPhase;
     this._energy = energy;
     if (!this.ready) {
@@ -204,15 +215,20 @@ export class DancerGLB {
 
     // Tempo: energy + bass nudge the clip rate.  Without audio the dancer
     // still idles gently (slowed sequence) instead of freezing in T-pose.
-    this.mixer.timeScale = playing ? 0.85 + energy * 0.45 + bass * 0.25 : 0.4;
+    this.mixer.timeScale = playing ? 0.85 + energy * 0.45 + bass * 0.25 + this.dropPulse * 0.25 : 0.4;
     this.mixer.update(dt);
 
-    // Root motion + beat bounce on the outer group
+    // Root motion + beat bounce on the outer group.  The bounce follows the
+    // beat phase (dips on the kick), a drop adds a short hop + spin wiggle.
     const e = playing ? energy : 0;
     const onBeat = 0.5 + 0.5 * Math.cos(this.beatPhase * Math.PI * 2);
-    const bounce = onBeat * (0.015 + this.beatPulse * 0.05) * e;
+    const bounce = (onBeat * (0.02 + this.beatPulse * 0.07) + this.dropPulse * 0.18) * e;
     this.group.position.y = bounce;
-    this.group.rotation.y = this.rootYaw + Math.sin(this.t * 0.7 + this.seed) * 0.12;
+    const spin = Math.sin(this.t * 0.7 + this.seed) * 0.12 + this.dropPulse * Math.sin(this.t * 14) * 0.35;
+    this.group.rotation.y = this.rootYaw + spin;
+    // lean into the kick a little (rotation.z sway), stronger on drops
+    this.group.rotation.z = (Math.sin(this.beatPhase * Math.PI * 2 + this.seed) * 0.05
+      + Math.sin(this.t * 1.3 + this.seed) * 0.03) * e * (1 + this.beatPulse * 0.6);
   }
 
   _applyRoot() {

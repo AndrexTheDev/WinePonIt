@@ -105,6 +105,34 @@
               <label class="lbl">Vignette</label>
               <input id="vignette" type="range" min="0" max="1" step="0.01" />
             </div>
+            <div class="row">
+              <label class="lbl">Kamera-Kick</label>
+              <input id="cameraKick" type="range" min="0" max="2" step="0.05" />
+              <span id="cameraKick-val" class="mono small">1.0</span>
+            </div>
+            <div class="row">
+              <label class="lbl">Boxen-Kick</label>
+              <input id="coneKick" type="range" min="0" max="2" step="0.05" />
+              <span id="coneKick-val" class="mono small">1.0</span>
+            </div>
+          </section>
+
+          <!-- LIGHT RIG -->
+          <section class="card">
+            <h2>Club-Licht</h2>
+            <div id="lightPreset-buttons" class="chips"></div>
+            <div class="row">
+              <label class="lbl">Intensität</label>
+              <input id="lightIntensity" type="range" min="0" max="2" step="0.05" />
+              <span id="lightIntensity-val" class="mono small">1.0</span>
+            </div>
+            <div class="row">
+              <label class="lbl">Moving Heads</label>
+              <input id="movingHeads" type="checkbox" />
+              <label class="lbl" style="min-width:0;margin-left:12px">Laser</label>
+              <input id="laser" type="checkbox" />
+            </div>
+            <p class="hint">Muster wechseln auf Downbeats, Strobe auf Beat/Drop.</p>
           </section>
 
           <!-- DANCERS -->
@@ -116,6 +144,7 @@
                 <button data-val="1">1</button>
                 <button data-val="2">2</button>
                 <button data-val="3">3</button>
+                <button data-val="4">4</button>
               </div>
             </div>
             <div class="row">
@@ -138,7 +167,16 @@
           <!-- STAGE -->
           <section class="card">
             <h2>Bühne</h2>
+            <div class="row">
+              <label class="lbl">Projektor-Modus</label>
+              <input id="projectorMode" type="checkbox" />
+            </div>
+            <p class="hint">16:9-Backdrop für einen echten DJ davor: dunkle Mitte, LED-Wände links/rechts, große Türme, Tänzer links/rechts. HUD blendet sich aus (H zeigt das Panel).</p>
             <div id="speakerLayout-buttons" class="chips"></div>
+            <div class="row">
+              <label class="lbl">Gehäuse-Look</label>
+            </div>
+            <div id="cabFinish-buttons" class="chips"></div>
             <details class="tower-builder">
               <summary>Turm-Baukasten (eigener Boxenturm)</summary>
               <div class="row">
@@ -181,7 +219,7 @@
           </section>
 
           <footer class="panel-foot">
-            <span class="mono small">Tasten: 1–6 Kamera · Space Play · H Panel · M Mikro</span>
+            <span class="mono small">Tasten: 1–8 Kamera · Space Play · H Panel · M Mikro · F Vollbild</span>
           </footer>
         </div>
       </aside>

@@ -106,9 +106,25 @@ const PRESETS = {
       s.roll = Math.sin(t * 0.6) * 0.012;
     },
   },
+  backdrop: {
+    label: 'Projektor',
+    // 16:9 projector framing: wide, slightly high, gentle drift only — the
+    // centre column stays empty for the DJ standing in front of the beam.
+    pos: [0.0, 2.6, 13.4],
+    target: [0.0, 2.45, -0.8],
+    fov: 42,
+    transition: 0.9,
+    motion(t, s, beat) {
+      // slow breathing zoom + tiny lateral drift (impacts added in update())
+      const breathe = Math.sin(t * 0.07) * 0.35;
+      s.pos.set(Math.sin(t * 0.11) * 0.35, 2.6 + Math.sin(t * 0.13) * 0.08, 13.4 - breathe);
+      s.target.set(Math.sin(t * 0.09) * 0.22, 2.45 + Math.sin(t * 0.11) * 0.05, -0.8);
+      s.fov = 42 - breathe * 0.5;
+    },
+  },
 };
 
-const AUTO_POOL = ['film', 'phone', 'wide', 'close', 'topdown', 'dj'];
+const AUTO_POOL = ['film', 'phone', 'wide', 'close', 'topdown', 'dj', 'backdrop'];
 
 export class CameraDirector {
   constructor(camera) {
@@ -121,6 +137,8 @@ export class CameraDirector {
     this.autoIndex = 0;
     this.t = 0;
     this.beat = 0;
+    this.drop = 0;
+    this.kickPulse = 0;
     this.lastPreset = null;
     this._state = { pos: new THREE.Vector3(0, 1.45, 5.6), target: new THREE.Vector3(0, 1.1, 0.2), fov: 30, roll: 0 };
     this._currentTarget = new THREE.Vector3(0, 1.1, 0.2);
@@ -211,15 +229,20 @@ export class CameraDirector {
 
   onDrop() {
     if (this.isAuto) this.autoCut();
+    this.drop = 1;
   }
 
   onBeat(e) {
-    this.beat = Math.max(this.beat, e.strength || 0.5);
+    const s = e.strength || 0.5;
+    this.beat = Math.max(this.beat, s);
+    this.kickPulse = Math.max(this.kickPulse, 0.4 + s * 0.6);
   }
 
   update(dt, realDt = dt) {
     this.t += dt;
     this.beat *= Math.pow(0.02, dt);
+    this.drop *= Math.pow(0.04, dt);
+    this.kickPulse *= Math.pow(0.02, dt);
 
     // handle direct user changes of the camera store key
     const wanted = store.get('camera') || 'film';
@@ -246,6 +269,18 @@ export class CameraDirector {
     }
 
     const state = this._eval(this.t, false, this.beat);
+    // beat-accurate camera impulses: zoom punch on beats, jolt + roll on drops
+    const kickAmt = Math.max(0, Math.min(2, store.get('cameraKick') ?? 1));
+    const punch = this.kickPulse * kickAmt;
+    const dropAmt = this.drop * kickAmt;
+    if (punch > 0.001 || dropAmt > 0.001) {
+      const ox = noise(this.t * 7.1, 11) * dropAmt * 0.14;
+      const oy = noise(this.t * 6.3, 12) * dropAmt * 0.10;
+      state.pos.x += ox;
+      state.pos.y += oy + punch * 0.025;
+      state.fov -= punch * 1.6 + dropAmt * 3.2;
+      state.roll = (state.roll || 0) + noise(this.t * 5.7, 13) * dropAmt * 0.03;
+    }
 
     if (this.blend < 1) {
       const k = easeInOut(this.blend);

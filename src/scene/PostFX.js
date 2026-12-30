@@ -133,6 +133,9 @@ export class PostFX {
   onDrop() {
     this._flash = 1;
   }
+  onStrobe(e) {
+    this._flash = Math.max(this._flash, (e?.strength ?? 0.6) * 0.45);
+  }
 
   update(dt) {
     this._t += dt;

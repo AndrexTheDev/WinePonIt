@@ -10,6 +10,7 @@
 //   stacks[id]    = {levels:[{z,h,items:[{kind,x,w,h,d}]}], height}
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { store } from '../state.js';
 
 const BASE = (import.meta.env && import.meta.env.BASE_URL) || '/';
 const IDENTITY = new THREE.Matrix4();
@@ -94,29 +95,53 @@ export class CabinetLibrary {
     return p;
   }
 
+  // Cabinet finishes: "matte" is the original reference look; "gloss" is the
+  // pro lacquer (Funktion-One / Void RAL) and "steel" a bare powder-coated
+  // frame finish.  The scheme's manifest `finish` picks one, `cabFinish`
+  // in the store can force one for every cabinet.
+  _materialForFinish(finish) {
+    if (!this._materials) this._materials = new Map();
+    if (this._materials.has(finish)) return this._materials.get(finish);
+    const spec = {
+      matte: { roughness: 0.58, metalness: 0.06, emissiveIntensity: 0.32, envMapIntensity: 1.0 },
+      gloss: { roughness: 0.16, metalness: 0.28, emissiveIntensity: 0.20, envMapIntensity: 1.5 },
+      steel: { roughness: 0.34, metalness: 0.78, emissiveIntensity: 0.22, envMapIntensity: 1.7 },
+    }[finish] || { roughness: 0.58, metalness: 0.06, emissiveIntensity: 0.32, envMapIntensity: 1.0 };
+    // Vertex-colour × soft emissive: keeps the rasta colour blocking readable
+    // under the neon club lighting (pure PBR came out almost black).
+    const mat = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: spec.roughness,
+      metalness: spec.metalness,
+      emissive: 0xffffff,
+      emissiveIntensity: spec.emissiveIntensity,
+      envMapIntensity: spec.envMapIntensity,
+      emissiveMap: null,
+      side: THREE.FrontSide,
+    });
+    // Emissive must follow the per-vertex colours, so tint it via onBeforeCompile.
+    mat.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        'vec3 totalEmissiveRadiance = emissive;',
+        'vec3 totalEmissiveRadiance = emissive * vColor.rgb;'
+      );
+    };
+    this._materials.set(finish, mat);
+    this._ownedMaterials.push(mat);
+    return mat;
+  }
+
   get bodyMaterial() {
-    if (!this._bodyMaterial) {
-      // Vertex-colour × soft emissive: keeps the rasta colour blocking readable
-      // under the neon club lighting (pure PBR came out almost black).
-      this._bodyMaterial = new THREE.MeshStandardMaterial({
-        vertexColors: true,
-        roughness: 0.58,
-        metalness: 0.06,
-        emissive: 0xffffff,
-        emissiveIntensity: 0.32,
-        emissiveMap: null,
-        side: THREE.FrontSide,
-      });
-      // Emissive must follow the per-vertex colours, so tint it via onBeforeCompile.
-      this._bodyMaterial.onBeforeCompile = (shader) => {
-        shader.fragmentShader = shader.fragmentShader.replace(
-          'vec3 totalEmissiveRadiance = emissive;',
-          'vec3 totalEmissiveRadiance = emissive * vColor.rgb;'
-        );
-      };
-      this._ownedMaterials.push(this._bodyMaterial);
+    return this._materialForFinish('matte');
+  }
+
+  // Material for a specific scheme honouring the store's `cabFinish` override.
+  bodyMaterialFor(schemeId) {
+    let finish = store.get('cabFinish') || 'auto';
+    if (finish === 'auto') {
+      finish = (this.manifest?.schemes?.[schemeId]?.finish) || 'matte';
     }
-    return this._bodyMaterial;
+    return this._materialForFinish(finish);
   }
 
   // Default scheme id for a cabinet kind (and alternation for mirrored stacks).
@@ -127,6 +152,8 @@ export class CabinetLibrary {
       tweeter: 'black', tweeter_r: 'top_g', bullet_cab: 'top_k', hornbanner: 'top_rh',
       tweeter_c: 'comic_g', hornrow: 'comic_g', hornpair: 'top_r',
       mid_duo: 'comic_v', sub2x2: 'comic_sub', hornbig: 'horn_r',
+      pro_top: 'gl_black', pro_mid: 'gl_black', air_top: 'gl_violet',
+      air_bass: 'gl_violet', hyperfold: 'gl_black', sub21: 'gl_orange', line_pro: 'gl_orange',
     }[kind] || 'black';
     if (!shift) return base;
     const alt = {
@@ -136,6 +163,8 @@ export class CabinetLibrary {
       top_r: 'top_g', top_g: 'top_r', blacktop: 'blacktop', top_k: 'top_k', top_rh: 'top_rh',
       top_c: 'top_c', comic_v: 'comic_g', mid_duo: 'comic_v', sub2x2: 'comic_sub', hornbig: 'horn_g',
       horn_r: 'horn_g', horn_g: 'horn_r', comic_sub: 'comic_sub',
+      gl_black: 'gl_white', gl_white: 'gl_black', gl_violet: 'gl_blue', gl_blue: 'gl_violet',
+      gl_orange: 'gl_red', gl_red: 'gl_orange', gl_green: 'gl_teal', gl_teal: 'gl_green',
     };
     return alt[base] || base;
   }
@@ -148,7 +177,7 @@ export class CabinetLibrary {
       const k = this.manifest.kinds[lv.kind];
       if (!k) continue;
       const scheme = lv.scheme && this.manifest.schemes[lv.scheme] ? lv.scheme : this.defaultScheme(lv.kind, 0);
-      out.push({ z, h: k.h, items: [{ kind: lv.kind, x: 0, w: k.w, h: k.h, d: k.d, scheme }] });
+      out.push({ z, h: k.h, items: [{ kind: lv.kind, x: 0, w: k.w, h: k.h, d: k.d, scheme, finish: lv.finish }] });
       z += k.h;
     }
     return { levels: out, height: z };
@@ -172,7 +201,6 @@ export class CabinetLibrary {
     }
     const group = new THREE.Group();
     const slots = [];
-    const bodyMat = this.bodyMaterial;
     const jobs = [];
     let ci = 0;
     for (let li = 0; li < levels.length; li++) {
@@ -186,6 +214,7 @@ export class CabinetLibrary {
         const x0 = it.x || 0;
         const z0 = lvl.z;
         const idx = ci++;
+        const bodyMat = this.bodyMaterialFor(scheme);
         jobs.push((async () => {
           const cab = await this.getCabinet(it.kind, scheme);
           const g = new THREE.Group();
@@ -210,6 +239,7 @@ export class CabinetLibrary {
               x: x0 + d.pos[0],
               y: z0 + d.pos[1],
               z: 0.017,
+              finish: bodyMat,
             });
           }
           return { g, idx };
@@ -241,9 +271,11 @@ export class CabinetLibrary {
         bank.add(im);
         return im;
       };
-      const frameIM = make(parts.frame, bodyMat, false);
-      const coneIM = make(parts.cone, bodyMat, true);
-      const capIM = make(parts.cap, bodyMat, true);
+      // drivers share the cabinet finish of their slot (matte by default)
+      const mat0 = (list[0] && list[0].finish) || bodyMat || this.bodyMaterial;
+      const frameIM = make(parts.frame, mat0, false);
+      const coneIM = make(parts.cone, mat0, true);
+      const capIM = make(parts.cap, mat0, true);
       const entry = {
         variant, list, frameIM, coneIM, capIM,
         base: list.map((s) => ({ x: s.x, y: s.y, z: s.z })),
@@ -273,6 +305,8 @@ export function defaultScheme(kind, levelIndex) {
     tweeter: 'black', tweeter_r: 'top_g', bullet_cab: 'top_k', hornbanner: 'top_rh',
     tweeter_c: 'comic_g', hornrow: 'comic_g', hornpair: 'top_r',
     mid_duo: 'comic_v', sub2x2: 'comic_sub', hornbig: 'horn_r',
+    pro_top: 'gl_black', pro_mid: 'gl_black', air_top: 'gl_violet',
+    air_bass: 'gl_violet', hyperfold: 'gl_black', sub21: 'gl_orange', line_pro: 'gl_orange',
   }[kind] || 'black';
   return base;
 }

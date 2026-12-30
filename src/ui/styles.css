@@ -421,3 +421,24 @@ input[type='checkbox'] { accent-color: var(--accent); width: 16px; height: 16px;
 .tower-builder select { flex: 1; }
 .tower-builder .btn { padding: 4px 8px; font-size: 11px; }
 .tower-preview { margin-top: 6px; opacity: 0.75; line-height: 1.5; }
+
+/* ==========================================================================
+   Projector / DJ-backdrop mode
+   The visualizer runs as the 16:9 backdrop behind a real DJ: HUD, beat meter,
+   panel and overlays hide themselves; the cursor hides too.  Press H (or move
+   the mouse) to bring the panel back temporarily.
+   ========================================================================== */
+body.projector #hud,
+body.projector #beat-viz,
+body.projector #panel:not(.peek) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+body.projector #panel.peek {
+  opacity: 1;
+  pointer-events: auto;
+}
+body.projector { cursor: none; }
+body.projector.ui-visible { cursor: default; }
+body.projector #toast { opacity: 0 !important; }

@@ -73,6 +73,19 @@ C = {
     'chassis':    hexcol('#c9ced6'),
     'frame_grey': hexcol('#6a6f78'),
     'horn_dk':    hexcol('#22252b'),
+    # --- v6 pro palette: gloss RAL-style lacquer finishes + frame materials
+    'gl_red':     hexcol('#c8102e'),
+    'gl_green':   hexcol('#0a7d3b'),
+    'gl_blue':    hexcol('#0057b8'),
+    'gl_violet':  hexcol('#5b2a9b'),
+    'gl_orange':  hexcol('#e85d04'),
+    'gl_teal':    hexcol('#008c95'),
+    'gl_white':   hexcol('#eceff1'),
+    'gl_black':   hexcol('#101114'),
+    'steel2':     hexcol('#8b929c'),
+    'cloth':      hexcol('#15161a'),
+    'ply':        hexcol('#c8a36a'),
+    'ply_dk':     hexcol('#8f6f3e'),
 }
 
 
@@ -134,6 +147,34 @@ SCHEMES = {
     'comic_r': dict(body='red',    layout='comic_r',    cap='dark',  horn_frame='yellow', horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#b3261e',
                     drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'bullet': 'fromscheme'},
                     bullet_plate='frame_grey', bullet='chassis', horn_band=True),
+    # ---- v6 pro schemes: gloss RAL-style lacquer, clean pro baffle ---------
+    'gl_red':   dict(body='gl_red',    layout='pro_plain', cap='dark', horn_frame='gl_red',   horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#c8102e',
+                     finish='gloss', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
+    'gl_green': dict(body='gl_green',  layout='pro_plain', cap='dark', horn_frame='gl_green', horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#0a7d3b',
+                     finish='gloss', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
+    'gl_blue':  dict(body='gl_blue',   layout='pro_plain', cap='dark', horn_frame='gl_blue',  horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#0057b8',
+                     finish='gloss', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
+    'gl_violet': dict(body='gl_violet', layout='pro_plain', cap='dark', horn_frame='gl_violet', horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#5b2a9b',
+                     finish='gloss', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
+    'gl_orange': dict(body='gl_orange', layout='pro_plain', cap='dark', horn_frame='gl_orange', horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#e85d04',
+                     finish='gloss', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
+    'gl_teal':  dict(body='gl_teal',   layout='pro_plain', cap='dark', horn_frame='gl_teal',  horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#008c95',
+                     finish='gloss', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
+    'gl_white': dict(body='gl_white',  layout='pro_plain', cap='dark', horn_frame='gl_white', horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#eceff1',
+                     finish='gloss', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
+    'gl_black': dict(body='gl_black',  layout='pro_plain', cap='gold', horn_frame='gl_black', horn_inner='cone_lt', trim='metal_lt', glow='led', accent='#9aa4b2',
+                     finish='gloss', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
+    'steel':    dict(body='steel2',    layout='pro_plain', cap='dark', horn_frame='steel2',  horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#8b929c',
+                     finish='steel', drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'conehorn': 'fromscheme', 'bullet': 'fromscheme'},
+                     bullet_plate='frame_grey', bullet='chassis'),
 }
 
 
@@ -208,6 +249,8 @@ def driver_cutout(base_type):
         return ('rect', spec['w'] - 2 * spec['lip'], spec['h'] - 2 * spec['lip'])
     if k == 'roundhorn':
         return ('circle', spec['r'] * 1.02)
+    if k == 'conehorn':
+        return ('circle', spec['r'] * 1.20)
     return None
 
 
@@ -275,6 +318,11 @@ def baffle_blocks(layout, w, h, scheme=None):
             x0 = (w / 2 - 0.085) if sx > 0 else (-w / 2 + 0.050)
             for i, cc in enumerate(('green', 'yellow', 'red')):
                 out.append((x0 + i * 0.018, x0 + (i + 1) * 0.018 - 0.004, GAP / 2, h - GAP / 2, cc))
+        return out, 0.0
+
+    # --- pro baffle: clean full-face lacquer with a slim trim band at the top
+    if layout == 'pro_plain':
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, body_c))
         return out, 0.0
 
     # --- plain face (top cabs: face = body colour, drivers only)
@@ -637,13 +685,28 @@ DRIVERS = {
     'capsule':  dict(kind='bullet', r=0.062, depth=0.04, segs=12),
     # square horn cell for horn rows (ref C: dark frame, deep throat)
     'horn_cell': dict(kind='horn', w=0.30, h=0.26, depth=0.11, throat=0.24, segs=0, lip=0.024),
+    # ---- v6 pro drivers -----------------------------------------------------
+    # 21" subwoofer cone
+    'driver21': dict(kind='round', r=0.275, depth=0.13, ears=0.20, segs=20),
+    # bass horn mouth of a horn-loaded 3-way top (Funktion-One style)
+    'horn_fh':  dict(kind='horn', w=0.46, h=0.34, depth=0.26, throat=0.32, segs=0, lip=0.026),
+    # 8" mid horn of a horn-loaded 3-way top
+    'horn_mid8': dict(kind='horn', w=0.26, h=0.22, depth=0.16, throat=0.28, segs=0, lip=0.022),
+    # vertical slot horn mouth of a folded bass stack (Hyperfold style)
+    'horn_hf':  dict(kind='horn', w=0.34, h=0.54, depth=0.30, throat=0.38, segs=0, lip=0.030),
+    # sculpted conical fibreglass horns (Void Air Motion style): LF / MF / HF
+    'cone_lf':  dict(kind='conehorn', r=0.175, depth=0.30, segs=18),
+    'cone_mf':  dict(kind='conehorn', r=0.115, depth=0.22, segs=16),
+    'cone_hf':  dict(kind='conehorn', r=0.070, depth=0.15, segs=14),
 }
 
 CAP_VARIANTS = ('gold', 'white', 'dark')
 HORN_VARIANTS = ('red', 'green', 'yellow', 'dark', 'gold')
 
 CAP_COL = {'gold': 'gold', 'white': 'white', 'dark': 'cone_lt'}
-HORN_FRAME_COL = {'red': 'red', 'green': 'green', 'yellow': 'yellow', 'dark': 'panel', 'gold': 'gold'}
+HORN_FRAME_COL = {'red': 'red', 'green': 'green', 'yellow': 'yellow', 'dark': 'panel', 'gold': 'gold',
+                  'blue': 'gl_blue', 'white': 'gl_white', 'violet': 'gl_violet', 'orange': 'gl_orange',
+                  'teal': 'gl_teal', 'steel': 'steel2'}
 
 
 def driver_variant_list():
@@ -661,6 +724,9 @@ def driver_variant_list():
                 out.append((f'{t}_{cap}', t, cap))
         elif spec['kind'] == 'roundhorn':
             for hf in ('red', 'green', 'yellow', 'gold', 'dark', 'fromscheme'):
+                out.append((f'{t}_{hf}', t, hf))
+        elif spec['kind'] == 'conehorn':
+            for hf in ('red', 'green', 'yellow', 'blue', 'dark', 'fromscheme'):
                 out.append((f'{t}_{hf}', t, hf))
     return out
 
@@ -700,6 +766,13 @@ def driver_variant_for(slot_type, scheme):
         return 'gold' if scheme.get('cap') == 'gold' else 'dark'
     if k == 'roundhorn':
         return scheme.get('horn_frame', 'red')
+    if k == 'conehorn':
+        if 'conehorn' in ov:
+            return ov['conehorn']
+        # conehorns take the scheme's horn_frame colour; exported variants only
+        # cover the four gloss colours, everything else uses 'fromscheme'.
+        hf = scheme.get('horn_frame', 'red')
+        return hf if hf in ('red', 'green', 'yellow', 'blue') else 'fromscheme'
     return 'dark'
 
 
@@ -837,6 +910,50 @@ def build_driver(base_type, variant, horns=None):
             bcol = C['cone_lt'] if variant == 'dark' else C['panel']
         cap.merge(sphere_cap_z(min(tw, th) * 0.9, 0.0, min(tw, th) * 0.55, 8, 3, bcol, True)
                   .transformed((0, 0, z1 - depth - 0.002)))
+        return out
+
+    if kind == 'conehorn':
+        # sculpted conical fibreglass horn (Void Air Motion style): gloss rolled
+        # mouth lip, deep smooth cone, phase-plug bullet.  Visible from every
+        # side because the horn body doubles as the driver housing.
+        R = spec['r']
+        segs = spec['segs']
+        depth = spec['depth']
+        if variant == 'fromscheme' and isinstance(horns, dict):
+            fcol = C[horns.get('horn_frame', 'red')]
+            icol = C[horns.get('horn_inner', 'horn_dk')]
+        else:
+            fcol = C[HORN_FRAME_COL.get(variant, 'red')]
+            icol = C['horn_dk'] if variant != 'white' else C['cone_lt']
+            _gl = {'red': 'gl_red', 'green': 'gl_green', 'yellow': 'yellow',
+                   'blue': 'gl_blue', 'violet': 'gl_violet', 'orange': 'gl_orange',
+                   'teal': 'gl_teal', 'white': 'gl_white', 'steel': 'steel2'}
+            if variant in _gl:
+                # gloss finish: bright inner cone, same gloss
+                fcol = C[_gl[variant]]
+                icol = C[_gl[variant]]
+        # rolled mouth lip (annulus torus-ish) at z = 0
+        frame.merge(annulus_z(R * 0.99, R * 1.16, -0.006, 0.028, segs, fcol, True))
+        frame.merge(torus_z(R * 1.08, R * 0.075, segs, 6, fcol, True).transformed((0, 0, 0.028)))
+        # inner horn cone surface (mouth -> throat) + thickness return
+        fl = revolve([(R * 0.99, 0.020), (R * 0.90, -0.01), (R * 0.50, -depth * 0.62),
+                      (R * 0.24, -depth), (R * 0.20, -depth),
+                      (R * 0.46, -depth * 0.60), (R * 0.86, -0.02), (R * 0.95, 0.0)],
+                     segs, icol, True)
+        frame.merge(fl)
+        # outer shell (gloss housing behind the lip, slightly smaller)
+        frame.merge(revolve([(R * 1.02, 0.004), (R * 0.82, -depth * 0.45), (R * 0.40, -depth * 1.02),
+                             (R * 0.26, -depth * 1.02), (R * 0.80, -depth * 0.40), (R * 1.04, 0.02)],
+                            segs, fcol, True))
+        # dark throat + bullet
+        frame.merge(cylinder_z(R * 0.26, -depth - 0.01, -depth + 0.02, segs, C['port'], False))
+        cap.merge(sphere_cap_z(R * 0.20, 0.0, R * 0.26, 8, 3, C['cone_lt'], True)
+                  .transformed((0, 0, -depth + 0.028)))
+        # 6 mounting bolts around the lip (Void-style exposed bolts)
+        for k in range(6):
+            ang = math.radians(60 * k + 30)
+            bx, bz = math.cos(ang) * R * 1.085, math.sin(ang) * R * 1.085
+            frame.merge(cylinder_z(0.007, 0.026, 0.040, 5, C['metal_lt'], False).transformed((bx, bz, 0.0)))
         return out
 
     if kind == 'roundhorn':
@@ -984,6 +1101,56 @@ KINDS = {
         drivers=[('horn_sm', 0.0, 0.15)],
         corners=False, stripes=False,
     ),
+    # ===== v6 professional designs (Funktion-One / Void Acoustics studies) =====
+    # Horn-loaded 3-way full-range top (Res 2 study): bass horn low, mid horn +
+    # HF horn above, tall narrow lacquered cabinet.
+    'pro_top': dict(
+        w=0.60, h=1.14, d=0.62, category='top',
+        drivers=[('horn_fh', 0.0, 0.36), ('horn_mid8', 0.0, 0.80), ('horn_tweet', 0.0, 1.00)],
+        corners=True, side_handles=True, top_handle=False, panel_bolts=False,
+        pro=True, steel_grille=False,
+    ),
+    # Horn-loaded bass/mid cabinet (F-series study): one big mouth, short box.
+    'pro_mid': dict(
+        w=0.74, h=0.64, d=0.60, category='mid',
+        drivers=[('horn_fh', 0.0, 0.32)],
+        corners=True, side_handles=True, pro=True,
+    ),
+    # Skeleton-frame 3-way top with sculpted conical fibreglass horns
+    # (Void Air Motion study): no box — gloss horns bolted to a steel frame.
+    'air_top': dict(
+        w=0.64, h=1.36, d=0.40, category='top',
+        drivers=[('cone_lf', 0.0, 0.42), ('cone_mf', 0.0, 0.86), ('cone_hf', 0.0, 1.15)],
+        corners=False, side_handles=False, top_handle=False, panel_bolts=False,
+        skeleton=True, pro=True, feet=False,
+    ),
+    # Dual 15" bass cabinet for the Air Motion stack (open steel frame look).
+    'air_bass': dict(
+        w=1.12, h=0.74, d=0.64, category='sub',
+        drivers=[('driver15', -0.29, 0.40), ('driver15', 0.29, 0.40)],
+        round_ports=[(-0.29, 0.12, 0.055), (0.29, 0.12, 0.055)],
+        corners=True, side_handles=True, top_handle=True, pro=True,
+    ),
+    # Folded horn bass with two vertical slot mouths (Hyperfold study).
+    'hyperfold': dict(
+        w=1.16, h=0.96, d=0.92, category='sub',
+        drivers=[('horn_hf', -0.28, 0.50), ('horn_hf', 0.28, 0.50)],
+        corners=True, side_handles=True, top_handle=True, panel_bolts=False,
+        pro=True, feet=True,
+    ),
+    # Single 21" hybrid sub (Incubus Sub study): huge cone, twin big ports.
+    'sub21': dict(
+        w=1.06, h=1.04, d=0.94, category='sub',
+        drivers=[('driver21', 0.0, 0.62)],
+        ports=[('round', -0.32, 0.18, 0.085), ('round', 0.32, 0.18, 0.085)],
+        corners=True, side_handles=True, top_handle=True, pro=True,
+    ),
+    # Flat panel line-array element (small vertical curvature implied by stacking).
+    'line_pro': dict(
+        w=1.04, h=0.36, d=0.54, category='line',
+        drivers=[('driver10', -0.27, 0.18), ('driver10', 0.0, 0.18), ('driver10', 0.27, 0.18)],
+        corners=True, side_handles=True, pro=True,
+    ),
 }
 
 # Stack presets (bottom → top)
@@ -1039,6 +1206,27 @@ STACKS = {
     ],
     # Reference B comic wall: twin stadium subs → 2x2 duo mids (red/green) →
     # horn rows → capsule rows → red top caps
+    # v6 pro towers ---------------------------------------------------------
+    'pro': [
+        ('sub18', 0, 'gl_black'), ('pro_mid', 0, 'gl_black'), ('pro_top', 0, 'gl_black'),
+    ],
+    'pro_stack': [
+        [('sub21', -0.60, 'gl_black'), ('sub21', 0.60, 'gl_black')],
+        ('hyperfold', 0, 'gl_black'), ('pro_mid', 0, 'gl_black'), ('pro_top', 0, 'gl_black'),
+    ],
+    'air': [
+        ('air_bass', 0, 'gl_violet'), ('air_top', 0, 'gl_violet'),
+    ],
+    'air_stack': [
+        ('sub21', 0, 'gl_violet'), ('hyperfold', 0, 'gl_violet'),
+        ('air_bass', 0, 'gl_violet'), ('air_top', 0, 'gl_violet'), ('air_top', 0, 'gl_violet'),
+    ],
+    'festival_pro': [
+        [('sub21', -0.60, 'gl_orange'), ('sub21', 0.60, 'gl_orange')],
+        ('hyperfold', 0, 'gl_orange'),
+        ('line_pro', 0, 'gl_orange'), ('line_pro', 0, 'gl_orange'), ('line_pro', 0, 'gl_orange'),
+        ('line_pro', 0, 'gl_orange'),
+    ],
     'wall': [
         [('sub2x2', -0.62, 'comic_sub'), ('sub2x2', 0.62, 'comic_sub')],
         [('mid_duo', -0.33, 'comic_v'), ('mid_duo', 0.33, 'comic_v')],
@@ -1068,6 +1256,11 @@ STACK_SCHEMES = {
     'festival': dict(sub18='rasta_g', line='black', tweeter='black'),
     'bank': dict(sub18='rasta', kick15='gold', mid12='yard_m', top12='black'),
     'club': dict(kick15='gold', top12='black'),
+    'pro': dict(sub18='gl_black', pro_mid='gl_black', pro_top='gl_black'),
+    'pro_stack': dict(sub21='gl_black', hyperfold='gl_black', pro_mid='gl_black', pro_top='gl_black'),
+    'air': dict(air_bass='gl_violet', air_top='gl_violet'),
+    'air_stack': dict(sub21='gl_violet', hyperfold='gl_violet', air_bass='gl_violet', air_top='gl_violet'),
+    'festival_pro': dict(sub21='gl_orange', hyperfold='gl_orange', line_pro='gl_orange'),
 }
 
 
@@ -1091,6 +1284,46 @@ def _scheme_or(scheme_id):
 # Cabinet builder
 # ---------------------------------------------------------------------------
 
+def skeleton_frame(S, w, h, d, drv):
+    """Open steel skeleton frame for the Void-style conical-horn tops."""
+    frame_c = C['steel2']
+    dark_c = C['black2']
+    bolt_c = C['metal_lt']
+    # side rails (back half of the depth, full height)
+    for sx in (-1, 1):
+        x0 = sx * (w / 2 - 0.030) - 0.026
+        S.merge(box(x0, x0 + 0.052, d - 0.17, d - 0.06, 0.02, h - 0.02, frame_c))
+    # top + bottom rails
+    S.merge(box(-w / 2, w / 2, d - 0.17, d - 0.06, h - 0.06, h, frame_c))
+    S.merge(box(-w / 2, w / 2, d - 0.17, d - 0.06, 0.0, 0.06, frame_c))
+    # horizontal cross braces
+    for zz in (0.10, h * 0.47, h - 0.10):
+        S.merge(box(-w / 2 + 0.03, w / 2 - 0.03, d - 0.145, d - 0.085, zz - 0.024, zz + 0.024, frame_c))
+    # rear spine plate the horns bolt onto
+    S.merge(box(-w / 2 + 0.03, w / 2 - 0.03, d - 0.085, d - 0.060, 0.02, h - 0.02, dark_c))
+    # circular horn mounting bosses on the spine
+    for (dt, dx, dz) in drv:
+        spec = DRIVERS.get(dt, {})
+        r = spec.get('r')
+        if r:
+            S.merge(annulus_z(r * 1.02, r * 1.22, -0.012, 0.012, 18, C['metal_dk'], True)
+                    .transformed((dx or 0.0, d - 0.060, dz), rot=mat_rot_x(90)))
+        else:
+            spec_h = DRIVERS.get(dt, {})
+            hw_, hh_ = spec_h.get('w', 0.2) / 2 + 0.02, spec_h.get('h', 0.2) / 2 + 0.02
+            S.merge(box_c(dx or 0.0, d - 0.060, dz, hw_ * 2 + 0.016, 0.024, hh_ * 2 + 0.016, C['metal_dk']))
+    # outrigger base plate + rubber feet
+    S.merge(box(-w / 2 - 0.07, w / 2 + 0.07, 0.0, d, 0.0, 0.045, C['metal_dk']))
+    for sx in (-1, 1):
+        for sy in (0.10, d - 0.10):
+            S.merge(box_c(sx * (w / 2 - 0.02), sy, 0.012, 0.09, 0.09, 0.024, C['rubber']))
+    # exposed hex bolts on the side rails
+    for sx in (-1, 1):
+        for zz in (0.16, h * 0.5, h - 0.16):
+            S.merge(cylinder_z(0.012, 0.0, 0.010, 6, bolt_c, False)
+                    .transformed((sx * (w / 2 + 0.003), d - 0.115, zz), rot=mat_rot_y(sx * 90)))
+
+
 def build_cabinet(kind_id, scheme_id):
     """Build one cabinet → dict(body, glow, drivers, dims, kind, scheme)."""
     K = KINDS[kind_id]
@@ -1102,52 +1335,71 @@ def build_cabinet(kind_id, scheme_id):
     body_col = colname(S_scheme, 'body')
     trim_col = colname(S_scheme, 'trim')
 
-    # ---- shell: side/top/bottom walls + back + dark inner backing (the cavity
-    # is open at the front so driver cones/horn funnels are visible through the
-    # baffle openings; the 8 mm gaps between colour blocks read as dark seams)
-    tw_ = 0.022
-    body.merge(box(-w / 2, -w / 2 + tw_, 0.0, d, 0.0, h, body_col))
-    body.merge(box(w / 2 - tw_, w / 2, 0.0, d, 0.0, h, body_col))
-    body.merge(box(-w / 2, w / 2, 0.0, d, h - tw_, h, body_col))
-    body.merge(box(-w / 2, w / 2, 0.0, d, 0.0, tw_, body_col))
-    body.merge(box(-w / 2, w / 2, d - tw_, d, 0.0, h, body_col))
-    body.merge(box(-w / 2 + 0.008, w / 2 - 0.008, d - 0.075, d - 0.05, 0.008, h - 0.008, C['port']))
+    drv = [(dt, None, dz) for (dt, dx, dz) in K['drivers']]
 
-    # ---- colour-block baffle panels (proud by 8 mm) with driver openings
-    blocks, main_cx = baffle_blocks(S_scheme['layout'], w, h, S_scheme)
-    drv = [(dt, (main_cx if dx == 'main' else dx), dz) for (dt, dx, dz) in K['drivers']]
-    holes = []
-    for (dt, dx, dz) in drv:
-        co = driver_cutout(dt)
-        if not co:
-            continue
-        if co[0] == 'circle':
-            r = co[1]
-            holes.append((dx - r, dx + r, dz - r, dz + r, 'circle', r, dx, dz))
-        else:
-            holes.append((dx - co[1] / 2, dx + co[1] / 2, dz - co[2] / 2, dz + co[2] / 2, 'rect', 0, dx, dz))
-    cut_blocks = []
-    for (x0, x1, z0, z1, cname) in blocks:
-        pieces = [(x0, x1, z0, z1)]
-        for hl in holes:
-            nxt = []
+    if K.get('skeleton'):
+        # ---- open steel skeleton frame (Void Air Motion study): no box — a
+        # rear spine that carries the sculpted horns, two side rails, top and
+        # bottom rails, cross braces and an outrigger base plate.
+        main_cx = 0.0
+        drv = [(dt, dx, dz) for (dt, dx, dz) in K['drivers']]
+        skeleton_frame(body, w, h, d, drv)
+    else:
+        # ---- shell: side/top/bottom walls + back + dark inner backing (the
+        # cavity is open at the front so driver cones/horn funnels are visible
+        # through the baffle openings; the 8 mm gaps between colour blocks
+        # read as dark seams)
+        tw_ = 0.022
+        body.merge(box(-w / 2, -w / 2 + tw_, 0.0, d, 0.0, h, body_col))
+        body.merge(box(w / 2 - tw_, w / 2, 0.0, d, 0.0, h, body_col))
+        body.merge(box(-w / 2, w / 2, 0.0, d, h - tw_, h, body_col))
+        body.merge(box(-w / 2, w / 2, 0.0, d, 0.0, tw_, body_col))
+        body.merge(box(-w / 2, w / 2, d - tw_, d, 0.0, h, body_col))
+        body.merge(box(-w / 2 + 0.008, w / 2 - 0.008, d - 0.075, d - 0.05, 0.008, h - 0.008, C['port']))
+
+        # ---- colour-block baffle panels (proud by 8 mm) with driver openings
+        blocks, main_cx = baffle_blocks(S_scheme['layout'], w, h, S_scheme)
+        drv = [(dt, (main_cx if dx == 'main' else dx), dz) for (dt, dx, dz) in K['drivers']]
+        holes = []
+        for (dt, dx, dz) in drv:
+            co = driver_cutout(dt)
+            if not co:
+                continue
+            if co[0] == 'circle':
+                r = co[1]
+                holes.append((dx - r, dx + r, dz - r, dz + r, 'circle', r, dx, dz))
+            else:
+                holes.append((dx - co[1] / 2, dx + co[1] / 2, dz - co[2] / 2, dz + co[2] / 2, 'rect', 0, dx, dz))
+        cut_blocks = []
+        for (x0, x1, z0, z1, cname) in blocks:
+            pieces = [(x0, x1, z0, z1)]
+            for hl in holes:
+                nxt = []
+                for pc in pieces:
+                    nxt.extend(cut_rect(pc, hl[:4]))
+                pieces = nxt
             for pc in pieces:
-                nxt.extend(cut_rect(pc, hl[:4]))
-            pieces = nxt
-        for pc in pieces:
-            cut_blocks.append((pc[0], pc[1], pc[2], pc[3], cname))
-    for (x0, x1, z0, z1, cname) in cut_blocks:
-        body.merge(box(x0, x1, -0.008, 0.002, z0, z1, C[cname]))
-    # fill the corners between each circular opening and its bounding square
-    for hl in holes:
-        if hl[4] == 'circle':
-            r, hx, hz = hl[5], hl[6], hl[7]
-            col = None
-            for (x0, x1, z0, z1, cname) in blocks:
-                if x0 <= hx <= x1 and z0 <= hz <= z1:
-                    col = cname
-                    break
-            ring_circle_square(body, hx, hz, r * 0.99, r, -0.0078, col or 'seam')
+                cut_blocks.append((pc[0], pc[1], pc[2], pc[3], cname))
+        for (x0, x1, z0, z1, cname) in cut_blocks:
+            body.merge(box(x0, x1, -0.008, 0.002, z0, z1, C[cname]))
+        # fill the corners between each circular opening and its bounding square
+        for hl in holes:
+            if hl[4] == 'circle':
+                r, hx, hz = hl[5], hl[6], hl[7]
+                col = None
+                for (x0, x1, z0, z1, cname) in blocks:
+                    if x0 <= hx <= x1 and z0 <= hz <= z1:
+                        col = cname
+                        break
+                ring_circle_square(body, hx, hz, r * 0.99, r, -0.0078, col or 'seam')
+
+        # ---- pro lacquer trim: a slim contrasting band under the top edge
+        if S_scheme['layout'] == 'pro_plain':
+            body.merge(box(-w / 2 + 0.02, w / 2 - 0.02, -0.010, -0.004, h - 0.062, h - 0.040, C['metal_dk']))
+            body.merge(box(-w / 2 + 0.02, w / 2 - 0.02, -0.010, -0.004, 0.062, 0.084, C['metal_dk']))
+            for sx in (-1, 1):
+                body.merge(box(sx * (w / 2 - 0.030) - 0.006, sx * (w / 2 - 0.030) + 0.006,
+                               -0.010, -0.004, 0.084, h - 0.062, C['metal_dk']))
 
     # ---- rasta diagonal flashes on amber panels
     if S_scheme['layout'] in ('amber_a', 'amber_b', 'amber_red', 'amber_green') and w >= 0.75 and h >= 0.6:

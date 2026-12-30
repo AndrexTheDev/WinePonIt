@@ -205,7 +205,8 @@ def build_manifest(report):
         generator='tools/blender/build_assets.py',
         kinds=kinds,
         schemes={sid: dict(body=sc['body'], layout=sc['layout'], cap=sc['cap'],
-                           hornFrame=sc['horn_frame'], glow=sc.get('glow'), accent=sc.get('accent'))
+                           hornFrame=sc['horn_frame'], glow=sc.get('glow'), accent=sc.get('accent'),
+                           finish=sc.get('finish', 'matte'))
                  for sid, sc in cabgen.SCHEMES.items()},
         drivers=drivers,
         stacks=stacks,

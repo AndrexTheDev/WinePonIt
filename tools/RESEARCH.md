@@ -159,6 +159,93 @@ reference. New schemes: `horn_r`, `horn_g`, `comic_sub`, `top_c`, `comic_v`
 (26 in total); new kinds: `mid_duo`, `sub2x2`, `hornbig` (19 in total);
 new driver `horn_sq` (64 driver GLBs).
 
+### v6 — professional cabinet designs (Funktion-One / Void Acoustics studies) + club lights + projector mode
+
+The user asked for *professional* cabinet designs beyond the three reference
+illustrations, freely composed towers **with material/colour choices**, much
+expanded speaker motion, customisable club lighting, and a **projector backdrop
+mode for a real DJ** — all beat-accurate.  Research first (primary spec sheets):
+
+* **Funktion-One Res 2** — fully horn-loaded 3-way full-range top (15″ bass horn,
+  8″ mid horn, 1″ HF waveguide), 564 × 1100 mm, 50° × 25° dispersion, steel flying
+  yokes / scrims; bass via F-series / Infrabass horn bins.
+  → design cues: tall narrow lacquered box, three stacked horn mouths (bass low,
+  mid + HF above), visible horn funnels, steel frame strips.
+* **Void Acoustics Air Motion** — 3-way bi-amped, 12″ LF + 8″ MF + 1.5″ HF, each in
+  its **own moulded conical fibreglass horn**, bolted to an **open powder-coated
+  steel skeleton frame** (no cabinet box), gloss RAL colour finishes, exposed
+  bolts, 60° × 50°.
+  → design cues: gloss coloured cones on a skeleton frame (rails + spine + bosses
+  + outrigger base), exposed hex bolts, no box walls.
+* **Void Incubus** — Air Array (hyperbolic horns, 4 × 12″ + 4 × 3″ exits + 6 × 1″),
+  **Hyperfold** 4 × 15″ upper-bass folded horn, Incubus Subs 3 × 21″ hybrid
+  horn-bandpass.
+  → design cues: folded bass with vertical slot mouths, 21″ hybrid sub with twin
+  large ports.
+
+Implemented in `tools/blender/cabgen.py` (all original parametric geometry — a
+study of the design language, not a replica):
+
+**New driver types (104 variants total):** `driver21` (21″ cone), `horn_fh`
+(bass horn mouth), `horn_mid8` (8″ mid horn), `horn_hf` (vertical slot horn of a
+folded bass), `cone_lf / cone_mf / cone_hf` (sculpted conical fibreglass horns
+with a rolled lip, inner cone, outer shell, phase-plug bullet and 6 exposed lip
+bolts — exported in `red / green / yellow / blue / dark / fromscheme`).
+
+**New cabinet kinds (26 in total):**
+| kind | study | notes |
+|---|---|---|
+| `pro_top` | Res 2 | horn-loaded 3-way top (bass horn + mid horn + HF horn), 0.60 × 1.14 m lacquered box |
+| `pro_mid` | F-series | horn-loaded bass/mid, one big mouth |
+| `air_top` | Air Motion | `skeleton=True` open steel frame, three conehorns, no box |
+| `air_bass` | Air Motion bass | dual 15″ with punched round ports |
+| `hyperfold` | Hyperfold | folded bass with two vertical slot mouths (`horn_hf`) |
+| `sub21` | Incubus Sub | 21″ cone + twin big round ports |
+| `line_pro` | line array | 3 × 10″ flat element |
+
+**New schemes (35 in total):** eight gloss RAL lacquers — `gl_red`, `gl_green`,
+`gl_blue`, `gl_violet`, `gl_orange`, `gl_teal`, `gl_white`, `gl_black` — and
+`steel`, all with a clean `pro_plain` baffle (two slim trim bands + side strips)
+and `finish` metadata in the manifest (`gloss` / `steel` / `matte`).
+JS `CabinetLibrary._materialForFinish` maps the finish to PBR values
+(matte 0.58 / gloss 0.16 roughness / steel metalness 0.78), per scheme and
+overridable with the **Gehäuse-Look** chips (`cabFinish`: auto / matte / gloss /
+steel).
+
+**New stack presets (15 in total):** `pro` (sub18 → pro_mid → pro_top),
+`pro_stack` (2 × sub21 → hyperfold → pro_mid → pro_top), `air` (air_bass →
+air_top), `air_stack` (sub21 → hyperfold → air_bass → 2 × air_top) and
+`festival_pro` (2 × sub21 → hyperfold → 4 × line_pro).
+
+**Speaker animation v6 (`SpeakerStack.js`):** per-driver band affinity + phase
+offsets (cone wave ripples through the stack), nonlinear excursion curve, fast
+cone flutter, travelling ripple, horn/tweeter bullet pump, stack beat bounce,
+kick tilt (rotation.x), shake jitter and a drop jolt — all scaled by the
+**Boxen-Kick** slider (`coneKick`).
+
+**Club light rig (`LightRig.js`):** 10 moving heads (6 back truss + 4 front
+truss) with pan/tilt heads and gradient-shader beams, 3 additive laser fans,
+4 strobe panels + screen flash (`strobe` bus event → PostFX flash). 6 presets:
+`club` (sweep / cross / circle, vibe colours), `rave` (fan / chase / bpm / cross,
+rainbow, strobe on downbeat), `laser` (fan / sweep, laser 1.0), `strobe`
+(white, strobe on every beat), `warm`, `off`. Patterns switch on **downbeats**,
+beams pulse on **beats**, flares on **drops**; `lightIntensity`, `movingHeads`
+and `laser` controls. The rig's wash colours drive the Stage's key/fill/rim
+lights.
+
+**Projector / DJ-backdrop mode** (`projectorMode`, key `P`): centre column dark
+and empty for the real DJ (centre LED wall, DJ booth, crowd hidden; floor rings
+dimmed), two side LED screens (ring/spoke/EQ shader) left + right, backdrop
+layout (`pro_stack` inner + `air_stack` outer towers), dancers on left/right
+slots (`DANCER_SLOTS_BACKDROP`), HUD/panel hidden with cursor auto-hide, and a
+`Projektor` camera preset (16:9 wide, high, gentle drift).
+
+**Camera impulses:** `cameraKick` (0–2) — zoom punch + lift per beat, jolt +
+roll on drops (`CameraDirector.kickPulse` / `drop`).
+
+**Dancers:** 4 slots now; three new clip sequences (`gunfinger`, `spintrick`,
+`gunstep`), drop hop + spin wiggle, stronger beat-phase bounce and kick lean.
+
 ### Blender pipeline (headless, Python only)
 
 * Entry: `tools/blender/build_assets.py` — run as
@@ -307,11 +394,12 @@ dance styles must be curated sequences of the closest movements.
 
 ## 4. Next steps / extension points
 
-* **User-assembled towers**: `manifest.json` already separates kinds, schemes, driver
-  slots and stack levels; a custom stack is just `{levels:[{kind, scheme}], height}`
-  → `CabinetLibrary.buildStack` can take an arbitrary list instead of a preset id
-  (planned UI: tower builder, persisted in localStorage; optional image → palette
-  via canvas colour extraction → nearest scheme).
+* **User-assembled towers**: shipped — the tower builder composes `customTower`
+  (`[{kind, scheme}, …]`) bottom→top from all 26 kinds × 35 schemes.
+  Still open: image → palette (canvas colour extraction → nearest scheme).
+* **Lights**: presets are data (`LIGHT_PRESET_DEFS` in `LightRig.js`); adding a
+  look is one object (patterns, colour mode, beam/laser/strobe amounts). A manual
+  per-fixture override or DMX/Art-Net bridge is not implemented.
 * More schemes/cabinets are pure data in `cabgen.py` (no code changes needed in JS:
   the manifest drives the library).
 * Dancers: swap in KayKit adventurer characters or Quaternius clips via the same

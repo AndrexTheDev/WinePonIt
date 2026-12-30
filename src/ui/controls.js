@@ -6,6 +6,8 @@ import {
   DANCE_STYLES,
   LAYOUTS,
   VIBES,
+  LIGHT_PRESETS,
+  FINISHES,
   saveNamedPreset,
   loadNamedPreset,
   listNamedPresets,
@@ -21,6 +23,7 @@ const CAMERA_LABELS = {
   close: 'Close',
   topdown: 'Top-Down',
   dj: 'DJ-POV',
+  backdrop: 'Projektor',
   auto: 'Auto-Director',
 };
 const STYLE_LABELS = {
@@ -29,10 +32,20 @@ const STYLE_LABELS = {
   williebounce: 'Willie Bounce',
   wackydip: 'Wacky Dip',
   skank: 'Skank',
+  hype: 'Hype',
+  gunfinger: 'Gun Finger',
+  spintrick: 'Spin Trick',
+  gunstep: 'Gun Step',
   auto: 'Auto (Mix)',
 };
 const VIBE_LABELS = { neon: 'Neon', sunset: 'Sunset', ice: 'Ice', mono: 'Mono/CRT' };
-const LAYOUT_LABELS = { classic: 'Classic', arena: 'Yard', symmetric: 'Symmetric', minimal: 'Minimal', wall: 'Wall' };
+const LAYOUT_LABELS = {
+  classic: 'Classic', arena: 'Yard', symmetric: 'Symmetric', minimal: 'Minimal', wall: 'Wall',
+};
+const LIGHT_LABELS = {
+  club: 'Club', rave: 'Rave', laser: 'Laser', strobe: 'Strobe', warm: 'Warm', off: 'Aus',
+};
+const FINISH_LABELS = { auto: 'Auto (Schema)', matte: 'Matt', gloss: 'Hochglanz', steel: 'Stahl' };
 
 function fmtTime(s) {
   if (!isFinite(s) || s < 0) s = 0;
@@ -258,6 +271,17 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
   bindRange('chroma', 'chroma', (v) => v.toFixed(2));
   bindRange('grain', 'grain', (v) => v.toFixed(3));
   bindRange('vignette', 'vignette', (v) => v.toFixed(2));
+  bindRange('cameraKick', 'cameraKick', (v) => v.toFixed(2));
+  bindRange('coneKick', 'coneKick', (v) => v.toFixed(2));
+
+  // =========================================================================
+  // Club light rig
+  // =========================================================================
+  buildChips('lightPreset-buttons', LIGHT_PRESETS || ['club', 'rave', 'laser', 'strobe', 'warm', 'off'],
+    LIGHT_LABELS, 'lightPreset');
+  bindRange('lightIntensity', 'lightIntensity', (v) => v.toFixed(2));
+  bindCheck('movingHeads', 'movingHeads');
+  bindCheck('laser', 'laser');
 
   // =========================================================================
   // Dancers
@@ -291,6 +315,32 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
   // Stage
   // =========================================================================
   buildChips('speakerLayout-buttons', LAYOUTS, LAYOUT_LABELS, 'speakerLayout');
+  buildChips('cabFinish-buttons', FINISHES || ['auto', 'matte', 'gloss', 'steel'],
+    FINISH_LABELS, 'cabFinish');
+
+  // ---- projector / DJ-backdrop mode ----
+  const projEl = $('projectorMode');
+  const applyProjectorClass = (on) => {
+    document.body.classList.toggle('projector', !!on);
+    const p = $('panel');
+    if (p) {
+      p.classList.remove('peek');
+      if (on) p.classList.add('hidden');
+      else p.classList.remove('hidden');
+    }
+  };
+  if (projEl) {
+    projEl.checked = !!store.get('projectorMode');
+    projEl.addEventListener('change', () => {
+      store.set('projectorMode', projEl.checked);
+      toast(projEl.checked ? 'Projektor-Modus an – H zeigt das Panel' : 'Projektor-Modus aus');
+    });
+    store.subscribe('projectorMode', (v) => {
+      projEl.checked = !!v;
+      applyProjectorClass(v);
+    });
+    applyProjectorClass(store.get('projectorMode'));
+  }
 
   // ---- tower builder: compose a custom stack bottom→top (state.customTower) ----
   const towerKind = $('towerKind');
@@ -302,11 +352,16 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
     horncab: 'Horn (groß)', hornrow: 'Horn-Reihe (3×)', tweeter: 'Tweeter 4-Pack',
     tweeter_c: 'Capsule 3er', tweeter_r: 'Rundhorn', bullet_cab: 'Bullet-Paar',
     hornbanner: 'Banner-Horn', hornpair: 'Doppel-Horn', mid_duo: '12″ Duo-Mid (hoch)', sub2x2: '18″ Stadium-Sub', hornbig: 'Großes Quadrat-Horn',
+    pro_top: 'Profi-Horn-Top (3-Wege)', pro_mid: 'Profi-Horn-Mid', air_top: 'Air-Top (Konus-Hörner)',
+    air_bass: 'Air-Bass (2×15″)', hyperfold: 'Hyperfold-Bass', sub21: '21″ Sub', line_pro: 'Line-Array-Element',
   };
   const TOWER_SCHEME_LABELS = {
     rasta: 'Rasta', rasta_g: 'Rasta Grün', rasta_y: 'Rasta Dunkel', gold: 'Gold/Bernstein',
     amber: 'Bernstein/Grün', comic: 'Comic (Gelb/Grün)', black: 'Schwarz', wood: 'Holz',
     ice: 'Ice', mono: 'Mono', yard_r: 'Yard Rot', yard_g: 'Yard Grün',
+    gl_red: 'Hochglanz Rot', gl_green: 'Hochglanz Grün', gl_blue: 'Hochglanz Blau',
+    gl_violet: 'Hochglanz Violett', gl_orange: 'Hochglanz Orange', gl_teal: 'Hochglanz Türkis',
+    gl_white: 'Hochglanz Weiß', gl_black: 'Hochglanz Schwarz', steel: 'Stahl',
   };
   const renderTower = () => {
     const tw = store.get('customTower') || [];
@@ -323,7 +378,7 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
       o.textContent = TOWER_KIND_LABELS[k] || k;
       towerKind.appendChild(o);
     }
-    const schemes = ['rasta', 'rasta_g', 'rasta_y', 'gold', 'amber', 'comic', 'comic_g', 'comic_r', 'black', 'wood', 'ice', 'mono', 'yard_r', 'yard_g', 'yard_k', 'yard_m', 'blacktop', 'top_r', 'top_g', 'top_k', 'top_rh', 'top_c', 'comic_v', 'comic_sub', 'horn_r', 'horn_g'];
+    const schemes = ['rasta', 'rasta_g', 'rasta_y', 'gold', 'amber', 'comic', 'comic_g', 'comic_r', 'black', 'wood', 'ice', 'mono', 'yard_r', 'yard_g', 'yard_k', 'yard_m', 'blacktop', 'top_r', 'top_g', 'top_k', 'top_rh', 'top_c', 'comic_v', 'comic_sub', 'horn_r', 'horn_g', 'gl_red', 'gl_green', 'gl_blue', 'gl_violet', 'gl_orange', 'gl_teal', 'gl_white', 'gl_black', 'steel'];
     for (const sc of schemes) {
       const o = document.createElement('option');
       o.value = sc;
@@ -406,7 +461,7 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
     loadNamedPreset(name);
     cameraDirector.setPreset(store.get('camera'));
     audio.setVolume(store.get('volume'));
-    stage._buildLayout(store.get('speakerLayout') || 'classic');
+    stage._buildLayout(stage._layoutName ? stage._layoutName() : (store.get('speakerLayout') || 'classic'));
     toast(`Preset "${name}" geladen.`);
   });
 
@@ -414,8 +469,24 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
   // Panel toggle + keyboard shortcuts
   // =========================================================================
   const panel = $('panel');
-  const togglePanel = () => panel?.classList.toggle('hidden');
+  const togglePanel = () => {
+    if (document.body.classList.contains('projector')) {
+      // projector mode: the panel slides in as a temporary peek overlay
+      panel?.classList.toggle('peek');
+      document.body.classList.add('ui-visible');
+    } else {
+      panel?.classList.toggle('hidden');
+    }
+  };
   $('btn-toggle-panel')?.addEventListener('click', togglePanel);
+  // show the cursor briefly when the mouse moves in projector mode
+  let uiHideTimer = null;
+  window.addEventListener('mousemove', () => {
+    if (!document.body.classList.contains('projector')) return;
+    document.body.classList.add('ui-visible');
+    clearTimeout(uiHideTimer);
+    uiHideTimer = setTimeout(() => document.body.classList.remove('ui-visible'), 1600);
+  });
 
   window.addEventListener('keydown', (e) => {
     if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
@@ -431,7 +502,9 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
     } else if (key === 'f') {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
       else document.exitFullscreen?.();
-    } else if (key >= '1' && key <= '7') {
+    } else if (key === 'p') {
+      store.set('projectorMode', !store.get('projectorMode'));
+    } else if (key >= '1' && key <= '8') {
       const idx = parseInt(key, 10) - 1;
       const preset = CAMERA_PRESETS[idx];
       if (preset) {

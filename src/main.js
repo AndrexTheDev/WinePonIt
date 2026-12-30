@@ -99,6 +99,10 @@ bus.on('drop', (e) => {
   cameraDirector.onDrop(e);
   postfx.onDrop(e);
 });
+// club strobes flash the screen (film pass flash)
+bus.on('strobe', (e) => {
+  postfx.onStrobe?.(e);
+});
 
 // ---- settings that need to reach several systems --------------------------
 const applyLowEnd = (on) => {

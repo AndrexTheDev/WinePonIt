@@ -3,6 +3,7 @@ import { store } from '../state.js';
 import { SpeakerStack } from './SpeakerStack.js';
 import { CabinetLibrary } from './CabinetLibrary.js';
 import { DancerGLB as Dancer } from './DancerGLB.js';
+import { LightRig, LIGHT_PRESET_DEFS } from './LightRig.js';
 
 // ---------------------------------------------------------------------------
 // Stage — the whole 3D world: floor, LED wall, truss, light rig, haze,
@@ -43,6 +44,23 @@ const LAYOUTS = {
     [-6.6, -3.2, -1, 'scoop', 1.15],
     [6.6, -3.2, 1, 'scoop', 1.15],
   ],
+  // Pro towers: horn-loaded stacks flanking the stage (pro_stack = 21" subs +
+  // Hyperfold + horn mid + 3-way horn top), air_stack = conical-horn stacks.
+  pro: [
+    [-3.3, -2.3, -1, 'pro_stack', 0.86],
+    [3.3, -2.3, 1, 'pro_stack', 0.86],
+    [-6.5, -3.1, -1, 'air_stack', 0.96],
+    [6.5, -3.1, 1, 'air_stack', 0.96],
+  ],
+  // Projector / DJ-backdrop layout (16:9): the centre column (|x| < 1.6) stays
+  // dark and empty for the real DJ; towers stand left + right, big outer
+  // towers frame the side LED screens.
+  backdrop: [
+    [-3.8, -2.0, -1, 'pro_stack', 0.82],
+    [3.8, -2.0, 1, 'pro_stack', 0.82],
+    [-8.1, -3.2, -1, 'air_stack', 0.98],
+    [8.1, -3.2, 1, 'air_stack', 0.98],
+  ],
 };
 
 const VIBES = {
@@ -68,6 +86,16 @@ const DANCER_SLOTS = [
   { x: 0.0, z: 0.75, yaw: 0, seed: 0 },
   { x: -1.45, z: 0.15, yaw: 0.35, seed: 1 },
   { x: 1.45, z: 0.15, yaw: -0.35, seed: 2 },
+  { x: 0.0, z: 1.75, yaw: 0.12, seed: 3 },
+];
+
+// Projector mode: dancers sit left and right of the (empty) centre column so
+// the real DJ standing in front of the projection is never covered.
+const DANCER_SLOTS_BACKDROP = [
+  { x: -2.5, z: -1.1, yaw: 0.24, seed: 0 },
+  { x: 2.5, z: -1.1, yaw: -0.24, seed: 1 },
+  { x: -5.0, z: -1.5, yaw: 0.36, seed: 2 },
+  { x: 5.0, z: -1.5, yaw: -0.36, seed: 3 },
 ];
 
 export class Stage {
@@ -87,10 +115,12 @@ export class Stage {
     this._trebleAvg = 0;
     this._beatPulse = 0;
     this._floorKick = 0;
+    this.projectorMode = !!store.get('projectorMode');
+    this._dancerSlots = DANCER_SLOTS;
 
     this.library = new CabinetLibrary();
     this.libraryReady = this.library.load().then(() => {
-      this._buildLayout(store.get('speakerLayout') || 'classic');
+      this._buildLayout(this._layoutName());
       return true;
     }).catch((err) => {
       console.warn('[Stage] cabinet library failed to load:', err?.message || err);
@@ -100,16 +130,22 @@ export class Stage {
 
     this._buildEnvironment();
     this._buildLights();
+    // club light rig (moving heads, lasers, strobes) on top of the truss
+    this.lightRig = new LightRig(this.group, bus, null);
 
     this.vibe = store.get('vibe');
     this._applyVibe(this.vibe);
 
     this._syncDancerCount(store.get('dancerCount') || 1);
     this._applyDancerOptions();
+    this._applyProjector(this.projectorMode);
 
     this._unsubs.push(
       store.subscribe('vibe', (v) => this._applyVibe(v)),
-      store.subscribe('speakerLayout', (v) => this._buildLayout(v)),
+      store.subscribe('speakerLayout', () => this._buildLayout(this._layoutName())),
+      store.subscribe('projectorMode', (v) => this._applyProjector(v)),
+      store.subscribe('cabFinish', () => this._buildLayout(this._layoutName())),
+      store.subscribe('danceStyle', (s) => this._applyStyle(s)),
       store.subscribe('dancerCount', (n) => this._syncDancerCount(n)),
       store.subscribe('outfitColor', (c) => {
         for (const d of this.dancers) d.setOutfit(c !== null ? c : store.get('outfitColor'));
@@ -117,12 +153,11 @@ export class Stage {
       store.subscribe('skinColor', (c) => {
         for (const d of this.dancers) d.setSkin(c);
       }),
-      store.subscribe('danceStyle', (s) => this._applyStyle(s)),
       store.subscribe('particles', (on) => {
         if (this.particles) this.particles.visible = on;
       }),
       store.subscribe('lowEnd', (on) => this._applyLowEnd(on)),
-      store.subscribe('customTower', () => this._buildLayout(store.get('speakerLayout') || 'classic'))
+      store.subscribe('customTower', () => this._buildLayout(this._layoutName()))
     );
   }
 
@@ -279,61 +314,12 @@ export class Stage {
     }
     this._disposables.push(towerGeo);
 
-    // light rig: moving-head style lamps with volumetric cones
+    // light rig: the moving heads / lasers / strobes now live in LightRig;
+    // keep an empty lamps array for the low-end helpers
     this.lamps = [];
-    const lampGeo = new THREE.CylinderGeometry(0.16, 0.22, 0.34, 12);
-    const lensGeo = new THREE.CircleGeometry(0.17, 14);
-    lampGeo.rotateX(Math.PI / 2);
-    lensGeo.rotateX(Math.PI / 2);
-    this._disposables.push(lampGeo, lensGeo);
 
-    const lampPositions = [
-      [-7.4, 7.2, -2.4], [-3.9, 7.2, -2.4], [0, 7.2, -2.4], [3.9, 7.2, -2.4], [7.4, 7.2, -2.4],
-      [-6.6, 7.2, 4.6], [-2.2, 7.2, 4.6], [2.2, 7.2, 4.6], [6.6, 7.2, 4.6],
-    ];
-    for (const [x, y, z] of lampPositions) {
-      const lamp = new THREE.Group();
-      lamp.position.set(x, y, z);
-      const body = new THREE.Mesh(lampGeo, trussMat);
-      lamp.add(body);
-      const lensMat = new THREE.MeshBasicMaterial({
-        color: '#ffffff',
-        transparent: true,
-        opacity: 0.95,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        toneMapped: false,
-      });
-      const lens = new THREE.Mesh(lensGeo, lensMat);
-      lens.position.z = 0.2;
-      lamp.add(lens);
-
-      // cone of light
-      const coneGeo = new THREE.ConeGeometry(1.7, 9.5, 18, 1, true);
-      coneGeo.translate(0, -4.75, 0);
-      coneGeo.rotateX(Math.PI); // apex up at lamp, opening down
-      const coneMat = new THREE.MeshBasicMaterial({
-        color: '#ffffff',
-        transparent: true,
-        opacity: 0.055,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-        toneMapped: false,
-      });
-      const cone = new THREE.Mesh(coneGeo, coneMat);
-      cone.position.z = 0.15;
-      lamp.add(cone);
-      this._disposables.push(coneGeo, coneMat, lensMat);
-
-      this.group.add(lamp);
-      this.lamps.push({
-        group: lamp, lensMat, coneMat, cone,
-        baseX: x, baseZ: z,
-        phase: (x * 0.37 + z * 0.11),
-        idx: this.lamps.length,
-      });
-    }
+    // side LED screens for the projector backdrop (built hidden)
+    this._buildSideScreens();
 
     // haze planes (soft additive billboards) for volumetric depth
     this.haze = [];
@@ -361,6 +347,85 @@ export class Stage {
 
     // particles: floating dust/confetti motes, spawned around the stage
     this._buildParticles();
+  }
+
+  // Two large VJ screens left + right of the stage for the projector backdrop.
+  // Hidden in normal mode; shown when projectorMode is on (the centre wall is
+  // hidden then so the real DJ in front of the beam stands on a dark column).
+  _buildSideScreens() {
+    const makeMat = () => new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uBass: { value: 0 },
+        uMid: { value: 0 },
+        uTreble: { value: 0 },
+        uBeat: { value: 0 },
+        uColA: { value: new THREE.Color('#ff2d75') },
+        uColB: { value: new THREE.Color('#7a6cff') },
+        uColC: { value: new THREE.Color('#00e5ff') },
+        uIntensity: { value: 1 },
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        precision highp float;
+        varying vec2 vUv;
+        uniform float uTime, uBass, uMid, uTreble, uBeat, uIntensity;
+        uniform vec3 uColA, uColB, uColC;
+
+        float hash(float n){ return fract(sin(n) * 43758.5453123); }
+
+        void main() {
+          vec2 uv = vUv;
+          vec2 c = uv - 0.5;
+          float r = length(c * vec2(1.0, 0.72));
+          // LED pixel grid
+          vec2 px = floor(uv * vec2(72.0, 40.0));
+          vec2 puv = (px + 0.5) / vec2(72.0, 40.0);
+          vec2 pc = puv - 0.5;
+
+          // pulsing concentric rings from the centre (bass)
+          float ring = fract(length(pc * vec2(1.0, 0.72)) * 9.0 - uTime * 0.55);
+          float rings = smoothstep(0.55, 0.95, ring) * (0.35 + uBass * 1.3);
+
+          // radial spokes (treble)
+          float ang = atan(pc.y, pc.x);
+          float spokes = pow(max(0.0, sin(ang * 12.0 + uTime * 1.3)), 6.0) * (0.18 + uTreble * 1.2) * smoothstep(0.5, 0.1, length(pc));
+
+          // vertical EQ bars along the bottom (mid)
+          float barId = floor(puv.x * 22.0);
+          float n = hash(barId * 7.13 + floor(uTime * 5.0) * 0.41);
+          float h = 0.08 + 0.5 * n * (0.35 + uMid * 1.2) + uBeat * 0.12;
+          float bars = step(puv.y, h) * step(0.14, fract(puv.x * 22.0)) * step(fract(puv.x * 22.0), 0.86);
+
+          vec3 col = uColA * rings + uColB * spokes + uColC * bars * 0.9;
+          col += uColB * uBeat * 0.10;
+          // LED grid mask + edge fade
+          float grid = 0.82 + 0.18 * sin(px.x * 3.1415) * sin(px.y * 3.1415);
+          float edge = smoothstep(0.0, 0.06, uv.x) * smoothstep(1.0, 0.94, uv.x) * smoothstep(0.0, 0.08, uv.y) * smoothstep(1.0, 0.92, uv.y);
+          gl_FragColor = vec4(col * grid * edge * uIntensity, 1.0);
+        }
+      `,
+      depthWrite: false,
+    });
+    const geo = new THREE.PlaneGeometry(6.2, 4.2, 1, 1);
+    this._disposables.push(geo);
+    this.screens = [];
+    for (const sx of [-1, 1]) {
+      const mat = makeMat();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(sx * 5.9, 3.4, -7.8);
+      mesh.rotation.y = -sx * 0.10;
+      mesh.visible = false;
+      this.group.add(mesh);
+      this.screens.push({ mesh, mat });
+      this._disposables.push(mat);
+    }
   }
 
   // Crowd silhouettes with phone lights + a soft gradient backdrop at +Z.
@@ -589,8 +654,18 @@ export class Stage {
     if (this.ringMat2) this.ringMat2.color.set(v.led[2]);
 
     for (const l of this.lamps) {
-      l.lensMat.color.set(v.lamp);
-      l.coneMat.color.set(v.rim);
+      l.lensMat?.color.set(v.lamp);
+      l.coneMat?.color.set(v.rim);
+    }
+    if (this.lightRig) {
+      this.lightRig.setVibe(v);
+      for (const l of this.lightRig.lasers || []) l.seg.visible = !!store.get('laser');
+    }
+    for (const sc of this.screens || []) {
+      const u = sc.mat.uniforms;
+      u.uColA.value.set(v.led[0]);
+      u.uColB.value.set(v.led[1]);
+      u.uColC.value.set(v.led[2]);
     }
     if (this.deckRings) for (const m of this.deckRings) m.color.set(v.lamp);
     for (const h of this.haze) h.mat.color.set(v.rim);
@@ -660,6 +735,11 @@ export class Stage {
   // -------------------------------------------------------------------------
   // Layout: speaker stacks
   // -------------------------------------------------------------------------
+  // Layout currently in effect (projector mode forces the backdrop layout).
+  _layoutName() {
+    return this.projectorMode ? 'backdrop' : (store.get('speakerLayout') || 'classic');
+  }
+
   _buildLayout(name) {
     for (const s of this.stacks) {
       this.group.remove(s.group);
@@ -670,6 +750,8 @@ export class Stage {
       // library not loaded yet: the load promise calls _buildLayout again
       return;
     }
+    // keep the registry up to date for the initial library load path
+    if (this.projectorMode) name = 'backdrop';
     const layout = LAYOUTS[name] || LAYOUTS.classic;
     const palette = this.vibeDef?.accent || '#ff2d75';
     const lowEnd = store.get('lowEnd');
@@ -709,28 +791,60 @@ export class Stage {
 
   // Rebuild the current speaker layout (used when low-end mode changes the stack budget)
   refreshLayout() {
-    this._buildLayout(store.get('speakerLayout') || 'classic');
+    this._buildLayout(this._layoutName());
+  }
+
+  // -------------------------------------------------------------------------
+  // Projector / DJ-backdrop mode
+  // -------------------------------------------------------------------------
+  _applyProjector(on) {
+    this.projectorMode = !!on;
+    const bd = this.projectorMode;
+    // centre LED wall hides behind the DJ; the two side screens take over
+    if (this.led) this.led.visible = !bd;
+    for (const sc of this.screens || []) sc.mesh.visible = bd;
+    if (this.booth) this.booth.visible = !bd;
+    if (this.crowd) this.crowd.visible = !bd;
+    if (this.backdropMat) this.backdropMat.visible = !bd;
+    // dancers move to the left / right slots
+    this._dancerSlots = bd ? DANCER_SLOTS_BACKDROP : DANCER_SLOTS;
+    const n = this.dancers.length;
+    for (let i = 0; i < n; i++) {
+      const d = this.dancers[i];
+      const slot = this._dancerSlots[i];
+      if (!slot) continue;
+      d.baseX = slot.x;
+      d.baseZ = slot.z;
+      d.rootYaw = slot.yaw;
+      d.group.position.set(slot.x, 0, slot.z);
+      d.group.rotation.y = slot.yaw;
+    }
+    // rebuild the stack layout for the backdrop composition
+    if (this.library.loaded) this._buildLayout(this._layoutName());
+    this._applyLowEnd(store.get('lowEnd'));
   }
 
   // -------------------------------------------------------------------------
   // Dancers
   // -------------------------------------------------------------------------
   _syncDancerCount(n) {
-    const want = Math.max(0, Math.min(3, Math.round(n)));
+    const want = Math.max(0, Math.min(4, Math.round(n)));
     while (this.dancers.length > want) {
       const d = this.dancers.pop();
       this.group.remove(d.group);
       d.dispose();
     }
     while (this.dancers.length < want) {
-      const slot = DANCER_SLOTS[this.dancers.length];
+      const slot = this._dancerSlots[this.dancers.length];
       const idx = this.dancers.length;
       const outfit =
         idx === 0
           ? store.get('outfitColor')
           : idx === 1
           ? shiftHue(store.get('outfitColor'), 0.13)
-          : shiftHue(store.get('outfitColor'), -0.11);
+          : idx === 2
+          ? shiftHue(store.get('outfitColor'), -0.11)
+          : shiftHue(store.get('outfitColor'), 0.32);
       const skin = shiftSkin(store.get('skinColor'), idx);
       const d = new Dancer({ outfit, skin, seed: slot.seed });
       d.baseX = slot.x;
@@ -755,7 +869,7 @@ export class Stage {
   }
 
   _applyStyle(style) {
-    const styles = ['wine', 'bogle', 'williebounce', 'wackydip', 'skank'];
+    const styles = ['wine', 'bogle', 'williebounce', 'wackydip', 'skank', 'hype', 'gunfinger', 'spintrick', 'gunstep'];
     const shift = this._autoStyleShift || 0;
     this.dancers.forEach((d, i) => {
       if (style === 'auto') {
@@ -776,12 +890,14 @@ export class Stage {
       if (this.particles) this.particles.visible = false;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = 1.4;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 1.3 : 7;
+      if (this.lightRig) this.lightRig.setLowEnd(true);
     } else {
       for (const l of this.lamps) l.cone.visible = true;
       for (const h of this.haze) h.mesh.visible = true;
       if (this.particles) this.particles.visible = store.get('particles');
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = this._ledBaseIntensity ?? 1;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? (w === this.stackWashes[0] ? 1.45 : 0.7) : 9;
+      if (this.lightRig) this.lightRig.setLowEnd(false);
     }
   }
 
@@ -803,6 +919,7 @@ export class Stage {
   onDrop() {
     this._floorKick = 1;
     this._beatPulse = 1.4;
+    for (const d of this.dancers) d.onDrop?.();
   }
 
   // -------------------------------------------------------------------------
@@ -826,7 +943,7 @@ export class Stage {
     const beat = this._beatPulse;
     const v = this.vibeDef || VIBES.neon;
 
-    // --- LED wall ---
+    // --- LED wall (+ side screens in projector mode) ---
     const lu = this.ledMat.uniforms;
     lu.uTime.value = this._t;
     lu.uBass.value = this._bassAvg;
@@ -836,13 +953,28 @@ export class Stage {
     if (!store.get('lowEnd')) {
       lu.uIntensity.value = (this._ledBaseIntensity ?? 1) * (0.85 + this._bassAvg * 0.3);
     }
+    if (this.screens) {
+      for (const sc of this.screens) {
+        if (!sc.mesh.visible) continue;
+        const u = sc.mat.uniforms;
+        u.uTime.value = this._t;
+        u.uBass.value = this._bassAvg;
+        u.uMid.value = this._midAvg;
+        u.uTreble.value = this._trebleAvg;
+        u.uBeat.value = beat;
+        u.uIntensity.value = (this._ledBaseIntensity ?? 1) * (0.9 + this._bassAvg * 0.35 + this._floorKick * 0.4);
+      }
+    }
 
     // --- floor rings ---
+    // In projector mode the centre column is left dark for the real DJ, so
+    // the rings fade to a faint glow around their feet.
+    const ringMul = this.projectorMode ? 0.28 : 1;
     const rs = 1 + this._bassAvg * 0.09 + beat * 0.07 + this._floorKick * 0.22;
-    this.floorRing.scale.setScalar(rs);
-    this.ringMat.opacity = 0.24 + this._bassAvg * 0.4 + beat * 0.35;
+    this.floorRing.scale.setScalar(rs * (this.projectorMode ? 0.72 : 1));
+    this.ringMat.opacity = (0.24 + this._bassAvg * 0.4 + beat * 0.35) * ringMul;
     this.floorRing2.scale.setScalar(1 + this._midAvg * 0.1 + beat * 0.06 + this._floorKick * 0.14);
-    this.ringMat2.opacity = 0.2 + this._midAvg * 0.36 + beat * 0.28;
+    this.ringMat2.opacity = (0.2 + this._midAvg * 0.36 + beat * 0.28) * ringMul;
 
     // --- lamps: sweep + react ---
     const lampEnergy = Math.max(this._bassAvg, this._midAvg, beat * 0.8);
@@ -890,21 +1022,40 @@ export class Stage {
       pu.uBeat.value = beat;
     }
 
+    // --- club light rig (moving heads / lasers / strobes) ---
+    if (this.lightRig) {
+      this.lightRig.update(dt, {
+        bass: this._bassAvg, mid: this._midAvg, treble: this._trebleAvg,
+        beat, beatPhase, playing,
+      });
+    }
+    const wl = this.lightRig?.wash?.level ?? 1;
+    const wash = this.lightRig?.wash;
+
     // --- lights ---
     if (this.keyLight) {
-      this.keyLight.intensity = 55 + this._bassAvg * 70 + beat * 60;
+      if (wash) this.keyLight.color.copy(wash.key);
+      this.keyLight.intensity = (55 + this._bassAvg * 70 + beat * 60) * wl;
       this.keyLight.position.x = Math.sin(this._t * 0.21) * 2.4;
     }
     if (this.fillLight) {
-      this.fillLight.intensity = 8 + this._midAvg * 14 + beat * 12;
+      if (wash) this.fillLight.color.copy(wash.fill);
+      else this.fillLight.color.set(v.fill).lerp(new THREE.Color(v.accent), 0.3);
+      this.fillLight.intensity = (8 + this._midAvg * 14 + beat * 12) * wl;
       this.fillLight.position.y = 5.4 + Math.sin(this._t * 0.7) * 0.4;
-      this.fillLight.color.set(v.fill).lerp(new THREE.Color(v.accent), 0.3);
     }
     if (this.rimLight) {
-      this.rimLight.intensity = 7 + this._trebleAvg * 18 + beat * 12;
+      if (wash) this.rimLight.color.copy(wash.rim);
+      this.rimLight.intensity = (7 + this._trebleAvg * 18 + beat * 12) * wl;
     }
     if (this.rimLight2) {
-      this.rimLight2.intensity = 5 + this._bassAvg * 14 + beat * 10;
+      if (wash) this.rimLight2.color.copy(wash.rim);
+      this.rimLight2.intensity = (5 + this._bassAvg * 14 + beat * 10) * wl;
+    }
+    // front wash colour follows the light preset too (keeps speakers readable)
+    if (wash && this.stackWashes?.length) {
+      const key = this.stackWashes[0];
+      key.color.copy(wash.key).lerp(_white, 0.72);
     }
 
     // --- speakers ---
@@ -931,10 +1082,13 @@ export class Stage {
     for (const u of this._unsubs) u?.();
     for (const s of this.stacks) s.dispose();
     for (const d of this.dancers) d.dispose();
+    this.lightRig?.dispose?.();
     for (const g of this._disposables) g?.dispose?.();
     this.scene.remove(this.group);
   }
 }
+
+const _white = new THREE.Color('#ffffff');
 
 // small colour helpers ------------------------------------------------------
 function shiftHue(hex, amt) {

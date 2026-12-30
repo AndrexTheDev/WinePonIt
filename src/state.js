@@ -31,21 +31,42 @@ const DEFAULTS = {
   skinColor: '#c79a72',
 
   // ---- scene ----
-  speakerLayout: 'classic', // classic | arena | symmetric | minimal
+  speakerLayout: 'classic', // classic | arena | symmetric | minimal | wall | backdrop
   // User-composed tower: array of {kind, scheme} bottom→top, or null = presets.
   // Persisted with the other settings (state.js saves the whole store).
   customTower: null,
   particles: true,
+  // Cabinet finish override: auto = per-scheme (matte / gloss / steel from the
+  // manifest), or force one look for every cabinet.
+  cabFinish: 'auto', // auto | matte | gloss | steel
+
+  // ---- club light rig ----
+  lightPreset: 'club', // club | rave | laser | strobe | warm | off
+  lightIntensity: 1.0,
+  movingHeads: true,
+  laser: true,
+
+  // ---- projector / DJ-backdrop mode ----
+  // Composes the scene as a 16:9 backdrop for a real DJ standing in front of
+  // the projector: dark centre column, LED screens left + right, big towers
+  // flanking them, dancers left + right.  HUD + panel hide themselves.
+  projectorMode: false,
+
+  // ---- effect strength ----
+  coneKick: 1.0,   // speaker cone / cabinet animation intensity (0..2)
+  cameraKick: 1.0, // beat / drop camera impulses (0..2)
 
   // ---- performance ----
   lowEnd: false,
 };
 
-export const CAMERA_PRESETS = ['film', 'phone', 'wide', 'close', 'topdown', 'dj', 'auto'];
-export const DANCE_STYLES = ['wine', 'bogle', 'williebounce', 'wackydip', 'skank', 'auto'];
+export const CAMERA_PRESETS = ['film', 'phone', 'wide', 'close', 'topdown', 'dj', 'backdrop', 'auto'];
+export const DANCE_STYLES = ['wine', 'bogle', 'williebounce', 'wackydip', 'skank', 'hype', 'gunfinger', 'spintrick', 'gunstep', 'auto'];
 export const LAYOUTS = ['classic', 'arena', 'symmetric', 'minimal', 'wall'];
-export const TOWER_KINDS = ['sub18', 'kick15', 'scoop', 'mid15', 'mid12', 'mid_narrow', 'top12', 'line', 'horncab', 'hornrow', 'tweeter', 'tweeter_c', 'tweeter_r', 'bullet_cab', 'hornbanner', 'hornpair', 'mid_duo', 'sub2x2', 'hornbig'];
+export const TOWER_KINDS = ['sub18', 'kick15', 'scoop', 'mid15', 'mid12', 'mid_narrow', 'top12', 'line', 'horncab', 'hornrow', 'tweeter', 'tweeter_c', 'tweeter_r', 'bullet_cab', 'hornbanner', 'hornpair', 'mid_duo', 'sub2x2', 'hornbig', 'pro_top', 'pro_mid', 'air_top', 'air_bass', 'hyperfold', 'sub21', 'line_pro'];
 export const VIBES = ['neon', 'sunset', 'ice', 'mono'];
+export const LIGHT_PRESETS = ['club', 'rave', 'laser', 'strobe', 'warm', 'off'];
+export const FINISHES = ['auto', 'matte', 'gloss', 'steel'];
 
 class Store {
   constructor() {

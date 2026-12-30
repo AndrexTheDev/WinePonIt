@@ -44,6 +44,9 @@ DEFAULT_SCHEMES = {
     'tweeter': 'black', 'tweeter_r': 'top_g', 'bullet_cab': 'top_k',
     'hornbanner': 'top_rh', 'line': 'black', 'tweeter_c': 'comic_g',
     'hornrow': 'comic_g', 'hornpair': 'top_r',
+    'pro_top': 'gl_black', 'pro_mid': 'gl_black', 'air_top': 'gl_violet',
+    'air_bass': 'gl_violet', 'hyperfold': 'gl_black', 'sub21': 'gl_orange',
+    'line_pro': 'gl_orange', 'hornbig': 'horn_r', 'mid_duo': 'comic_v', 'sub2x2': 'comic_sub',
 }
 
 
