@@ -62,7 +62,7 @@ const DEFAULTS = {
 
 export const CAMERA_PRESETS = ['film', 'phone', 'wide', 'close', 'topdown', 'dj', 'backdrop', 'auto'];
 export const DANCE_STYLES = ['wine', 'bogle', 'williebounce', 'wackydip', 'skank', 'hype', 'gunfinger', 'spintrick', 'gunstep', 'auto'];
-export const LAYOUTS = ['classic', 'arena', 'symmetric', 'minimal', 'wall'];
+export const LAYOUTS = ['classic', 'arena', 'symmetric', 'minimal', 'wall', 'pro'];
 export const TOWER_KINDS = ['sub18', 'kick15', 'scoop', 'mid15', 'mid12', 'mid_narrow', 'top12', 'line', 'horncab', 'hornrow', 'tweeter', 'tweeter_c', 'tweeter_r', 'bullet_cab', 'hornbanner', 'hornpair', 'mid_duo', 'sub2x2', 'hornbig', 'pro_top', 'pro_mid', 'air_top', 'air_bass', 'hyperfold', 'sub21', 'line_pro'];
 export const VIBES = ['neon', 'sunset', 'ice', 'mono'];
 export const LIGHT_PRESETS = ['club', 'rave', 'laser', 'strobe', 'warm', 'off'];

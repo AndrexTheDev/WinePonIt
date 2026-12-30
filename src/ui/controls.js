@@ -41,6 +41,7 @@ const STYLE_LABELS = {
 const VIBE_LABELS = { neon: 'Neon', sunset: 'Sunset', ice: 'Ice', mono: 'Mono/CRT' };
 const LAYOUT_LABELS = {
   classic: 'Classic', arena: 'Yard', symmetric: 'Symmetric', minimal: 'Minimal', wall: 'Wall',
+  pro: 'Profi-Türme',
 };
 const LIGHT_LABELS = {
   club: 'Club', rave: 'Rave', laser: 'Laser', strobe: 'Strobe', warm: 'Warm', off: 'Aus',
