@@ -25,13 +25,14 @@ def stack_layout(stack_id):
     out = []
     z = 0.0
     for row in cabgen.stack_levels(stack_id):
-        h = max(cabgen.KINDS[k]['h'] for (k, _x) in row)
+        h = max(cabgen.KINDS[it[0]]['h'] for it in row)
         items = []
         ov = cabgen.STACK_SCHEMES.get(stack_id, {})
-        for (k, x) in row:
+        for it in row:
+            k, x = it[0], it[1]
+            sc = it[2] if len(it) > 2 else ov.get(k)
             K = cabgen.KINDS[k]
-            items.append(dict(kind=k, x=x, w=K['w'], h=K['h'], d=K['d'],
-                              scheme=ov.get(k)))
+            items.append(dict(kind=k, x=x, w=K['w'], h=K['h'], d=K['d'], scheme=sc))
         out.append(dict(z=z, h=h, items=items))
         z += h
     return out, z

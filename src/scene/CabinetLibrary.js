@@ -126,6 +126,7 @@ export class CabinetLibrary {
       mid_narrow: 'rasta', top12: 'blacktop', horncab: 'black', line: 'black',
       tweeter: 'black', tweeter_r: 'top_g', bullet_cab: 'top_k', hornbanner: 'top_rh',
       tweeter_c: 'comic_g', hornrow: 'comic_g', hornpair: 'top_r',
+      mid_duo: 'comic_v', sub2x2: 'comic_sub', hornbig: 'horn_r',
     }[kind] || 'black';
     if (!shift) return base;
     const alt = {
@@ -133,6 +134,8 @@ export class CabinetLibrary {
       yard_m: 'rasta', yard_k: 'rasta', amber: 'amber', gold: 'amber',
       comic_g: 'comic_r', comic_r: 'comic_g', black: 'black', 'black2': 'black',
       top_r: 'top_g', top_g: 'top_r', blacktop: 'blacktop', top_k: 'top_k', top_rh: 'top_rh',
+      top_c: 'top_c', comic_v: 'comic_g', mid_duo: 'comic_v', sub2x2: 'comic_sub', hornbig: 'horn_g',
+      horn_r: 'horn_g', horn_g: 'horn_r', comic_sub: 'comic_sub',
     };
     return alt[base] || base;
   }
@@ -269,6 +272,7 @@ export function defaultScheme(kind, levelIndex) {
     mid_narrow: 'rasta', top12: 'blacktop', horncab: 'black', line: 'black',
     tweeter: 'black', tweeter_r: 'top_g', bullet_cab: 'top_k', hornbanner: 'top_rh',
     tweeter_c: 'comic_g', hornrow: 'comic_g', hornpair: 'top_r',
+    mid_duo: 'comic_v', sub2x2: 'comic_sub', hornbig: 'horn_r',
   }[kind] || 'black';
   return base;
 }

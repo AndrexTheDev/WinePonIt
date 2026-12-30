@@ -11,7 +11,7 @@ encodes it as parameters):
 
 | Element | Reference | Implementation |
 |---|---|---|
-| **Colour blocking** | vertical red/yellow/green panels (rasta), gold bands, black cabs, navy/cream comic variant | `SCHEMES` in `cabgen.py` (v4, 21): `rasta`, `rasta_g`, `rasta_y`, `gold`, `amber`, `comic`, `black`, `wood`, `ice`, `mono`, `yard_r`, `yard_g`, `yard_k`, `yard_m`, `comic_g`, `comic_r`, `blacktop`, `top_r`, `top_g`, `top_k`, `top_rh`. Pattern modes `v` (vertical stripes), `h` (horizontal), `diag` (diagonal band, polygon-clipped), `n` (plain). |
+| **Colour blocking** | vertical red/yellow/green panels (rasta), gold bands, black cabs, navy/cream comic variant | `SCHEMES` in `cabgen.py` (v5, 26): `rasta`, `rasta_g`, `rasta_y`, `gold`, `amber`, `comic`, `black`, `wood`, `ice`, `mono`, `yard_r`, `yard_g`, `yard_k`, `yard_m`, `comic_g`, `comic_r`, `blacktop`, `top_r`, `top_g`, `top_k`, `top_rh`, `top_c`, `comic_v`, `comic_sub`, `horn_r`, `horn_g`. Pattern modes `v` (vertical stripes), `h` (horizontal), `diag` (diagonal band, polygon-clipped), `n` (plain). |
 | **Woofers** | 18″/15″ cones with visible surround, ribbed look, gold or white dust caps, 4–6 screws | `build_driver()`: flat basket ring + screws + dark rubber surround torus + closed cone funnel + dust-cap dome. Caps: `cap_gold`, `cap_white`, `cap_silver`. |
 | **Horns / tweeters** | square horn mouths with darker throat, 4-small-tweeter packs | `horn_sq` (0.46×0.17 m), `horn_rect` (0.72×0.30), `horn_line`; `tweeter` (4 per cab in the `tweeter` kind). Horn walls use `ring_quads` (outer mouth → throat, double shell). |
 | **Bass-reflex ports** | slotted ports under the big sub, round ports on the kick | `port_slot` (recessed rectangular tunnel), `port_round` (flange annulus + dark tube). |
@@ -71,8 +71,8 @@ greys `#8f9299`/`#5a5d66`, metal `#b8bcc4`, metal-light `#d8dce4`, black
 level is one cabinet or a row of `(kind, x)` items so twin subs / 4-mid rows are
 first-class: `soundsystem` (3.84 m, 6 cabs), `dub` (4.58 m, 6), `festival`
 (3.38 m, 6), `rasta` (3.68 m, 7), `bank` (2.90 m, 4), `club` (1.38 m, 2),
-`scoop` (2.64 m, 4), `yard` (3.36 m, 12 cabs in 6 levels, ref A), `symmetric` (2.50 m, 11, ref C),
-`wall` (2.34 m, 10, ref B). `LAYOUTS` in `src/scene/Stage.js` maps the five
+`scoop` (2.64 m, 4), `yard` (3.36 m, 12 cabs in 6 levels, ref A), `symmetric` (3.00 m, 13 cabs, ref C),
+`wall` (2.58 m, 10 cabs, ref B). `LAYOUTS` in `src/scene/Stage.js` maps the five
 stage layouts to them: `classic` (soundsystem+dub), `arena` (yard+festival),
 `symmetric` (symmetric), `minimal` (bank), `wall` (wall+scoop).
 
@@ -130,6 +130,35 @@ New schemes: `blacktop`, `top_r`, `top_g`, `top_k`, `top_rh` — bodies red /
 green / black with `plain` faces (face = body colour, drivers only), horn
 frames and inner funnels from the scheme (`drv_variant: fromscheme`).
 
+### v5 — references B and C rebuilt layer for layer
+
+Same treatment as v4 gave reference A, now for the other two illustrations.
+Each was read from the full image + three vertical crops (bottom / mid / top).
+
+**Reference C — flat vector twin-sub wall** (`symmetric` preset, 3.00 m):
+| level | reference | our kind / scheme |
+|---|---|---|
+| 1 | twin **amber** subs, yellow horizontal band across the driver field, **2×2 braced port bay in the side colour** below, rasta corner wedges, perforated round ports beside the driver, white dust caps | `scoop` ×2 / `yard_r` (left, red) + `yard_g` (right, green) — `amber_red` / `amber_green` layouts reworked: amber field + `yellow` band + dark bay + `braced_ports{grid:2}` |
+| 2 | 4 narrow mids red / green / green / red, driver panel + braced port bay in the frame colour | `mid_narrow` ×4 / `yard_r`, `yard_g` |
+| 3 | **big red / green square horn boxes** with rasta stripes on both outer edges | `hornbig` (new kind, `horn_sq` 0.60×0.42) / `horn_r`, `horn_g` (new `c_horn` layout) |
+| 4 | grey horn rows with thin rasta stripe blocks at both ends | `hornrow` ×2 / `top_c` |
+| 5–6 | grey 3-capsule rows and the 4-pack on top | `tweeter` ×2 + `tweeter` / `top_c` |
+
+**Reference B — comic wall** (`wall` preset, 2.58 m):
+| level | reference | our kind / scheme |
+|---|---|---|
+| 1 | twin stadium subs: yellow face, green border, 18″ with white cap | `sub2x2` (new kind) / `comic_sub` (new `stadium` layout) |
+| 2 | tall **duo mid** cabs, two stacked 12″ in one yellow panel with green border, dark inner face | `mid_duo` (new kind) / `comic_v` (new `green_frame` layout) |
+| 3 | banner horns: red + green frames, dark funnels | `hornbanner` / `comic_r`, `comic_g` |
+| 4 | 3 chrome capsule tweeters on grey plates | `tweeter_c` / `comic_g`, `comic_v` |
+| 5 | red twin-horn caps on top | `tweeter` ×2 / `top_r` |
+
+Stack presets may now carry a **per-item scheme** (`('kind', x, scheme)` tuples
+in `STACKS`), so left/right halves can alternate red/green exactly like the
+reference. New schemes: `horn_r`, `horn_g`, `comic_sub`, `top_c`, `comic_v`
+(26 in total); new kinds: `mid_duo`, `sub2x2`, `hornbig` (19 in total);
+new driver `horn_sq` (64 driver GLBs).
+
 ### Blender pipeline (headless, Python only)
 
 * Entry: `tools/blender/build_assets.py` — run as
@@ -162,7 +191,7 @@ frames and inner funnels from the scheme (`drv_variant: fromscheme`).
 
 ### Results (this build, v2)
 
-* **16 cabinet kinds**: `sub18` (1.16×0.94×0.80, 18″ + round ports), `kick15`
+* **19 cabinet kinds**: `sub18` (1.16×0.94×0.80, 18″ + round ports), `kick15`
   (0.96×0.74×0.62), `scoop` (1.10×0.98×0.86, 18″ + 2×2 braced scoop bay +
   perforated ports), `mid15` (0.90×0.78×0.56), `mid12` (0.84×0.58×0.50),
   `mid_narrow` (0.56×0.72×0.46, 12″ + braced port bay, ref C 4-row),
@@ -170,13 +199,15 @@ frames and inner funnels from the scheme (`drv_variant: fromscheme`).
   `tweeter` (0.78×0.24×0.28, 4× square horn), `tweeter_r` (0.44×0.34×0.30,
   round gold horn), `bullet_cab` (0.50×0.24×0.30, bullet pair), `hornbanner`
   (0.56×0.30×0.36), `tweeter_c` (0.66×0.22×0.26, 3× capsule), `hornrow`
-  (1.02×0.32×0.36, 3× square horn cell), `hornpair` (0.62×0.32×0.34, 2× `horn_md`).
-* **21 schemes × 16 kinds = 336 cabinet GLBs** (25.3 MB, 120–2408 tris, median 1004)
-  + **58 driver variant GLBs** (1.1 MB, 204–1316 tris): round
+  (1.02×0.32×0.36, 3× square horn cell), `hornpair` (0.62×0.32×0.34, 2× `horn_md`),
+  `mid_duo` (0.62×0.84×0.46, 2× 12″ stacked), `sub2x2` (1.10×0.98×0.86, stadium sub),
+  `hornbig` (0.78×0.50×0.46, big square horn).
+* **26 schemes × 19 kinds = 494 cabinet GLBs** (36.5 MB, 120–2148 tris, median 1064)
+  + **64 driver variant GLBs** (1.2 MB, 204–1316 tris): round
   `driver18/15/12/10_{gold|white|dark|fromscheme}`, horns
   `horn_{sm|md|lg}_{red|green|yellow|dark|gold|fromscheme}`,
   `horn_tweet_*`, `horn_cell_*`, `horn_round_{red|green|yellow|gold|dark|fromscheme}`,
-  `bullet_{gold|dark|fromscheme}`, `capsule_{gold|dark|fromscheme}`.
+  `bullet_{gold|dark|fromscheme}`, `capsule_{gold|dark|fromscheme}`, `horn_sq_*`.
   A driver GLB has up to 4 nodes: `frame`, `cone`, `cap` (+ `ring` glow when
   emitted); the runtime instantiates `frame`/`cone`/`cap` (cone + cap animate).
 * **manifest v2**: `kinds` (dims + `driversByScheme`), `schemes`, `drivers`

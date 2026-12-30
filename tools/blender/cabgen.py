@@ -112,6 +112,17 @@ SCHEMES = {
                     drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'gold'}),
     'top_g':   dict(body='green',  layout='plain',      cap='gold',  horn_frame='green',  horn_inner='amber',  trim='metal', glow=None,    accent='#2f7d3f',
                     drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'gold'}),
+    'horn_r':  dict(body='red',    layout='c_horn',    cap='dark',  horn_frame='red',    horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#b3261e',
+                    drv_variant={'horn': 'fromscheme'}),
+    'horn_g':  dict(body='green',  layout='c_horn',    cap='dark',  horn_frame='green',  horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#2f7d3f',
+                    drv_variant={'horn': 'fromscheme'}),
+    'comic_sub': dict(body='black', layout='stadium', cap='white', horn_frame='green', horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#f0c020'),
+    'top_c':   dict(body='frame_grey', layout='c_grey', cap='dark', horn_frame='frame_grey', horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#8f9299',
+                    drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'fromscheme', 'bullet': 'fromscheme'},
+                    bullet_plate='frame_grey', bullet='chassis'),
+    'comic_v': dict(body='black',  layout='green_frame', cap='dark', horn_frame='green',  horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#9bd13a',
+                    drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'bullet': 'fromscheme'},
+                    bullet_plate='frame_grey', bullet='chassis'),
     'top_rh':  dict(body='red',    layout='plain',      cap='gold',  horn_frame='yellow', horn_inner='gold',   trim='metal', glow=None,    accent='#b3261e',
                     drv_variant={'horn': 'fromscheme'}),
     'top_k':   dict(body='black',  layout='plain',      cap='gold',  horn_frame='dark',   horn_inner='cone_lt', trim='metal', glow=None,   accent='#8f9299',
@@ -207,15 +218,19 @@ def baffle_blocks(layout, w, h, scheme=None):
     body_c = (scheme or {}).get('body', 'black')
     # --- ref C subs: amber face with red/green border columns + rasta flashes
     if layout in ('amber_red', 'amber_green'):
+        # ref C subs: amber driver field with a yellow horizontal band, 2x2
+        # braced port bay in the side colour below, coloured frame + corners
         side_c = 'red' if layout == 'amber_red' else 'green'
-        b = w * 0.085
-        out.append((-w / 2 + GAP / 2, -w / 2 + b, GAP / 2, h - GAP / 2, side_c))
-        out.append((w / 2 - b, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, side_c))
-        # top & bottom frame strips in the side colour
-        t = 0.045
-        out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, h - t, h - GAP / 2, side_c))
-        out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2, GAP / 2 + t, side_c))
-        out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2 + t + GAP / 2, h - t - GAP / 2, 'amber'))
+        b = w * 0.075
+        t = 0.040
+        zb = h * 0.55          # port bay top
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, side_c))
+        # inner amber field (above the port bay)
+        out.append((-w / 2 + b, w / 2 - b, zb + t, h - t, 'amber'))
+        # yellow horizontal band across the amber field
+        out.append((-w / 2 + b, w / 2 - b, h * 0.60, h * 0.70, 'yellow'))
+        # dark port bay below
+        out.append((-w / 2 + b, w / 2 - b, GAP / 2 + t, zb, 'black2'))
         return out, 0.0
 
     # --- ref C dark twin-subs: amber centre, red/green outer columns, black sides
@@ -228,6 +243,38 @@ def baffle_blocks(layout, w, h, scheme=None):
         out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, h - t, h - GAP / 2, 'yellow'))
         out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2, GAP / 2 + t, 'yellow'))
         out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2 + t + GAP / 2, h - t - GAP / 2, 'amber_dk'))
+        return out, 0.0
+
+    # --- ref B mids: one yellow panel, green border, ring in the body colour
+    if layout == 'green_frame':
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, 'green'))
+        b = 0.040
+        out.append((-w / 2 + b, w / 2 - b, b, h - b, 'yellow'))
+        return out, 0.0
+
+    # --- ref B stadium subs: yellow face, green border
+    if layout == 'stadium':
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, 'green'))
+        b = 0.045
+        out.append((-w / 2 + b, w / 2 - b, b, h - b, 'yellow'))
+        return out, 0.0
+
+    # --- ref C grey horn rows: dark grey face, rasta vertical stripes at both ends
+    if layout == 'c_grey':
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, 'frame_grey'))
+        for sx in (-1, 1):
+            x0 = (w / 2 - 0.075) if sx > 0 else (-w / 2 + 0.045)
+            for i, cc in enumerate(('green', 'yellow', 'red')):
+                out.append((x0 + i * 0.016, x0 + (i + 1) * 0.016 - 0.004, GAP / 2, h - GAP / 2, cc))
+        return out, 0.0
+
+    # --- ref C red/green square horns: body-colour face, rasta stripes at the edges
+    if layout == 'c_horn':
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, body_c))
+        for sx in (-1, 1):
+            x0 = (w / 2 - 0.085) if sx > 0 else (-w / 2 + 0.050)
+            for i, cc in enumerate(('green', 'yellow', 'red')):
+                out.append((x0 + i * 0.018, x0 + (i + 1) * 0.018 - 0.004, GAP / 2, h - GAP / 2, cc))
         return out, 0.0
 
     # --- plain face (top cabs: face = body colour, drivers only)
@@ -484,7 +531,7 @@ def stripe_row(S, x0, x1, z, y=-0.011, t=0.016, colors=('green', 'yellow', 'red'
         S.merge(box_c((x0 + x1) / 2, y, z - i * (t + 0.004), x1 - x0, 0.006, t, C[cname]))
 
 
-def rasta_flash(S, w, h, y=-0.010):
+def rasta_flash(S, w, h, y=-0.010, corners=True):
     """Diagonal rasta corner flashes on amber/gold panels (C reference)."""
     # top-left: three diagonal strips in green/yellow/red
     cols = ('green', 'yellow', 'red')
@@ -584,6 +631,8 @@ DRIVERS = {
     'horn_lg':  dict(kind='horn', w=0.70, h=0.30, depth=0.30, throat=0.30, segs=0, lip=0.030),
     'horn_tweet': dict(kind='horn', w=0.15, h=0.15, depth=0.13, throat=0.26, segs=0, lip=0.022, tweet=True),
     'horn_round': dict(kind='roundhorn', r=0.115, depth=0.14, segs=14),
+    # big square horn (ref C red/green horn cabs)
+    'horn_sq':  dict(kind='horn', w=0.60, h=0.42, depth=0.24, throat=0.30, segs=0, lip=0.030),
     # chrome capsule tweeter (ref B: silver dome in a ring)
     'capsule':  dict(kind='bullet', r=0.062, depth=0.04, segs=12),
     # square horn cell for horn rows (ref C: dark frame, deep throat)
@@ -838,7 +887,7 @@ KINDS = {
         w=1.10, h=0.98, d=0.86, category='sub',
         drivers=[('driver18', 'main', 0.68)],
         round_ports=[(-0.42, 0.42, 0.048), (0.42, 0.42, 0.048)],
-        scoop_ports=dict(xs=(-0.21, 0.21), zs=(0.13, 0.30), size=0.30),
+        braced_ports=dict(x=0.0, z=0.21, w=0.86, h=0.32, grid=2),
         corners=True, side_handles=True, top_handle=True,
         panel_bolts=True,
     ),
@@ -880,6 +929,24 @@ KINDS = {
         drivers=[('driver12', 0.0, 0.50)],
         braced_ports=dict(x=0.0, z=0.20, w=0.40, h=0.26),
         corners=True, side_handles=False,
+    ),
+    # ref C big square horn cab (red or green, rasta stripes at the edges)
+    'hornbig': dict(
+        w=0.78, h=0.50, d=0.46, category='top',
+        drivers=[('horn_sq', 0.0, 0.25)],
+        corners=True, side_handles=True,
+    ),
+    # ref B mid: two stacked 12" drivers in one tall yellow panel (green border)
+    'mid_duo': dict(
+        w=0.62, h=0.84, d=0.46, category='mid',
+        drivers=[('driver12', 0.0, 0.59), ('driver12', 0.0, 0.25)],
+        corners=True, side_handles=False, panel_bolts=False,
+    ),
+    # ref B stadium sub: 18" in a yellow face with green border
+    'sub2x2': dict(
+        w=1.10, h=0.98, d=0.86, category='sub',
+        drivers=[('driver18', 0.0, 0.62)],
+        corners=True, side_handles=True, panel_bolts=False,
     ),
     # ref A top: twin square horns in one cab (red frame, green throats)
     'hornpair': dict(
@@ -958,22 +1025,26 @@ STACKS = {
         [('tweeter_r', -0.50), ('hornbanner', 0.0), ('tweeter_r', 0.50)],
         [('hornpair', -0.33), ('hornpair', 0.33)],
     ],
-    # Reference C symmetric twin-sub stack (front view): twin dark subs → 4 narrow
-    # mids → horn row → tweeter rows → top tweeter 4-pack
+    # Reference C symmetric twin-sub wall (front view): twin amber subs with
+    # 2x2 braced port bays (red/green) → 4 narrow mids (red/grn/grn/red) →
+    # red/green square horns → grey horn rows with rasta stripes → grey caps
     'symmetric': [
-        [('scoop', -0.62), ('scoop', 0.62)],
-        [('mid_narrow', -0.87), ('mid_narrow', -0.29), ('mid_narrow', 0.29), ('mid_narrow', 0.87)],
-        [('hornrow', -0.52), ('hornrow', 0.52)],
-        [('tweeter', -0.42), ('tweeter', 0.42)],
-        ('tweeter', 0),
+        [('scoop', -0.62, 'yard_r'), ('scoop', 0.62, 'yard_g')],
+        [('mid_narrow', -0.87, 'yard_r'), ('mid_narrow', -0.29, 'yard_g'),
+         ('mid_narrow', 0.29, 'yard_g'), ('mid_narrow', 0.87, 'yard_r')],
+        [('hornbig', -0.40, 'horn_r'), ('hornbig', 0.40, 'horn_g')],
+        [('hornrow', -0.53, 'top_c'), ('hornrow', 0.53, 'top_c')],
+        [('tweeter', -0.43, 'top_c'), ('tweeter', 0.43, 'top_c')],
+        ('tweeter', 0, 'top_c'),
     ],
-    # Reference B comic double sub wall: twin subs → horn cabs → capsules
+    # Reference B comic wall: twin stadium subs → 2x2 duo mids (red/green) →
+    # horn rows → capsule rows → red top caps
     'wall': [
-        [('kick15', -0.52), ('kick15', 0.52)],
-        [('top12', -0.44), ('top12', 0.44)],
-        [('horncab', -0.50), ('horncab', 0.50)],
-        [('tweeter_c', -0.36), ('tweeter_c', 0.36)],
-        [('tweeter', -0.42), ('tweeter', 0.42)],
+        [('sub2x2', -0.62, 'comic_sub'), ('sub2x2', 0.62, 'comic_sub')],
+        [('mid_duo', -0.33, 'comic_v'), ('mid_duo', 0.33, 'comic_v')],
+        [('hornbanner', -0.34, 'comic_r'), ('hornbanner', 0.34, 'comic_g')],
+        [('tweeter_c', -0.36, 'comic_g'), ('tweeter_c', 0.36, 'comic_v')],
+        [('tweeter', -0.43, 'top_r'), ('tweeter', 0.43, 'top_r')],
     ],
 }
 
@@ -981,10 +1052,10 @@ STACKS = {
 # Per-stack colour scheme overrides (kind -> scheme id).  Anything not listed
 # falls back to assemble.DEFAULT_SCHEMES / the runtime default.
 STACK_SCHEMES = {
-    'wall': dict(kick15='comic_g', top12='comic_r', horncab='comic_g',
-                 tweeter_c='comic_g', tweeter='comic_g'),
-    'symmetric': dict(scoop='yard_k', mid_narrow='yard_m', hornrow='comic_g',
-                      tweeter='comic_r'),
+    'wall': dict(sub2x2='comic_sub', mid_duo='comic_v', hornbanner='comic_r',
+                 tweeter_c='comic_g', tweeter='top_r'),
+    'symmetric': dict(scoop='yard_r', mid_narrow='yard_r', hornbig='horn_r',
+                      hornrow='top_c', tweeter='top_c'),
     'yard': dict(sub18='rasta', mid15='yard_m', top12='blacktop', tweeter_r='top_g',
                  bullet_cab='top_k', hornbanner='top_rh', hornpair='top_r'),
     'soundsystem': dict(sub18='rasta', kick15='gold', mid15='yard_m', top12='black',
@@ -1001,7 +1072,8 @@ STACK_SCHEMES = {
 
 
 def stack_levels(stack_id):
-    """Normalise a stack preset → list of levels, each a list of (kind, x)."""
+    """Normalise a stack preset → list of levels, each a list of
+    (kind, x[, scheme]) items."""
     out = []
     for lvl in STACKS[stack_id]:
         if isinstance(lvl, tuple):
@@ -1095,7 +1167,20 @@ def build_cabinet(kind_id, scheme_id):
     bp = K.get('braced_ports')
     if bp:
         brace_col = C[S_scheme['body']] if S_scheme['body'] in ('red', 'green', 'yellow', 'amber', 'gold') else C['yellow']
-        port_braced(body, bp['x'], bp['z'], bp['w'], bp['h'], brace=brace_col)
+        if bp.get('grid') == 2:
+            # 2x2 bay: four recesses separated by coloured braces (ref C subs)
+            hw, hh = bp['w'] / 2, bp['h'] / 2
+            gap = 0.028
+            for gx in (0, 1):
+                for gz in (0, 1):
+                    cx = bp['x'] + (-1 if gx == 0 else 1) * (hw - bp['w'] / 4)
+                    cz = bp['z'] + (-1 if gz == 0 else 1) * (hh - bp['h'] / 4)
+                    body.merge(box_c(cx, -0.010, cz, bp['w'] / 2 - gap / 2, 0.010, bp['h'] / 2 - gap / 2, C['port']))
+            # braces
+            body.merge(box_c(bp['x'], -0.014, bp['z'], gap, 0.010, bp['h'], brace_col))
+            body.merge(box_c(bp['x'], -0.014, bp['z'], bp['w'], 0.010, gap, brace_col))
+        else:
+            port_braced(body, bp['x'], bp['z'], bp['w'], bp['h'], brace=brace_col)
     sp = K.get('scoop_ports')
     if sp:
         if S_scheme['layout'] == 'comic':
