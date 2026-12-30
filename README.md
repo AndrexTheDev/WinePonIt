@@ -118,10 +118,13 @@ the render frame rate:
   booth — the space in front of the screen belongs to the real DJ.
 - **Set dressing (3D)**: LED wall (shader: EQ columns, scan sweep) in a physical bezel frame
   on a low riser, a real **lattice box truss** (instanced tubes: chords + zig-zag diagonals,
-  two horizontal beams + four corner towers), venue shell (back wall + panelled side walls),
-  satin concrete floor with a beat-reactive **light pool**, glowing dance-floor rings,
-  additive dust particles + haze layers, crowd silhouettes with phone lights, side screens
-  with ring/spoke/EQ shader.
+  two horizontal beams + four corner towers), venue shell (back wall, panelled side walls
+  with pulsing LED wash strips), **planar-mirror floor** (half-res mirrored-camera reflection
+  of stacks, dancers, LED wall and beams — half-float, oblique-clipped, fresnel + tile
+  modulated, clamped HDR so it never blows out; off in low-end, dimmed in projector mode),
+  tiled satin concrete floor with beat-reactive **light pool**, glowing dance-floor rings,
+  additive dust particles + haze layers, **bass-synced bobbing crowd** (instanced bodies,
+  heads and phones), side screens with ring/spoke/EQ shader in a physical frame + stand.
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts

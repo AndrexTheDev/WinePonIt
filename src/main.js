@@ -218,6 +218,8 @@ function frame(now) {
   if (store.get('lowEnd')) {
     renderer.render(scene, camera);
   } else {
+    // planar floor reflection into a half-res target, then the full pipeline
+    stage.renderFloorReflection(renderer, camera);
     postfx.render();
   }
   const drawCalls = renderer.info.render.calls;

@@ -167,21 +167,99 @@ export class Stage {
   // Static environment: floor, back wall, LED screen, truss + lamps, haze planes
   // -------------------------------------------------------------------------
   _buildEnvironment() {
-    // floor: satin dark concrete — low roughness + env reflections give the
-    // light beams and LED wall a real glossy pool instead of a flat black plane
+    // floor: satin dark concrete — the low roughness + IBL give the light beams
+    // real reflections, an onBeforeCompile patch adds fine tile detail, subtle
+    // roughness variation and a specular glint from the LED wall.
     const floorGeo = new THREE.PlaneGeometry(60, 60, 1, 1);
     const floorMat = new THREE.MeshStandardMaterial({
       color: '#0a0a12',
-      roughness: 0.5,
-      metalness: 0.22,
-      envMapIntensity: 0.4,
+      roughness: 0.46,
+      metalness: 0.24,
+      envMapIntensity: 0.45,
     });
+    this._floorUniforms = { uLedPos: { value: new THREE.Vector3(0, 4.1, -8.5) }, uLedCol: { value: new THREE.Color('#ff2d75') }, uGlint: { value: 1 }, uRefl: { value: 0.17 }, uReflTex: { value: null }, uRes: { value: new THREE.Vector2(1, 1) } };
+    const fu = this._floorUniforms;
+    floorMat.onBeforeCompile = (shader) => {
+      shader.uniforms.uLedPos = fu.uLedPos;
+      shader.uniforms.uLedCol = fu.uLedCol;
+      shader.uniforms.uGlint = fu.uGlint;
+      shader.uniforms.uRefl = fu.uRefl;
+      shader.uniforms.uReflTex = fu.uReflTex;
+      shader.uniforms.uRes = fu.uRes;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vWorldPos;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWorldPos = (modelMatrix * vec4(position, 1.0)).xyz;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `#include <common>
+          varying vec3 vWorldPos;
+          uniform vec3 uLedPos;
+          uniform vec3 uLedCol;
+          uniform float uGlint;
+          uniform float uRefl;
+          uniform sampler2D uReflTex;
+          uniform vec2 uRes;
+          float fHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float fNoise(vec2 p) {
+            vec2 i = floor(p); vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(fHash(i), fHash(i + vec2(1.0, 0.0)), f.x),
+                       mix(fHash(i + vec2(0.0, 1.0)), fHash(i + vec2(1.0, 1.0)), f.x), f.y);
+          }`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+          float tTile = step(0.5, fract(vWorldPos.x * 1.6)) * step(0.5, fract(vWorldPos.z * 1.6));
+          roughnessFactor *= 0.72 + 0.56 * tTile;
+          roughnessFactor = clamp(roughnessFactor + (fNoise(vWorldPos.xz * 1.7) - 0.5) * 0.10, 0.05, 1.0);`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          float tGrout = 1.0 - step(0.04, abs(fract(vWorldPos.x * 1.6 + 0.5) - 0.5)) * step(0.04, 1.0);
+          float tLineX = smoothstep(0.03, 0.0, abs(fract(vWorldPos.x * 1.6) - 0.5));
+          float tLineZ = smoothstep(0.03, 0.0, abs(fract(vWorldPos.z * 1.6) - 0.5));
+          diffuseColor.rgb *= 1.0 - 0.35 * max(tLineX, tLineZ);`)
+        .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+          vec3 fV = normalize(cameraPosition - vWorldPos);
+          vec3 fL = normalize(uLedPos - vWorldPos);
+          float fSpec = pow(max(dot(reflect(-fL, vec3(0.0, 1.0, 0.0)), fV), 0.0), 34.0);
+          reflectedLight.directSpecular += uLedCol * fSpec * uGlint * 1.6;
+          float fHalo = pow(max(0.0, 1.0 - length((vWorldPos.xz - uLedPos.xz) * vec2(0.032, 0.09)) ), 2.0);
+          reflectedLight.directDiffuse += uLedCol * fHalo * 0.05;`)
+        .replace('#include <opaque_fragment>', `
+        {
+          // planar mirror reflection: half-res target rendered by
+          // renderFloorReflection() (mirrored camera, oblique clip plane)
+          vec2 rUv = gl_FragCoord.xy / uRes;
+          vec3 rCol = texture2D(uReflTex, rUv).rgb;
+          // clamp HDR sources (LED wall) so the pool doesn't blow out the floor
+          rCol = min(rCol, vec3(1.25));
+          float rTile = 0.55 + 0.45 * step(0.5, fract(vWorldPos.x * 1.6)) * step(0.5, fract(vWorldPos.z * 1.6));
+          float rFres = pow(1.0 - max(dot(normalize(cameraPosition - vWorldPos), vec3(0.0, 1.0, 0.0)), 0.0), 2.0);
+          outgoingLight += rCol * rTile * (0.45 + 0.55 * rFres) * uRefl;
+        }
+        #include <opaque_fragment>`);
+    };
+    floorMat.customProgramCacheKey = () => 'wp-floor-v2';
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     this.group.add(floor);
     this.floorMat = floorMat;
+    this.floorMesh = floor;
     this._disposables.push(floorGeo, floorMat);
+
+    // planar reflection support: half-res half-float target filled by
+    // renderFloorReflection() from main.js (mirrored camera + oblique clip)
+    this.reflRT = new THREE.WebGLRenderTarget(512, 256, { depthBuffer: true, type: THREE.HalfFloatType });
+    this.reflRT.texture.minFilter = THREE.LinearFilter;
+    this.reflRT.texture.magFilter = THREE.LinearFilter;
+    this.reflCam = new THREE.PerspectiveCamera();
+    this._reflPlane = new THREE.Plane();
+    this._reflClip = new THREE.Vector4();
+    this._reflQ = new THREE.Vector4();
+    this._reflNormal = new THREE.Vector3(0, 1, 0);
+    this._reflPoint = new THREE.Vector3(0, 0.02, 0);
+    this._reflView = new THREE.Vector3();
+    this._reflTarget = new THREE.Vector3();
+    this._reflLook = new THREE.Vector3();
+    fu.uReflTex.value = this.reflRT.texture;
+    this._disposables.push(this.reflRT);
 
     // soft light pool under the dance floor (additive radial glow, beat-reactive)
     const poolCv = document.createElement('canvas');
@@ -204,45 +282,9 @@ export class Stage {
     pool.rotation.x = -Math.PI / 2;
     pool.position.set(0, 0.016, -1.2);
     this.group.add(pool);
+    this.lightPool = pool;
     this.lightPoolMat = poolMat;
     this._disposables.push(poolGeo, poolMat, poolTex);
-
-    // venue shell: back wall + two side walls (large, dark, slightly glossy) so
-    // the truss, stacks and beams sit inside a real room instead of a void
-    const shellMat = new THREE.MeshStandardMaterial({
-      color: '#0c0c15', roughness: 0.8, metalness: 0.08, envMapIntensity: 0.18, side: THREE.DoubleSide,
-    });
-    const backWallGeo = new THREE.PlaneGeometry(40, 18);
-    const backWall = new THREE.Mesh(backWallGeo, shellMat);
-    backWall.position.set(0, 8.4, -11.5);
-    this.group.add(backWall);
-    const sideWallGeo = new THREE.PlaneGeometry(34, 18);
-    for (const sx of [-1, 1]) {
-      const w = new THREE.Mesh(sideWallGeo, shellMat);
-      w.position.set(sx * 15.5, 8.4, 0.5);
-      w.rotation.y = -sx * Math.PI / 2;
-      this.group.add(w);
-    }
-    // acoustic bifold panels on the side walls (breaks up the flat plane)
-    const panelGeo = new THREE.BoxGeometry(0.12, 6.4, 1.25);
-    const panelMat = new THREE.MeshStandardMaterial({ color: '#14151d', roughness: 0.9, metalness: 0.05 });
-    const panelList = [];
-    for (const sx of [-1, 1]) {
-      for (let i = 0; i < 9; i++) {
-        panelList.push({ x: sx * 15.38, z: -6.2 + i * 1.55, ry: sx === 1 ? 0.18 : -0.18 });
-      }
-    }
-    const panelIM = new THREE.InstancedMesh(panelGeo, panelMat, panelList.length);
-    const pd = new THREE.Object3D();
-    panelList.forEach((pl, i) => {
-      pd.position.set(pl.x, 4.0, pl.z);
-      pd.rotation.set(0, pl.ry, 0);
-      pd.updateMatrix();
-      panelIM.setMatrixAt(i, pd.matrix);
-    });
-    panelIM.instanceMatrix.needsUpdate = true;
-    this.group.add(panelIM);
-    this._disposables.push(backWallGeo, sideWallGeo, shellMat, panelGeo, panelMat);
 
     // glowing dance-floor rings (emissive, beat reactive)
     const ringGeo = new THREE.RingGeometry(3.2, 3.32, 64);
@@ -272,6 +314,7 @@ export class Stage {
     // subtle grid lines on the floor for depth cues
     const grid = new THREE.GridHelper(60, 60, 0x1b1b2b, 0x14141f);
     grid.position.y = 0.006;
+    this.floorGrid = grid;
     grid.material.transparent = true;
     grid.material.opacity = 0.55;
     this.group.add(grid);
@@ -404,6 +447,27 @@ export class Stage {
       this.haze.push({ mesh: h, mat: hazeMat, baseOpacity: 0.022 + i * 0.005 });
       this._disposables.push(hazeMat);
     }
+
+    // vertical LED wash strips on the side walls (thin emissive bars, vibe colour)
+    const stripMat = new THREE.MeshBasicMaterial({ color: '#7a6cff', toneMapped: false });
+    const stripGeo = new THREE.BoxGeometry(0.06, 5.2, 0.10);
+    this.wallStrips = [];
+    const stripIM = new THREE.InstancedMesh(stripGeo, stripMat, 16);
+    const sd = new THREE.Object3D();
+    let si = 0;
+    for (const sx of [-1, 1]) {
+      for (let i = 0; i < 8; i++) {
+        sd.position.set(sx * 15.30, 3.2, -8.4 + i * 2.3);
+        sd.rotation.set(0, 0, 0);
+        sd.updateMatrix();
+        stripIM.setMatrixAt(si++, sd.matrix);
+      }
+    }
+    stripIM.instanceMatrix.needsUpdate = true;
+    stripIM.frustumCulled = false;
+    this.group.add(stripIM);
+    this.wallStripMat = stripMat;
+    this._disposables.push(stripGeo, stripMat);
 
     // ---- audience side: crowd silhouettes + backdrop ----
     this._buildAudience();
@@ -595,15 +659,41 @@ export class Stage {
     });
     const geo = new THREE.PlaneGeometry(5.2, 3.9, 1, 1);
     this._disposables.push(geo);
+    // dark physical frame around each side screen (bezel) + stand
+    const bezelMat = new THREE.MeshStandardMaterial({ color: '#0d0e14', roughness: 0.55, metalness: 0.6, envMapIntensity: 0.3 });
+    const bezelW = 0.22, scrW = 5.2, scrH = 3.9;
+    const bezelTopGeo = new THREE.BoxGeometry(scrW + bezelW * 2, bezelW, 0.20);
+    const bezelSideGeo = new THREE.BoxGeometry(bezelW, scrH, 0.20);
+    const standGeo = new THREE.BoxGeometry(0.16, 3.75 - scrH / 2 - bezelW, 0.16);
+    const footGeo = new THREE.BoxGeometry(2.4, 0.10, 0.6);
+    this._disposables.push(bezelMat, bezelTopGeo, bezelSideGeo, standGeo, footGeo);
     this.screens = [];
     for (const sx of [-1, 1]) {
       const mat = makeMat();
+      const grp = new THREE.Group();
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(sx * 6.2, 3.75, -7.8);
-      mesh.rotation.y = -sx * 0.10;
-      mesh.visible = false;
-      this.group.add(mesh);
-      this.screens.push({ mesh, mat });
+      grp.add(mesh);
+      for (const yy of [-1, 1]) {
+        const rail = new THREE.Mesh(bezelTopGeo, bezelMat);
+        rail.position.set(0, yy * (scrH / 2 + bezelW / 2), -0.02);
+        grp.add(rail);
+      }
+      for (const xx of [-1, 1]) {
+        const post = new THREE.Mesh(bezelSideGeo, bezelMat);
+        post.position.set(xx * (scrW / 2 + bezelW / 2), 0, -0.02);
+        grp.add(post);
+      }
+      const stand = new THREE.Mesh(standGeo, bezelMat);
+      stand.position.set(0, -(scrH / 2 + bezelW + (3.75 - scrH / 2 - bezelW) / 2), -0.02);
+      grp.add(stand);
+      const foot = new THREE.Mesh(footGeo, bezelMat);
+      foot.position.set(0, -(3.75 - 0.05), -0.02);
+      grp.add(foot);
+      grp.position.set(sx * 6.2, 3.75, -7.8);
+      grp.rotation.y = -sx * 0.10;
+      grp.visible = false;
+      this.group.add(grp);
+      this.screens.push({ mesh, mat, group: grp });
       this._disposables.push(mat);
     }
   }
@@ -681,12 +771,54 @@ export class Stage {
       crowd.add(im);
       return im;
     };
-    mkInstanced(bodyGeo, crowdMat, bodies, (d, it) => d.scale.set(1, it.sy, 1));
-    mkInstanced(headGeo, crowdMat, heads);
-    mkInstanced(phoneGeo, phoneMat, phones);
+    const bodyIM = mkInstanced(bodyGeo, crowdMat, bodies, (d, it) => d.scale.set(1, it.sy, 1));
+    const headIM = mkInstanced(headGeo, crowdMat, heads);
+    const phoneIM = mkInstanced(phoneGeo, phoneMat, phones);
+
+    // per-person phase for the bass-synced crowd bob (phones bob along)
+    bodies.forEach((b, i) => { b.phase = rnd() * Math.PI * 2; b.baseY = b.y; });
+    heads.forEach((h, i) => { h.phase = bodies[i] ? bodies[i].phase : rnd() * 6.28; h.baseY = h.y; });
+    phones.forEach((p, i) => { p.phase = rnd() * Math.PI * 2; p.baseY = p.y; });
 
     this.crowd = crowd;
+    this._crowdAnim = { bodyIM, headIM, phoneIM, bodies, heads, phones, dummy: new THREE.Object3D() };
     this.group.add(crowd);
+  }
+
+  // bass-synced crowd bob: everyone in the audience moves a little (up/down +
+  // slight sway), phones bob along — 3 instanced draws stay 3 draws.
+  _updateCrowd(t, bass, beat) {
+    const ca = this._crowdAnim;
+    if (!ca) return;
+    const d = ca.dummy;
+    const amp = 0.035 + bass * 0.10 + beat * 0.06;
+    ca.bodies.forEach((b, i) => {
+      const dy = Math.sin(t * 3.1 + b.phase) * amp;
+      d.position.set(b.x, b.baseY + dy, b.z);
+      d.rotation.set(0, 0, Math.sin(t * 1.7 + b.phase) * 0.05);
+      d.scale.set(1, b.sy, 1);
+      d.updateMatrix();
+      ca.bodyIM.setMatrixAt(i, d.matrix);
+    });
+    ca.bodyIM.instanceMatrix.needsUpdate = true;
+    ca.heads.forEach((h, i) => {
+      const dy = Math.sin(t * 3.1 + h.phase) * amp;
+      d.position.set(h.x, h.baseY + dy, h.z);
+      d.rotation.set(0, 0, 0);
+      d.scale.set(1, 1, 1);
+      d.updateMatrix();
+      ca.headIM.setMatrixAt(i, d.matrix);
+    });
+    ca.headIM.instanceMatrix.needsUpdate = true;
+    ca.phones.forEach((p, i) => {
+      const dy = Math.sin(t * 3.1 + p.phase) * amp * 1.4 + Math.sin(t * 6.0 + p.phase) * 0.02;
+      d.position.set(p.x + Math.sin(t * 1.9 + p.phase) * 0.03, p.baseY + dy, p.z);
+      d.rotation.set(0, 0, 0);
+      d.scale.set(1, 1, 1);
+      d.updateMatrix();
+      ca.phoneIM.setMatrixAt(i, d.matrix);
+    });
+    ca.phoneIM.instanceMatrix.needsUpdate = true;
   }
 
   _buildParticles() {
@@ -796,6 +928,7 @@ export class Stage {
       u.uColC.value.set(v.led[2]);
     }
     for (const h of this.haze) h.mat.color.set(v.rim);
+    if (this.wallStripMat) { this.wallStripMat.color.set(v.led[1]); this._wallStripBase = new THREE.Color(v.led[1]); }
 
     if (this.particleMat) {
       this.particleMat.uniforms.uColor.value.set(v.led[0]);
@@ -816,6 +949,70 @@ export class Stage {
       this.library.glowMaterial.emissiveIntensity = v.glowBoost ?? 1.5;
     }
     if (this.lightPoolMat) this.lightPoolMat.color.set(v.accent);
+    if (this._floorUniforms) {
+      this._floorUniforms.uLedCol.value.set(v.led[0]);
+      this._floorUniforms.uLedPos.value.set(0, 4.1, -8.5);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Planar floor reflection (cheap: half-res target, mirrored camera, oblique
+  // clip plane).  Called from main.js right before the main pass; the floor
+  // shader samples the result in screen space.
+  // -------------------------------------------------------------------------
+  renderFloorReflection(renderer, camera) {
+    if (!this.reflRT || !this.floorMesh) return;
+    if (this._floorUniforms) {
+      renderer.getDrawingBufferSize(this._floorUniforms.uRes.value);
+    }
+    const planeY = 0.02;
+    const cam = this.reflCam;
+    // mirrored position
+    cam.position.set(camera.position.x, 2 * planeY - camera.position.y, camera.position.z);
+    // look-at: mirror the point 10 m in front of the real camera
+    const dir = this._reflLook.set(0, 0, -1).applyQuaternion(camera.quaternion);
+    const px = camera.position.x + dir.x * 10;
+    const py = camera.position.y + dir.y * 10;
+    const pz = camera.position.z + dir.z * 10;
+    this._reflTarget.set(px, 2 * planeY - py, pz);
+    cam.up.set(camera.up.x, -camera.up.y, camera.up.z);
+    cam.lookAt(this._reflTarget);
+    cam.fov = camera.fov;
+    cam.aspect = camera.aspect;
+    cam.near = camera.near;
+    cam.far = camera.far;
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+
+    // oblique near plane = the mirror plane (clips everything below the floor)
+    this._reflPlane.set(this._reflNormal, -planeY);
+    this._reflPlane.applyMatrix4(cam.matrixWorldInverse);
+    const clip = this._reflClip.set(this._reflPlane.normal.x, this._reflPlane.normal.y, this._reflPlane.normal.z, this._reflPlane.constant);
+    const pm = cam.projectionMatrix;
+    const q = this._reflQ;
+    q.x = (Math.sign(clip.x) + pm.elements[8]) / pm.elements[0];
+    q.y = (Math.sign(clip.y) + pm.elements[9]) / pm.elements[5];
+    q.z = -1.0;
+    q.w = (1.0 + pm.elements[10]) / pm.elements[14];
+    clip.multiplyScalar(2.0 / clip.dot(q));
+    pm.elements[2] = clip.x;
+    pm.elements[6] = clip.y;
+    pm.elements[10] = clip.z + 1.0;
+    pm.elements[14] = clip.w;
+
+    // hide everything lying on the floor plane itself
+    const hidden = [this.floorMesh, this.floorGrid, this.floorRing, this.floorRing2, this.lightPool].filter(Boolean);
+    const prevVis = hidden.map((o) => o.visible);
+    hidden.forEach((o) => { o.visible = false; });
+    const prevShadowAuto = renderer.shadowMap.autoUpdate;
+    renderer.shadowMap.autoUpdate = false;
+    const prevTarget = renderer.getRenderTarget();
+    renderer.setRenderTarget(this.reflRT);
+    renderer.clear();
+    renderer.render(this.scene, cam);
+    renderer.setRenderTarget(prevTarget);
+    renderer.shadowMap.autoUpdate = prevShadowAuto;
+    hidden.forEach((o, i) => { o.visible = prevVis[i]; });
   }
 
   _buildLights() {
@@ -940,7 +1137,7 @@ export class Stage {
     // centre LED wall hides behind the DJ; the two side screens take over
     if (this.led) this.led.visible = !bd;
     if (this.ledFrame) this.ledFrame.visible = !bd;
-    for (const sc of this.screens || []) sc.mesh.visible = bd;
+    for (const sc of this.screens || []) sc.group.visible = bd;
     if (this.crowd) this.crowd.visible = !bd;
     if (this.backdropMat) this.backdropMat.visible = !bd;
     // dancers move to the left / right slots
@@ -1022,6 +1219,7 @@ export class Stage {
   // -------------------------------------------------------------------------
   _applyLowEnd(on) {
     if (on) {
+      if (this._floorUniforms) { this._floorUniforms.uRefl.value = 0; }
       for (const l of this.lamps) l.cone.visible = false;
       for (const h of this.haze) h.mesh.visible = false;
       if (this.particles) this.particles.visible = false;
@@ -1029,6 +1227,7 @@ export class Stage {
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 1.3 : 7;
       if (this.lightRig) this.lightRig.setLowEnd(true);
     } else {
+      if (this._floorUniforms) { this._floorUniforms.uRefl.value = 0.17; }
       for (const l of this.lamps) l.cone.visible = true;
       for (const h of this.haze) h.mesh.visible = true;
       if (this.particles) this.particles.visible = store.get('particles');
@@ -1113,8 +1312,18 @@ export class Stage {
     this.floorRing2.scale.setScalar(1 + this._midAvg * 0.1 + beat * 0.06 + this._floorKick * 0.14);
     this.ringMat2.opacity = (0.2 + this._midAvg * 0.36 + beat * 0.28) * ringMul;
     if (this.lightPoolMat) {
-      const pm = this.projectorMode ? 0.4 : 1;
-      this.lightPoolMat.opacity = (0.10 + this._bassAvg * 0.16 + beat * 0.10) * pm;
+      const pm = this.projectorMode ? 0.15 : 1;
+      this.lightPoolMat.opacity = (0.045 + this._bassAvg * 0.07 + beat * 0.045) * pm;
+    }
+    if (!this.projectorMode && this.crowd && this.crowd.visible) this._updateCrowd(this._t, this._bassAvg, beat);
+    if (this.wallStripMat && this._wallStripBase) {
+      this.wallStripMat.color.copy(this._wallStripBase).multiplyScalar(0.55 + this._bassAvg * 0.55 + beat * 0.45);
+    }
+    if (this._floorUniforms && !store.get('lowEnd')) {
+      const reflBase = this.projectorMode ? 0.10 : 0.15;
+      this._floorUniforms.uRefl.value = reflBase + this._bassAvg * 0.06 + beat * 0.05;
+      const glintMul = this.projectorMode ? 0.25 : 1;
+      this._floorUniforms.uGlint.value = (0.55 + this._bassAvg * 0.35 + beat * 0.45) * glintMul;
     }
 
     // --- lamps: sweep + react ---

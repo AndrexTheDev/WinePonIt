@@ -432,3 +432,30 @@ DJ-Pult/DJ-POV im Szenario; Tänzerinnen stehen **neben** dem DJ; 3D generell au
   → folgt jeder Animation), 4 Frisuren (lang / Pferdeschwanz / Dutt / Bob) am `head`-Bone,
   Augen + Mund, Kopf-Scale 0.84.
 - **Performance**: full 193 calls / 128 743 Tris, lowEnd 80 / 60 182.
+
+## v8 — Spiegelboden, Rahmen, Publikum in Bewegung
+
+**Anlass:** Systematische Gap-Analyse an den v7-Screenshots — die Bühne wirkte noch flach
+(ebener Boden ohne Reflexion), die Side-Screens hingen frei im Raum, das Publikum war
+statisch und die Seitenwände blieben leer.
+
+**Umsetzung (verifiziert: v6ui / v7check / v6beat / v2perf → 0 Fehler):**
+- **Planar-Mirror-Boden**: eigener Reflektions-Pass `Stage.renderFloorReflection(renderer, camera)`
+  (aus `main.js` vor `postfx.render()`): gespiegelte Kamera (y → 2·0.02 − y), Look-At und Up
+  gespiegelt, Oblique-Near-Plane auf die Spiegelebene (Clip), Render in 512×256 HalfFloat-RT,
+  Boden/Ringe/Pool/Grid im Pass ausgeblendet, `shadowMap.autoUpdate` pausiert. Der Boden-Shader
+  (onBeforeCompile, cache key `wp-floor-v2`) mischt die Reflexion screen-space per
+  `gl_FragCoord / uRes` (uRes = drawingBufferSize, wird jeden Frame gesetzt), Tile-Muster,
+  Fresnel, HDR-Clamp `min(rgb, 1.25)`. Beat-reaktiv (`uRefl` 0.15→+0.06·bass, `uGlint`),
+  lowEnd: uRefl = 0 (kein Pass), Projektor-Modus: 0.10 + Glint ×0.25 + Pool ×0.15.
+- **Boden-Detail**: Tile-Fugen/Platten (1.6 m Raster) in Roughness & Farbe, Noise-Variation,
+  Specular-Glanzlicht + Halo von der LED-Wand (Position/Farbe vibe-abhängig).
+- **Side-Screens**: physischer Rahmen (4 Bezel-Leisten + Standfuß + Stand) in einer Gruppe,
+  die im Projektor-Modus komplett ein-/ausgeblendet wird.
+- **Wand-LED-Streifen**: 16 vertikale Emissive-Bars an den Seitenwänden (InstancedMesh),
+  Vibe-Farbe, bass-/beat-gepulst.
+- **Crowd-Bob**: Körper/Köpfe/Phones (3 InstancedMeshes) bouncen mit `sin(t·3.1 + phase)`
+  (Amplitude 0.035 + bass·0.10 + beat·0.06), Phones pendeln leicht; 0 zusätzliche Draw-Calls.
+- **Dancer-Dispose**: Hair-Shell-Geometrie, Head-Extras und Materialien werden freigegeben.
+- Perf: full 154 Calls / 140 655 Tris (Haupt-Pass; +1 Reflektions-Pass mit ~145 Calls),
+  lowEnd 77 / 60 152; Backdrop-Play 427 Calls inkl. Reflektion.

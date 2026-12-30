@@ -356,6 +356,14 @@ export class DancerGLB {
 
   dispose() {
     if (this.mixer) this.mixer.stopAllAction();
+    if (this._hairShell) {
+      this._hairShell.geometry?.dispose();
+      this._hairShell = null;
+    }
+    if (this._headExtra) {
+      this._headExtra.traverse((o) => { if (o.isMesh) o.geometry?.dispose(); });
+      this._headExtra = null;
+    }
     if (this._ownedMats) {
       for (const m of this._ownedMats) m.dispose();
       this._ownedMats = null;
