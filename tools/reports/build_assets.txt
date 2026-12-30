@@ -1,5 +1,5 @@
 == WinePonIt asset validation ==
-cabinets: 336 GLBs, 25259 KB, tris min/median/max 120/1004/2408
+cabinets: 494 GLBs, 37368 KB, tris min/median/max 120/1064/2148
 driver bullet_dark   260 tris    9.6 KB  nodes=2
 driver bullet_fromscheme   260 tris    9.6 KB  nodes=2
 driver bullet_gold   260 tris    9.6 KB  nodes=2
@@ -52,16 +52,22 @@ driver horn_sm_gold   204 tris   13.9 KB  nodes=2
 driver horn_sm_green   204 tris   13.9 KB  nodes=2
 driver horn_sm_red   204 tris   13.9 KB  nodes=2
 driver horn_sm_yellow   204 tris   13.9 KB  nodes=2
+driver horn_sq_dark   204 tris   13.9 KB  nodes=2
+driver horn_sq_fromscheme   204 tris   13.9 KB  nodes=2
+driver horn_sq_gold   204 tris   13.9 KB  nodes=2
+driver horn_sq_green   204 tris   13.9 KB  nodes=2
+driver horn_sq_red   204 tris   13.9 KB  nodes=2
+driver horn_sq_yellow   204 tris   13.9 KB  nodes=2
 driver horn_tweet_dark   204 tris   13.9 KB  nodes=2
 driver horn_tweet_fromscheme   204 tris   13.9 KB  nodes=2
 driver horn_tweet_gold   204 tris   13.9 KB  nodes=2
 driver horn_tweet_green   204 tris   13.9 KB  nodes=2
 driver horn_tweet_red   204 tris   13.9 KB  nodes=2
 driver horn_tweet_yellow   204 tris   13.9 KB  nodes=2
-drivers: 58 GLBs, 1144 KB
-manifest v2: kinds=16 schemes=21 drivers=58 stacks=10
+drivers: 64 GLBs, 1227 KB
+manifest v2: kinds=19 schemes=26 drivers=64 stacks=10
 dancer rig: 1148 KB, 6916 tris, skins=1, 30 clips
 clips: Cheering(1.67s), Crouching(1.04s), Dodge_Left(0.38s), Dodge_Right(0.38s), Hit_A(0.67s), Hit_B(0.83s), Idle_A(1.04s), Idle_B(2.12s), Interact(1.29s), Jump_Full_Short(1.17s), Jump_Idle(1.04s), Jump_Land(0.67s), Jump_Start(0.58s), Melee_1H_Attack_Slice_Horizontal(1.33s), Melee_2H_Attack_Spin(2.38s), Melee_Unarmed_Attack_Kick(0.92s), Melee_Unarmed_Attack_Punch_A(1.17s), Melee_Unarmed_Idle(1.04s), PickUp(1.29s), Push_Ups(1s), Ranged_Magic_Raise(2.08s), Ranged_Magic_Shoot(0.92s), Running_A(0.79s), Sit_Floor_Idle(4s), Sit_Ups(1.71s), Sneaking(2.12s), Throw(1.33s), Use_Item(1.58s), Walking_A(1.04s), Waving(2.12s)
-previews: 84 PNGs in docs/models
+previews: 93 PNGs in docs/models
 
 RESULT: OK (all checks passed)
