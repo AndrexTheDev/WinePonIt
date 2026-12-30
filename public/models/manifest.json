@@ -22,6 +22,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -161,7 +166,57 @@
       "type": "driver18",
       "variant": "driver18_gold",
       "pos": [
+       -0.11,
+       0.56
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
        -0.06,
+       0.56
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
+       0.56
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
+       0.56
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
+       0.56
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
        0.56
       ]
      }
@@ -218,6 +273,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -357,7 +417,57 @@
       "type": "driver15",
       "variant": "driver15_gold",
       "pos": [
+       -0.11,
+       0.4
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
        -0.06,
+       0.4
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
        0.4
       ]
      }
@@ -414,6 +524,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -553,7 +668,57 @@
       "type": "driver18",
       "variant": "driver18_gold",
       "pos": [
+       -0.11,
+       0.68
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
        -0.06,
+       0.68
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
+       0.68
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
+       0.68
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
+       0.68
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "driver18",
+      "variant": "driver18_gold",
+      "pos": [
+       0.0,
        0.68
       ]
      }
@@ -610,6 +775,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -619,7 +789,7 @@
       "type": "driver15",
       "variant": "driver15_gold",
       "pos": [
-       -0.04,
+       0.1237,
        0.4
       ]
      },
@@ -627,7 +797,7 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -637,7 +807,7 @@
       "type": "driver15",
       "variant": "driver15_white",
       "pos": [
-       -0.04,
+       0.1237,
        0.4
       ]
      },
@@ -645,7 +815,7 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -655,7 +825,7 @@
       "type": "driver15",
       "variant": "driver15_dark",
       "pos": [
-       -0.04,
+       0.1237,
        0.4
       ]
      },
@@ -663,7 +833,7 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -673,7 +843,7 @@
       "type": "driver15",
       "variant": "driver15_gold",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -681,7 +851,7 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -691,7 +861,7 @@
       "type": "driver15",
       "variant": "driver15_white",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -699,7 +869,7 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -709,7 +879,7 @@
       "type": "driver15",
       "variant": "driver15_dark",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -717,7 +887,7 @@
       "type": "bullet",
       "variant": "bullet_fromscheme",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -727,7 +897,7 @@
       "type": "driver15",
       "variant": "driver15_dark",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -735,7 +905,7 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -745,7 +915,7 @@
       "type": "driver15",
       "variant": "driver15_gold",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -753,7 +923,7 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -771,7 +941,7 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -781,7 +951,7 @@
       "type": "driver15",
       "variant": "driver15_white",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -789,7 +959,7 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -799,7 +969,7 @@
       "type": "driver15",
       "variant": "driver15_white",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -807,7 +977,7 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -817,7 +987,7 @@
       "type": "driver15",
       "variant": "driver15_white",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -825,7 +995,7 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -835,7 +1005,7 @@
       "type": "driver15",
       "variant": "driver15_gold",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -843,7 +1013,7 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -853,7 +1023,7 @@
       "type": "driver15",
       "variant": "driver15_gold",
       "pos": [
-       -0.04,
+       -0.11,
        0.4
       ]
      },
@@ -861,7 +1031,97 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.3,
+       0.29,
+       0.63
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       -0.06,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.29,
+       0.63
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.29,
+       0.63
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.29,
+       0.63
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.29,
+       0.63
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "driver15",
+      "variant": "driver15_gold",
+      "pos": [
+       0.0,
+       0.4
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       0.29,
        0.63
       ]
      }
@@ -871,7 +1131,7 @@
       "type": "driver15",
       "variant": "driver15_dark",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -879,7 +1139,7 @@
       "type": "bullet",
       "variant": "bullet_fromscheme",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -889,7 +1149,7 @@
       "type": "driver15",
       "variant": "driver15_dark",
       "pos": [
-       -0.04,
+       0.0,
        0.4
       ]
      },
@@ -897,7 +1157,7 @@
       "type": "bullet",
       "variant": "bullet_fromscheme",
       "pos": [
-       0.3,
+       0.29,
        0.63
       ]
      }
@@ -908,7 +1168,7 @@
      "type": "driver15",
      "variant": "driver15_dark",
      "pos": [
-      -0.04,
+      0.0,
       0.4
      ]
     },
@@ -916,7 +1176,7 @@
      "type": "bullet",
      "variant": "bullet_dark",
      "pos": [
-      0.3,
+      0.29,
       0.63
      ]
     }
@@ -942,6 +1202,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -951,7 +1216,7 @@
       "type": "driver12",
       "variant": "driver12_gold",
       "pos": [
-       -0.03,
+       0.1155,
        0.32
       ]
      },
@@ -959,8 +1224,8 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -969,7 +1234,7 @@
       "type": "driver12",
       "variant": "driver12_white",
       "pos": [
-       -0.03,
+       0.1155,
        0.32
       ]
      },
@@ -977,8 +1242,8 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -987,7 +1252,7 @@
       "type": "driver12",
       "variant": "driver12_dark",
       "pos": [
-       -0.03,
+       0.1155,
        0.32
       ]
      },
@@ -995,8 +1260,8 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1005,7 +1270,7 @@
       "type": "driver12",
       "variant": "driver12_gold",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1013,8 +1278,8 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1023,7 +1288,7 @@
       "type": "driver12",
       "variant": "driver12_white",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1031,8 +1296,8 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1041,7 +1306,7 @@
       "type": "driver12",
       "variant": "driver12_dark",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1049,8 +1314,8 @@
       "type": "bullet",
       "variant": "bullet_fromscheme",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1059,7 +1324,7 @@
       "type": "driver12",
       "variant": "driver12_dark",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1067,8 +1332,8 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1077,7 +1342,7 @@
       "type": "driver12",
       "variant": "driver12_gold",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1085,8 +1350,8 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1095,7 +1360,7 @@
       "type": "driver12",
       "variant": "driver12_white",
       "pos": [
-       -0.03,
+       -0.04,
        0.32
       ]
      },
@@ -1103,8 +1368,8 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1113,7 +1378,7 @@
       "type": "driver12",
       "variant": "driver12_white",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1121,8 +1386,8 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1131,7 +1396,7 @@
       "type": "driver12",
       "variant": "driver12_white",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1139,8 +1404,8 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1149,7 +1414,7 @@
       "type": "driver12",
       "variant": "driver12_white",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1157,8 +1422,8 @@
       "type": "bullet",
       "variant": "bullet_dark",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1167,7 +1432,7 @@
       "type": "driver12",
       "variant": "driver12_gold",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1175,8 +1440,8 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1185,7 +1450,7 @@
       "type": "driver12",
       "variant": "driver12_gold",
       "pos": [
-       -0.03,
+       -0.11,
        0.32
       ]
      },
@@ -1193,8 +1458,98 @@
       "type": "bullet",
       "variant": "bullet_gold",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       -0.06,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.27,
+       0.47
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.27,
+       0.47
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.27,
+       0.47
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.27,
+       0.47
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.32
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1203,7 +1558,7 @@
       "type": "driver12",
       "variant": "driver12_dark",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1211,8 +1566,8 @@
       "type": "bullet",
       "variant": "bullet_fromscheme",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ],
@@ -1221,7 +1576,7 @@
       "type": "driver12",
       "variant": "driver12_dark",
       "pos": [
-       -0.03,
+       0.0,
        0.32
       ]
      },
@@ -1229,8 +1584,8 @@
       "type": "bullet",
       "variant": "bullet_fromscheme",
       "pos": [
-       0.29,
-       0.48
+       0.27,
+       0.47
       ]
      }
     ]
@@ -1240,7 +1595,7 @@
      "type": "driver12",
      "variant": "driver12_dark",
      "pos": [
-      -0.03,
+      0.0,
       0.32
      ]
     },
@@ -1248,8 +1603,8 @@
      "type": "bullet",
      "variant": "bullet_dark",
      "pos": [
-      0.29,
-      0.48
+      0.27,
+      0.47
      ]
     }
    ]
@@ -1274,6 +1629,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -1530,6 +1890,96 @@
       ]
      }
     ],
+    "blacktop": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.0,
+       0.22
+      ]
+     }
+    ],
     "comic_g": [
      {
       "type": "horn_md",
@@ -1606,6 +2056,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -1862,6 +2317,96 @@
       ]
      }
     ],
+    "blacktop": [
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       -0.24,
+       0.21
+      ]
+     },
+     {
+      "type": "driver10",
+      "variant": "driver10_gold",
+      "pos": [
+       0.24,
+       0.21
+      ]
+     }
+    ],
     "comic_g": [
      {
       "type": "driver10",
@@ -1938,6 +2483,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -2082,6 +2632,56 @@
       ]
      }
     ],
+    "blacktop": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_yellow",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_fromscheme",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_fromscheme",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_fromscheme",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "horn_lg",
+      "variant": "horn_lg_fromscheme",
+      "pos": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
     "comic_g": [
      {
       "type": "horn_lg",
@@ -2134,6 +2734,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -2608,6 +3213,176 @@
      {
       "type": "horn_tweet",
       "variant": "horn_tweet_yellow",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_fromscheme",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_yellow",
+      "pos": [
+       0.27,
+       0.12
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_dark",
+      "pos": [
+       -0.27,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_dark",
+      "pos": [
+       -0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_dark",
+      "pos": [
+       0.09,
+       0.12
+      ]
+     },
+     {
+      "type": "horn_tweet",
+      "variant": "horn_tweet_dark",
       "pos": [
        0.27,
        0.12
@@ -2738,6 +3513,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -2873,6 +3653,56 @@
      }
     ],
     "yard_m": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "driver12",
+      "variant": "driver12_gold",
+      "pos": [
+       0.0,
+       0.5
+      ]
+     }
+    ],
+    "top_k": [
      {
       "type": "driver12",
       "variant": "driver12_gold",
@@ -2914,6 +3744,433 @@
     }
    ]
   },
+  "hornpair": {
+   "w": 0.62,
+   "h": 0.32,
+   "d": 0.34,
+   "category": "top",
+   "schemes": [
+    "rasta",
+    "rasta_g",
+    "rasta_y",
+    "gold",
+    "amber",
+    "comic",
+    "black",
+    "wood",
+    "ice",
+    "mono",
+    "yard_r",
+    "yard_g",
+    "yard_k",
+    "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
+    "comic_g",
+    "comic_r"
+   ],
+   "driversByScheme": {
+    "rasta": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_red",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_red",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "rasta_g": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_green",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_green",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "rasta_y": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "gold": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "amber": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_gold",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_gold",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "comic": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "black": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "wood": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "ice": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "mono": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "yard_r": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_gold",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_gold",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "yard_g": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_gold",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_gold",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "yard_k": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_dark",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "yard_m": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_yellow",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "comic_g": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ],
+    "comic_r": [
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       -0.15,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_md",
+      "variant": "horn_md_fromscheme",
+      "pos": [
+       0.15,
+       0.16
+      ]
+     }
+    ]
+   },
+   "drivers": [
+    {
+     "type": "horn_md",
+     "variant": "horn_md_dark",
+     "pos": [
+      -0.15,
+      0.16
+     ]
+    },
+    {
+     "type": "horn_md",
+     "variant": "horn_md_dark",
+     "pos": [
+      0.15,
+      0.16
+     ]
+    }
+   ]
+  },
   "tweeter_c": {
    "w": 0.66,
    "h": 0.22,
@@ -2934,6 +4191,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -3296,6 +4558,136 @@
      {
       "type": "capsule",
       "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_gold",
+      "pos": [
+       0.2,
+       0.11
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       -0.2,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
+      "pos": [
+       0.0,
+       0.11
+      ]
+     },
+     {
+      "type": "capsule",
+      "variant": "capsule_fromscheme",
       "pos": [
        0.2,
        0.11
@@ -3402,6 +4794,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -3770,6 +5167,136 @@
       ]
      }
     ],
+    "blacktop": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_yellow",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       -0.33,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.0,
+       0.16
+      ]
+     },
+     {
+      "type": "horn_cell",
+      "variant": "horn_cell_fromscheme",
+      "pos": [
+       0.33,
+       0.16
+      ]
+     }
+    ],
     "comic_g": [
      {
       "type": "horn_cell",
@@ -3870,6 +5397,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -4014,6 +5546,56 @@
       ]
      }
     ],
+    "blacktop": [
+     {
+      "type": "horn_round",
+      "variant": "horn_round_yellow",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "horn_round",
+      "variant": "horn_round_gold",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "horn_round",
+      "variant": "horn_round_gold",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "horn_round",
+      "variant": "horn_round_yellow",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "horn_round",
+      "variant": "horn_round_dark",
+      "pos": [
+       0.0,
+       0.17
+      ]
+     }
+    ],
     "comic_g": [
      {
       "type": "horn_round",
@@ -4066,6 +5648,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -4322,6 +5909,96 @@
       ]
      }
     ],
+    "blacktop": [
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_gold",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       -0.115,
+       0.12
+      ]
+     },
+     {
+      "type": "bullet",
+      "variant": "bullet_fromscheme",
+      "pos": [
+       0.115,
+       0.12
+      ]
+     }
+    ],
     "comic_g": [
      {
       "type": "bullet",
@@ -4398,6 +6075,11 @@
     "yard_g",
     "yard_k",
     "yard_m",
+    "blacktop",
+    "top_r",
+    "top_g",
+    "top_rh",
+    "top_k",
     "comic_g",
     "comic_r"
    ],
@@ -4536,6 +6218,56 @@
      {
       "type": "horn_sm",
       "variant": "horn_sm_yellow",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "blacktop": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_yellow",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "top_r": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_fromscheme",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "top_g": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_fromscheme",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "top_rh": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_fromscheme",
+      "pos": [
+       0.0,
+       0.15
+      ]
+     }
+    ],
+    "top_k": [
+     {
+      "type": "horn_sm",
+      "variant": "horn_sm_fromscheme",
       "pos": [
        0.0,
        0.15
@@ -4687,6 +6419,46 @@
    "hornFrame": "yellow",
    "glow": null,
    "accent": "#2f7d3f"
+  },
+  "blacktop": {
+   "body": "black",
+   "layout": "black_c",
+   "cap": "gold",
+   "hornFrame": "yellow",
+   "glow": null,
+   "accent": "#e6b31e"
+  },
+  "top_r": {
+   "body": "red",
+   "layout": "plain",
+   "cap": "gold",
+   "hornFrame": "red",
+   "glow": null,
+   "accent": "#b3261e"
+  },
+  "top_g": {
+   "body": "green",
+   "layout": "plain",
+   "cap": "gold",
+   "hornFrame": "green",
+   "glow": null,
+   "accent": "#2f7d3f"
+  },
+  "top_rh": {
+   "body": "red",
+   "layout": "plain",
+   "cap": "gold",
+   "hornFrame": "yellow",
+   "glow": null,
+   "accent": "#b3261e"
+  },
+  "top_k": {
+   "body": "black",
+   "layout": "plain",
+   "cap": "gold",
+   "hornFrame": "dark",
+   "glow": null,
+   "accent": "#8f9299"
   },
   "comic_g": {
    "body": "gold",
@@ -5549,86 +7321,110 @@
     },
     {
      "z": 1.72,
-     "h": 0.58,
+     "h": 0.64,
      "items": [
       {
-       "kind": "mid12",
-       "x": -0.45,
-       "w": 0.84,
-       "h": 0.58,
+       "kind": "top12",
+       "x": -0.43,
+       "w": 0.8,
+       "h": 0.64,
        "d": 0.5,
-       "scheme": "yard_m"
+       "scheme": "blacktop"
       },
       {
-       "kind": "mid12",
-       "x": 0.45,
-       "w": 0.84,
-       "h": 0.58,
+       "kind": "top12",
+       "x": 0.43,
+       "w": 0.8,
+       "h": 0.64,
        "d": 0.5,
-       "scheme": "yard_m"
+       "scheme": "blacktop"
       }
      ]
     },
     {
-     "z": 2.3,
+     "z": 2.36,
      "h": 0.34,
      "items": [
       {
        "kind": "tweeter_r",
-       "x": 0.27,
+       "x": -0.5,
        "w": 0.44,
        "h": 0.34,
        "d": 0.3,
-       "scheme": "yard_g"
+       "scheme": "top_g"
       },
       {
        "kind": "bullet_cab",
-       "x": -0.27,
+       "x": 0.0,
        "w": 0.5,
        "h": 0.24,
        "d": 0.3,
-       "scheme": "black"
+       "scheme": "top_k"
+      },
+      {
+       "kind": "tweeter_r",
+       "x": 0.5,
+       "w": 0.44,
+       "h": 0.34,
+       "d": 0.3,
+       "scheme": "top_g"
       }
      ]
     },
     {
-     "z": 2.64,
+     "z": 2.7,
      "h": 0.34,
      "items": [
       {
        "kind": "tweeter_r",
-       "x": 0.27,
+       "x": -0.5,
        "w": 0.44,
        "h": 0.34,
        "d": 0.3,
-       "scheme": "yard_g"
+       "scheme": "top_g"
       },
       {
        "kind": "hornbanner",
-       "x": -0.27,
+       "x": 0.0,
        "w": 0.56,
        "h": 0.3,
        "d": 0.36,
-       "scheme": "comic_r"
+       "scheme": "top_rh"
+      },
+      {
+       "kind": "tweeter_r",
+       "x": 0.5,
+       "w": 0.44,
+       "h": 0.34,
+       "d": 0.3,
+       "scheme": "top_g"
       }
      ]
     },
     {
-     "z": 2.98,
-     "h": 0.24,
+     "z": 3.04,
+     "h": 0.32,
      "items": [
       {
-       "kind": "tweeter",
-       "x": 0,
-       "w": 0.78,
-       "h": 0.24,
-       "d": 0.28,
-       "scheme": "black"
+       "kind": "hornpair",
+       "x": -0.33,
+       "w": 0.62,
+       "h": 0.32,
+       "d": 0.34,
+       "scheme": "top_r"
+      },
+      {
+       "kind": "hornpair",
+       "x": 0.33,
+       "w": 0.62,
+       "h": 0.32,
+       "d": 0.34,
+       "scheme": "top_r"
       }
      ]
     }
    ],
-   "height": 3.22
+   "height": 3.36
   },
   "symmetric": {
    "levels": [
@@ -5924,8 +7720,28 @@
     "bytes": 125308
    },
    "sub18__yard_m": {
-    "tris": 1890,
-    "bytes": 125308
+    "tris": 1902,
+    "bytes": 126244
+   },
+   "sub18__blacktop": {
+    "tris": 1902,
+    "bytes": 126252
+   },
+   "sub18__top_r": {
+    "tris": 1842,
+    "bytes": 121560
+   },
+   "sub18__top_g": {
+    "tris": 1842,
+    "bytes": 121560
+   },
+   "sub18__top_rh": {
+    "tris": 1842,
+    "bytes": 121564
+   },
+   "sub18__top_k": {
+    "tris": 1842,
+    "bytes": 121560
    },
    "sub18__comic_g": {
     "tris": 1914,
@@ -5988,8 +7804,28 @@
     "bytes": 127568
    },
    "kick15__yard_m": {
-    "tris": 2008,
-    "bytes": 127568
+    "tris": 2020,
+    "bytes": 128504
+   },
+   "kick15__blacktop": {
+    "tris": 2020,
+    "bytes": 128512
+   },
+   "kick15__top_r": {
+    "tris": 1960,
+    "bytes": 123820
+   },
+   "kick15__top_g": {
+    "tris": 1960,
+    "bytes": 123820
+   },
+   "kick15__top_rh": {
+    "tris": 1960,
+    "bytes": 123824
+   },
+   "kick15__top_k": {
+    "tris": 1960,
+    "bytes": 123820
    },
    "kick15__comic_g": {
     "tris": 2032,
@@ -6052,8 +7888,28 @@
     "bytes": 151572
    },
    "scoop__yard_m": {
-    "tris": 2312,
-    "bytes": 151572
+    "tris": 2324,
+    "bytes": 152508
+   },
+   "scoop__blacktop": {
+    "tris": 2324,
+    "bytes": 152512
+   },
+   "scoop__top_r": {
+    "tris": 2264,
+    "bytes": 147828
+   },
+   "scoop__top_g": {
+    "tris": 2264,
+    "bytes": 147828
+   },
+   "scoop__top_rh": {
+    "tris": 2264,
+    "bytes": 147828
+   },
+   "scoop__top_k": {
+    "tris": 2264,
+    "bytes": 147828
    },
    "scoop__comic_g": {
     "tris": 2336,
@@ -6064,16 +7920,16 @@
     "bytes": 153448
    },
    "mid15__rasta": {
-    "tris": 1724,
-    "bytes": 126580
+    "tris": 1700,
+    "bytes": 124704
    },
    "mid15__rasta_g": {
-    "tris": 1724,
-    "bytes": 126588
+    "tris": 1700,
+    "bytes": 124712
    },
    "mid15__rasta_y": {
-    "tris": 1760,
-    "bytes": 129396
+    "tris": 1736,
+    "bytes": 127524
    },
    "mid15__gold": {
     "tris": 1772,
@@ -6116,8 +7972,28 @@
     "bytes": 123772
    },
    "mid15__yard_m": {
-    "tris": 1724,
-    "bytes": 126580
+    "tris": 1712,
+    "bytes": 125644
+   },
+   "mid15__blacktop": {
+    "tris": 1748,
+    "bytes": 128460
+   },
+   "mid15__top_r": {
+    "tris": 1640,
+    "bytes": 120024
+   },
+   "mid15__top_g": {
+    "tris": 1640,
+    "bytes": 120024
+   },
+   "mid15__top_rh": {
+    "tris": 1640,
+    "bytes": 120028
+   },
+   "mid15__top_k": {
+    "tris": 1640,
+    "bytes": 120024
    },
    "mid15__comic_g": {
     "tris": 1712,
@@ -6128,16 +8004,16 @@
     "bytes": 125648
    },
    "mid12__rasta": {
-    "tris": 1592,
-    "bytes": 114696
+    "tris": 1580,
+    "bytes": 113760
    },
    "mid12__rasta_g": {
-    "tris": 1592,
-    "bytes": 114700
+    "tris": 1580,
+    "bytes": 113764
    },
    "mid12__rasta_y": {
-    "tris": 1628,
-    "bytes": 117508
+    "tris": 1616,
+    "bytes": 116572
    },
    "mid12__gold": {
     "tris": 1568,
@@ -6148,8 +8024,8 @@
     "bytes": 114696
    },
    "mid12__comic": {
-    "tris": 1604,
-    "bytes": 115632
+    "tris": 1616,
+    "bytes": 116568
    },
    "mid12__black": {
     "tris": 1628,
@@ -6180,8 +8056,28 @@
     "bytes": 112824
    },
    "mid12__yard_m": {
-    "tris": 1568,
-    "bytes": 112824
+    "tris": 1592,
+    "bytes": 114696
+   },
+   "mid12__blacktop": {
+    "tris": 1640,
+    "bytes": 118444
+   },
+   "mid12__top_r": {
+    "tris": 1520,
+    "bytes": 109080
+   },
+   "mid12__top_g": {
+    "tris": 1520,
+    "bytes": 109080
+   },
+   "mid12__top_rh": {
+    "tris": 1520,
+    "bytes": 109080
+   },
+   "mid12__top_k": {
+    "tris": 1520,
+    "bytes": 109080
    },
    "mid12__comic_g": {
     "tris": 1604,
@@ -6232,28 +8128,48 @@
     "bytes": 74296
    },
    "top12__yard_r": {
-    "tris": 1136,
-    "bytes": 84596
+    "tris": 1124,
+    "bytes": 83660
    },
    "top12__yard_g": {
-    "tris": 1136,
-    "bytes": 84596
+    "tris": 1124,
+    "bytes": 83660
    },
    "top12__yard_k": {
-    "tris": 1052,
-    "bytes": 78044
+    "tris": 1040,
+    "bytes": 77108
    },
    "top12__yard_m": {
-    "tris": 1052,
-    "bytes": 78044
+    "tris": 1088,
+    "bytes": 80852
+   },
+   "top12__blacktop": {
+    "tris": 1088,
+    "bytes": 80856
+   },
+   "top12__top_r": {
+    "tris": 1004,
+    "bytes": 74300
+   },
+   "top12__top_g": {
+    "tris": 1004,
+    "bytes": 74300
+   },
+   "top12__top_rh": {
+    "tris": 1004,
+    "bytes": 74300
+   },
+   "top12__top_k": {
+    "tris": 1004,
+    "bytes": 74300
    },
    "top12__comic_g": {
-    "tris": 1052,
-    "bytes": 78048
+    "tris": 1088,
+    "bytes": 80856
    },
    "top12__comic_r": {
-    "tris": 1052,
-    "bytes": 78048
+    "tris": 1088,
+    "bytes": 80856
    },
    "line__rasta": {
     "tris": 1372,
@@ -6310,6 +8226,26 @@
    "line__yard_m": {
     "tris": 1384,
     "bytes": 103940
+   },
+   "line__blacktop": {
+    "tris": 1408,
+    "bytes": 105816
+   },
+   "line__top_r": {
+    "tris": 1300,
+    "bytes": 97388
+   },
+   "line__top_g": {
+    "tris": 1300,
+    "bytes": 97388
+   },
+   "line__top_rh": {
+    "tris": 1300,
+    "bytes": 97388
+   },
+   "line__top_k": {
+    "tris": 1300,
+    "bytes": 97388
    },
    "line__comic_g": {
     "tris": 1384,
@@ -6375,6 +8311,26 @@
     "tris": 924,
     "bytes": 68080
    },
+   "horncab__blacktop": {
+    "tris": 948,
+    "bytes": 69956
+   },
+   "horncab__top_r": {
+    "tris": 840,
+    "bytes": 61528
+   },
+   "horncab__top_g": {
+    "tris": 840,
+    "bytes": 61528
+   },
+   "horncab__top_rh": {
+    "tris": 840,
+    "bytes": 61528
+   },
+   "horncab__top_k": {
+    "tris": 840,
+    "bytes": 61528
+   },
    "horncab__comic_g": {
     "tris": 912,
     "bytes": 67148
@@ -6439,6 +8395,26 @@
     "tris": 228,
     "bytes": 18952
    },
+   "tweeter__blacktop": {
+    "tris": 228,
+    "bytes": 18956
+   },
+   "tweeter__top_r": {
+    "tris": 156,
+    "bytes": 13332
+   },
+   "tweeter__top_g": {
+    "tris": 156,
+    "bytes": 13332
+   },
+   "tweeter__top_rh": {
+    "tris": 156,
+    "bytes": 13332
+   },
+   "tweeter__top_k": {
+    "tris": 156,
+    "bytes": 13332
+   },
    "tweeter__comic_g": {
     "tris": 264,
     "bytes": 21760
@@ -6460,12 +8436,12 @@
     "bytes": 80884
    },
    "mid_narrow__gold": {
-    "tris": 1040,
-    "bytes": 77132
+    "tris": 1064,
+    "bytes": 79004
    },
    "mid_narrow__amber": {
-    "tris": 1064,
-    "bytes": 79008
+    "tris": 1088,
+    "bytes": 80880
    },
    "mid_narrow__comic": {
     "tris": 1076,
@@ -6503,6 +8479,26 @@
     "tris": 1112,
     "bytes": 82752
    },
+   "mid_narrow__blacktop": {
+    "tris": 1136,
+    "bytes": 84628
+   },
+   "mid_narrow__top_r": {
+    "tris": 1028,
+    "bytes": 76200
+   },
+   "mid_narrow__top_g": {
+    "tris": 1028,
+    "bytes": 76200
+   },
+   "mid_narrow__top_rh": {
+    "tris": 1028,
+    "bytes": 76200
+   },
+   "mid_narrow__top_k": {
+    "tris": 1028,
+    "bytes": 76200
+   },
    "mid_narrow__comic_g": {
     "tris": 1100,
     "bytes": 81820
@@ -6510,6 +8506,90 @@
    "mid_narrow__comic_r": {
     "tris": 1100,
     "bytes": 81820
+   },
+   "hornpair__rasta": {
+    "tris": 204,
+    "bytes": 17076
+   },
+   "hornpair__rasta_g": {
+    "tris": 204,
+    "bytes": 17080
+   },
+   "hornpair__rasta_y": {
+    "tris": 204,
+    "bytes": 17080
+   },
+   "hornpair__gold": {
+    "tris": 204,
+    "bytes": 17072
+   },
+   "hornpair__amber": {
+    "tris": 252,
+    "bytes": 20820
+   },
+   "hornpair__comic": {
+    "tris": 192,
+    "bytes": 16140
+   },
+   "hornpair__black": {
+    "tris": 204,
+    "bytes": 18828
+   },
+   "hornpair__wood": {
+    "tris": 132,
+    "bytes": 11456
+   },
+   "hornpair__ice": {
+    "tris": 240,
+    "bytes": 21632
+   },
+   "hornpair__mono": {
+    "tris": 132,
+    "bytes": 11456
+   },
+   "hornpair__yard_r": {
+    "tris": 156,
+    "bytes": 13332
+   },
+   "hornpair__yard_g": {
+    "tris": 156,
+    "bytes": 13332
+   },
+   "hornpair__yard_k": {
+    "tris": 156,
+    "bytes": 13332
+   },
+   "hornpair__yard_m": {
+    "tris": 240,
+    "bytes": 19888
+   },
+   "hornpair__blacktop": {
+    "tris": 240,
+    "bytes": 19892
+   },
+   "hornpair__top_r": {
+    "tris": 132,
+    "bytes": 11456
+   },
+   "hornpair__top_g": {
+    "tris": 132,
+    "bytes": 11456
+   },
+   "hornpair__top_rh": {
+    "tris": 132,
+    "bytes": 11460
+   },
+   "hornpair__top_k": {
+    "tris": 132,
+    "bytes": 11456
+   },
+   "hornpair__comic_g": {
+    "tris": 216,
+    "bytes": 18016
+   },
+   "hornpair__comic_r": {
+    "tris": 216,
+    "bytes": 18016
    },
    "tweeter_c__rasta": {
     "tris": 900,
@@ -6564,8 +8644,28 @@
     "bytes": 72316
    },
    "tweeter_c__yard_m": {
-    "tris": 948,
-    "bytes": 75124
+    "tris": 984,
+    "bytes": 77932
+   },
+   "tweeter_c__blacktop": {
+    "tris": 972,
+    "bytes": 77000
+   },
+   "tweeter_c__top_r": {
+    "tris": 816,
+    "bytes": 64824
+   },
+   "tweeter_c__top_g": {
+    "tris": 816,
+    "bytes": 64824
+   },
+   "tweeter_c__top_rh": {
+    "tris": 816,
+    "bytes": 64828
+   },
+   "tweeter_c__top_k": {
+    "tris": 816,
+    "bytes": 64824
    },
    "tweeter_c__comic_g": {
     "tris": 936,
@@ -6628,8 +8728,28 @@
     "bytes": 57788
    },
    "hornrow__yard_m": {
-    "tris": 840,
-    "bytes": 61532
+    "tris": 864,
+    "bytes": 63404
+   },
+   "hornrow__blacktop": {
+    "tris": 864,
+    "bytes": 63408
+   },
+   "hornrow__top_r": {
+    "tris": 720,
+    "bytes": 52168
+   },
+   "hornrow__top_g": {
+    "tris": 720,
+    "bytes": 52168
+   },
+   "hornrow__top_rh": {
+    "tris": 720,
+    "bytes": 52172
+   },
+   "hornrow__top_k": {
+    "tris": 720,
+    "bytes": 52168
    },
    "hornrow__comic_g": {
     "tris": 744,
@@ -6695,6 +8815,26 @@
     "tris": 440,
     "bytes": 35496
    },
+   "tweeter_r__blacktop": {
+    "tris": 464,
+    "bytes": 37372
+   },
+   "tweeter_r__top_r": {
+    "tris": 344,
+    "bytes": 28000
+   },
+   "tweeter_r__top_g": {
+    "tris": 344,
+    "bytes": 28000
+   },
+   "tweeter_r__top_rh": {
+    "tris": 344,
+    "bytes": 28004
+   },
+   "tweeter_r__top_k": {
+    "tris": 344,
+    "bytes": 28000
+   },
    "tweeter_r__comic_g": {
     "tris": 416,
     "bytes": 33620
@@ -6756,8 +8896,28 @@
     "bytes": 50136
    },
    "bullet_cab__yard_m": {
+    "tris": 700,
+    "bytes": 55752
+   },
+   "bullet_cab__blacktop": {
     "tris": 688,
-    "bytes": 54816
+    "bytes": 54820
+   },
+   "bullet_cab__top_r": {
+    "tris": 580,
+    "bytes": 46392
+   },
+   "bullet_cab__top_g": {
+    "tris": 580,
+    "bytes": 46392
+   },
+   "bullet_cab__top_rh": {
+    "tris": 580,
+    "bytes": 46392
+   },
+   "bullet_cab__top_k": {
+    "tris": 580,
+    "bytes": 46392
    },
    "bullet_cab__comic_g": {
     "tris": 664,
@@ -6823,6 +8983,26 @@
     "tris": 204,
     "bytes": 17084
    },
+   "hornbanner__blacktop": {
+    "tris": 228,
+    "bytes": 18960
+   },
+   "hornbanner__top_r": {
+    "tris": 120,
+    "bytes": 10528
+   },
+   "hornbanner__top_g": {
+    "tris": 120,
+    "bytes": 10528
+   },
+   "hornbanner__top_rh": {
+    "tris": 120,
+    "bytes": 10528
+   },
+   "hornbanner__top_k": {
+    "tris": 120,
+    "bytes": 10528
+   },
    "hornbanner__comic_g": {
     "tris": 192,
     "bytes": 16148
@@ -6839,7 +9019,7 @@
    },
    "driver18_white": {
     "tris": 1316,
-    "bytes": 42924
+    "bytes": 42920
    },
    "driver18_dark": {
     "tris": 1316,
@@ -6851,19 +9031,19 @@
    },
    "driver15_gold": {
     "tris": 1184,
-    "bytes": 39456
+    "bytes": 39464
    },
    "driver15_white": {
     "tris": 1184,
-    "bytes": 39460
+    "bytes": 39468
    },
    "driver15_dark": {
     "tris": 1184,
-    "bytes": 39456
+    "bytes": 39464
    },
    "driver15_fromscheme": {
     "tris": 1184,
-    "bytes": 39492
+    "bytes": 39500
    },
    "driver12_gold": {
     "tris": 1052,
@@ -6871,7 +9051,7 @@
    },
    "driver12_white": {
     "tris": 1052,
-    "bytes": 36012
+    "bytes": 36008
    },
    "driver12_dark": {
     "tris": 1052,
@@ -6883,7 +9063,7 @@
    },
    "driver10_gold": {
     "tris": 920,
-    "bytes": 32544
+    "bytes": 32548
    },
    "driver10_white": {
     "tris": 920,
@@ -6891,11 +9071,11 @@
    },
    "driver10_dark": {
     "tris": 920,
-    "bytes": 32544
+    "bytes": 32548
    },
    "driver10_fromscheme": {
     "tris": 920,
-    "bytes": 32580
+    "bytes": 32584
    },
    "bullet_gold": {
     "tris": 260,
@@ -6935,27 +9115,27 @@
    },
    "horn_md_red": {
     "tris": 204,
-    "bytes": 14236
+    "bytes": 14228
    },
    "horn_md_green": {
     "tris": 204,
-    "bytes": 14244
+    "bytes": 14236
    },
    "horn_md_yellow": {
     "tris": 204,
-    "bytes": 14248
+    "bytes": 14240
    },
    "horn_md_dark": {
     "tris": 204,
-    "bytes": 14240
+    "bytes": 14232
    },
    "horn_md_gold": {
     "tris": 204,
-    "bytes": 14240
+    "bytes": 14232
    },
    "horn_md_fromscheme": {
     "tris": 204,
-    "bytes": 14264
+    "bytes": 14256
    },
    "horn_lg_red": {
     "tris": 204,

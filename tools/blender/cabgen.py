@@ -35,6 +35,7 @@ C = {
     'red':        hexcol('#b3261e'),
     'red_dk':     hexcol('#7d1a14'),
     'yellow':     hexcol('#f0c020'),
+    'golden':     hexcol('#e6b31e'),
     'yellow_dk':  hexcol('#a8831a'),
     'green':      hexcol('#2f7d3f'),
     'green_dk':   hexcol('#1d4f2a'),
@@ -105,6 +106,17 @@ SCHEMES = {
     'yard_k':  dict(body='black',  layout='amber_k',    cap='gold',  horn_frame='dark',   horn_inner='dark',   trim='metal_dk', glow=None, accent='#e0a81e'),
     'yard_m':  dict(body='green',  layout='yard_m',     cap='gold',  horn_frame='yellow', horn_inner='green',  trim='metal', glow=None,    accent='#2f7d3f',
                     controls_right=True, horn_band=True),
+    'blacktop': dict(body='black', layout='black_c',    cap='gold',  horn_frame='yellow', horn_inner='amber',  trim='metal', glow=None,    accent='#e6b31e',
+                     controls_right=True),
+    'top_r':   dict(body='red',    layout='plain',      cap='gold',  horn_frame='red',    horn_inner='green',  trim='metal', glow=None,    accent='#b3261e',
+                    drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'gold'}),
+    'top_g':   dict(body='green',  layout='plain',      cap='gold',  horn_frame='green',  horn_inner='amber',  trim='metal', glow=None,    accent='#2f7d3f',
+                    drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'roundhorn': 'gold'}),
+    'top_rh':  dict(body='red',    layout='plain',      cap='gold',  horn_frame='yellow', horn_inner='gold',   trim='metal', glow=None,    accent='#b3261e',
+                    drv_variant={'horn': 'fromscheme'}),
+    'top_k':   dict(body='black',  layout='plain',      cap='gold',  horn_frame='dark',   horn_inner='cone_lt', trim='metal', glow=None,   accent='#8f9299',
+                    drv_variant={'bullet': 'fromscheme', 'horn': 'fromscheme'},
+                    bullet_plate='frame_grey', bullet='chassis'),
     'comic_g': dict(body='gold',   layout='comic_g',    cap='dark',  horn_frame='green',  horn_inner='horn_dk', trim='metal_dk', glow=None, accent='#f0c020',
                     drv_variant={'horn': 'fromscheme', 'tweet': 'fromscheme', 'bullet': 'fromscheme'},
                     bullet_plate='frame_grey', bullet='chassis', horn_band=True),
@@ -218,16 +230,37 @@ def baffle_blocks(layout, w, h, scheme=None):
         out.append((-w / 2 + b + GAP / 2, w / 2 - b - GAP / 2, GAP / 2 + t + GAP / 2, h - t - GAP / 2, 'amber_dk'))
         return out, 0.0
 
+    # --- plain face (top cabs: face = body colour, drivers only)
+    if layout == 'plain':
+        out.append((-w / 2 + GAP / 2, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, body_c))
+        return out, 0.0
+
+    # --- ref A top cabs: black face, yellow top band, thin red line, rasta
+    #     vertical stripes + dark control column on the right
+    if layout == 'black_c':
+        cw = 0.17
+        out.append((-w / 2 + GAP / 2, w / 2 - cw - GAP / 2, GAP / 2, h - GAP / 2, 'black2'))
+        out.append((-w / 2 + GAP / 2, w / 2 - cw - GAP / 2, h - 0.055, h - GAP / 2, 'yellow'))
+        out.append((w / 2 - cw, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, 'panel_lt'))
+        out.append((w / 2 - cw - 0.058, w / 2 - cw - 0.040, GAP / 2, h - GAP / 2, 'green'))
+        out.append((w / 2 - cw - 0.040, w / 2 - cw - 0.022, GAP / 2, h - GAP / 2, 'yellow'))
+        out.append((w / 2 - cw - 0.022, w / 2 - cw - 0.004, GAP / 2, h - GAP / 2, 'red'))
+        return out, -0.06
+
     # --- ref A mid: green main panel, yellow top band, black control column right
     if layout == 'yard_m':
-        cw = 0.19
-        out.append((-w / 2 + GAP / 2, w / 2 - cw - GAP / 2, GAP / 2, h - GAP / 2, 'green'))
-        out.append((-w / 2 + GAP / 2, w / 2 - cw - GAP / 2, h - 0.06, h - GAP / 2, 'yellow'))
-        out.append((w / 2 - cw, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, 'black2'))
-        # thin red/yellow vertical stripe just left of the control column
-        out.append((w / 2 - cw - 0.030, w / 2 - cw - 0.012, GAP / 2, h - GAP / 2, 'yellow'))
-        out.append((w / 2 - cw - 0.012, w / 2 - cw + 0.006, GAP / 2, h - GAP / 2, 'red'))
-        return out, -0.06
+        cw = 0.17
+        eg = 0.06
+        mx1 = w / 2 - cw - eg
+        out.append((-w / 2 + GAP / 2, mx1 - GAP / 2, GAP / 2, h - GAP / 2, 'green'))
+        out.append((-w / 2 + GAP / 2, mx1 - GAP / 2, h - 0.06, h - GAP / 2, 'yellow'))
+        # yellow/red vertical stripes between main field and control column
+        out.append((mx1, mx1 + 0.030, GAP / 2, h - GAP / 2, 'yellow'))
+        out.append((mx1 + 0.030, mx1 + 0.048, GAP / 2, h - GAP / 2, 'red'))
+        out.append((w / 2 - cw - eg, w / 2 - cw, GAP / 2, h - GAP / 2, 'black2'))
+        # yellow outer edge band on the right of the control column
+        out.append((w / 2 - eg, w / 2 - GAP / 2, GAP / 2, h - GAP / 2, 'yellow'))
+        return out, -0.11
 
     # --- ref B halo mids: yellow panel with a coloured frame + dark base w/ ports
     if layout in ('comic_g', 'comic_r'):
@@ -252,8 +285,8 @@ def baffle_blocks(layout, w, h, scheme=None):
         return out, 0.0
     # --- A-sub style: red column | green strip | yellow main, green top/bottom
     if layout in ('rasta_a', 'rasta_b', 'rasta_c'):
-        if layout == 'rasta_a':   # A reference: red left, green strip, yellow main
-            left, strip, main, top, bot = 'red', 'green', 'yellow', 'green', 'green'
+        if layout == 'rasta_a':   # A reference: red left, green strip, golden main
+            left, strip, main, top, bot = 'red', 'green', 'golden', 'green', 'green'
         elif layout == 'rasta_b':  # green main, yellow strip, red left
             left, strip, main, top, bot = 'red', 'yellow', 'green', 'yellow', 'red'
         else:                      # yellow main, green strip, red left (yellow-dominant)
@@ -541,13 +574,13 @@ def port_scoop(S, x, z, s, depth=0.30, face_y=-0.008, frame=None, inner=None):
 # ---------------------------------------------------------------------------
 # Round woofers: r = cone radius (m).  cap variants gold/white/dark exported.
 DRIVERS = {
-    'driver18': dict(kind='round', r=0.225, depth=0.11, ears=0.22, segs=18),
-    'driver15': dict(kind='round', r=0.185, depth=0.095, ears=0.22, segs=16),
-    'driver12': dict(kind='round', r=0.150, depth=0.080, ears=0.22, segs=14),
-    'driver10': dict(kind='round', r=0.120, depth=0.065, ears=0.22, segs=12),
+    'driver18': dict(kind='round', r=0.245, depth=0.115, ears=0.20, segs=18),
+    'driver15': dict(kind='round', r=0.205, depth=0.10, ears=0.20, segs=16),
+    'driver12': dict(kind='round', r=0.165, depth=0.085, ears=0.20, segs=14),
+    'driver10': dict(kind='round', r=0.130, depth=0.070, ears=0.20, segs=12),
     'bullet':   dict(kind='bullet', r=0.045, depth=0.04, segs=10),
     'horn_sm':  dict(kind='horn', w=0.44, h=0.15, depth=0.18, throat=0.32, segs=0, lip=0.026),
-    'horn_md':  dict(kind='horn', w=0.40, h=0.155, depth=0.22, throat=0.30, segs=0, lip=0.026),
+    'horn_md':  dict(kind='horn', w=0.26, h=0.235, depth=0.20, throat=0.30, segs=0, lip=0.026),
     'horn_lg':  dict(kind='horn', w=0.70, h=0.30, depth=0.30, throat=0.30, segs=0, lip=0.030),
     'horn_tweet': dict(kind='horn', w=0.15, h=0.15, depth=0.13, throat=0.26, segs=0, lip=0.022, tweet=True),
     'horn_round': dict(kind='roundhorn', r=0.115, depth=0.14, segs=14),
@@ -811,13 +844,13 @@ KINDS = {
     ),
     'mid15': dict(
         w=0.90, h=0.78, d=0.56, category='mid',
-        drivers=[('driver15', -0.04, 0.40), ('bullet', 0.30, 0.63)],
+        drivers=[('driver15', 'main', 0.40), ('bullet', 0.29, 0.63)],
         corners=True, side_handles=True, knobs=True, switches=True,
         stripes=True,
     ),
     'mid12': dict(
         w=0.84, h=0.58, d=0.50, category='mid',
-        drivers=[('driver12', -0.03, 0.32), ('bullet', 0.29, 0.48)],
+        drivers=[('driver12', 'main', 0.32), ('bullet', 0.27, 0.47)],
         corners=True, side_handles=True, knobs=True, stripes=True,
     ),
     'top12': dict(
@@ -847,6 +880,12 @@ KINDS = {
         drivers=[('driver12', 0.0, 0.50)],
         braced_ports=dict(x=0.0, z=0.20, w=0.40, h=0.26),
         corners=True, side_handles=False,
+    ),
+    # ref A top: twin square horns in one cab (red frame, green throats)
+    'hornpair': dict(
+        w=0.62, h=0.32, d=0.34, category='top',
+        drivers=[('horn_md', -0.15, 0.16), ('horn_md', 0.15, 0.16)],
+        corners=False, stripes=False,
     ),
     # ref B: 3 chrome capsule tweeters in a row
     'tweeter_c': dict(
@@ -908,13 +947,16 @@ STACKS = {
     'scoop': [
         ('scoop', 0), ('mid15', 0), ('top12', 0), ('tweeter', 0),
     ],
-    # Reference A tower (rasta painterly): sub → mid → twin dark mids → top cluster
+    # Reference A tower (painterly): rasta sub → green mid → 2 black top cabs →
+    # green round-horn + black bullet cab row → red banner + round horns →
+    # 4 red twin-horn boxes on top
     'yard': [
-        ('sub18', 0), ('mid15', 0),
-        [('mid12', -0.45), ('mid12', 0.45)],
-        [('tweeter_r', 0.27), ('bullet_cab', -0.27)],
-        [('tweeter_r', 0.27), ('hornbanner', -0.27)],
-        ('tweeter', 0),
+        ('sub18', 0),
+        ('mid15', 0),
+        [('top12', -0.43), ('top12', 0.43)],
+        [('tweeter_r', -0.50), ('bullet_cab', 0.0), ('tweeter_r', 0.50)],
+        [('tweeter_r', -0.50), ('hornbanner', 0.0), ('tweeter_r', 0.50)],
+        [('hornpair', -0.33), ('hornpair', 0.33)],
     ],
     # Reference C symmetric twin-sub stack (front view): twin dark subs → 4 narrow
     # mids → horn row → tweeter rows → top tweeter 4-pack
@@ -943,8 +985,8 @@ STACK_SCHEMES = {
                  tweeter_c='comic_g', tweeter='comic_g'),
     'symmetric': dict(scoop='yard_k', mid_narrow='yard_m', hornrow='comic_g',
                       tweeter='comic_r'),
-    'yard': dict(sub18='rasta', mid15='yard_m', mid12='yard_m', tweeter_r='yard_g',
-                 bullet_cab='black', hornbanner='comic_r', tweeter='black'),
+    'yard': dict(sub18='rasta', mid15='yard_m', top12='blacktop', tweeter_r='top_g',
+                 bullet_cab='top_k', hornbanner='top_rh', hornpair='top_r'),
     'soundsystem': dict(sub18='rasta', kick15='gold', mid15='yard_m', top12='black',
                         horncab='black', tweeter='black'),
     'scoop': dict(scoop='yard_k', mid15='yard_m', top12='black', tweeter='black'),

@@ -39,9 +39,10 @@ def stack_layout(stack_id):
 
 DEFAULT_SCHEMES = {
     'sub18': 'rasta', 'scoop': 'yard_k', 'kick15': 'gold', 'mid15': 'yard_m',
-    'mid12': 'yard_m', 'mid_narrow': 'rasta', 'top12': 'black', 'horncab': 'black',
-    'tweeter': 'black', 'tweeter_r': 'black', 'bullet_cab': 'black', 'hornbanner': 'black',
-    'line': 'black', 'tweeter_c': 'comic_g', 'hornrow': 'comic_g',
+    'mid12': 'yard_m', 'mid_narrow': 'rasta', 'top12': 'blacktop', 'horncab': 'black',
+    'tweeter': 'black', 'tweeter_r': 'top_g', 'bullet_cab': 'top_k',
+    'hornbanner': 'top_rh', 'line': 'black', 'tweeter_c': 'comic_g',
+    'hornrow': 'comic_g', 'hornpair': 'top_r',
 }
 
 

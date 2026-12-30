@@ -301,7 +301,7 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
     mid_narrow: '12″ Mid (schmal)', top12: 'Top (Horn+10″)', line: 'Line-Array',
     horncab: 'Horn (groß)', hornrow: 'Horn-Reihe (3×)', tweeter: 'Tweeter 4-Pack',
     tweeter_c: 'Capsule 3er', tweeter_r: 'Rundhorn', bullet_cab: 'Bullet-Paar',
-    hornbanner: 'Banner-Horn',
+    hornbanner: 'Banner-Horn', hornpair: 'Doppel-Horn',
   };
   const TOWER_SCHEME_LABELS = {
     rasta: 'Rasta', rasta_g: 'Rasta Grün', rasta_y: 'Rasta Dunkel', gold: 'Gold/Bernstein',
@@ -323,7 +323,7 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
       o.textContent = TOWER_KIND_LABELS[k] || k;
       towerKind.appendChild(o);
     }
-    const schemes = ['rasta', 'rasta_g', 'rasta_y', 'gold', 'amber', 'comic', 'comic_g', 'comic_r', 'black', 'wood', 'ice', 'mono', 'yard_r', 'yard_g', 'yard_k', 'yard_m'];
+    const schemes = ['rasta', 'rasta_g', 'rasta_y', 'gold', 'amber', 'comic', 'comic_g', 'comic_r', 'black', 'wood', 'ice', 'mono', 'yard_r', 'yard_g', 'yard_k', 'yard_m', 'blacktop', 'top_r', 'top_g', 'top_k', 'top_rh'];
     for (const sc of schemes) {
       const o = document.createElement('option');
       o.value = sc;

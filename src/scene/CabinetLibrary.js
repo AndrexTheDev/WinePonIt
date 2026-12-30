@@ -123,15 +123,16 @@ export class CabinetLibrary {
   defaultScheme(kind, shift = 0) {
     const base = {
       sub18: 'rasta', scoop: 'yard_k', kick15: 'gold', mid15: 'yard_m', mid12: 'yard_m',
-      mid_narrow: 'rasta', top12: 'black', horncab: 'black', line: 'black',
-      tweeter: 'black', tweeter_r: 'black', bullet_cab: 'black', hornbanner: 'black',
-      tweeter_c: 'comic_g', hornrow: 'comic_g',
+      mid_narrow: 'rasta', top12: 'blacktop', horncab: 'black', line: 'black',
+      tweeter: 'black', tweeter_r: 'top_g', bullet_cab: 'top_k', hornbanner: 'top_rh',
+      tweeter_c: 'comic_g', hornrow: 'comic_g', hornpair: 'top_r',
     }[kind] || 'black';
     if (!shift) return base;
     const alt = {
       rasta: 'rasta_g', rasta_g: 'rasta', yard_r: 'yard_g', yard_g: 'yard_r',
       yard_m: 'rasta', yard_k: 'rasta', amber: 'amber', gold: 'amber',
       comic_g: 'comic_r', comic_r: 'comic_g', black: 'black', 'black2': 'black',
+      top_r: 'top_g', top_g: 'top_r', blacktop: 'blacktop', top_k: 'top_k', top_rh: 'top_rh',
     };
     return alt[base] || base;
   }
@@ -265,9 +266,9 @@ export class CabinetLibrary {
 export function defaultScheme(kind, levelIndex) {
   const base = {
     sub18: 'rasta', scoop: 'yard_k', kick15: 'gold', mid15: 'yard_m', mid12: 'yard_m',
-    mid_narrow: 'rasta', top12: 'black', horncab: 'black', line: 'black',
-    tweeter: 'black', tweeter_r: 'black', bullet_cab: 'black', hornbanner: 'black',
-    tweeter_c: 'comic_g', hornrow: 'comic_g',
+    mid_narrow: 'rasta', top12: 'blacktop', horncab: 'black', line: 'black',
+    tweeter: 'black', tweeter_r: 'top_g', bullet_cab: 'top_k', hornbanner: 'top_rh',
+    tweeter_c: 'comic_g', hornrow: 'comic_g', hornpair: 'top_r',
   }[kind] || 'black';
   return base;
 }
