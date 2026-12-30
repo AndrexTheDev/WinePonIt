@@ -412,7 +412,35 @@ export class Stage {
     riser.position.set(0, 0.25, -6.3);
     riser.receiveShadow = true;
     this.group.add(riser);
-    this._disposables.push(bezelMat, bezelGeo, railGeo, riserGeo, riserMat);
+    // glowing LED strip along the riser's front edge (bass-pulsed)
+    const riserLedGeo = new THREE.BoxGeometry(25.6, 0.035, 0.04);
+    const riserLedMat = new THREE.MeshBasicMaterial({ color: '#7a6cff', toneMapped: false });
+    const riserLed = new THREE.Mesh(riserLedGeo, riserLedMat);
+    riserLed.position.set(0, 0.44, -3.72);
+    this.group.add(riserLed);
+    this.riserLedMat = riserLedMat;
+    this._disposables.push(bezelMat, bezelGeo, railGeo, riserGeo, riserMat, riserLedGeo, riserLedMat);
+
+    // back-wall ribs: vertical acoustic fins either side of the LED wall
+    const ribGeo = new THREE.BoxGeometry(0.12, 15.5, 0.18);
+    const ribMat = new THREE.MeshStandardMaterial({ color: '#12131b', roughness: 0.9, metalness: 0.05 });
+    const ribXs = [];
+    for (let x = -19.2; x <= 19.2; x += 1.6) {
+      if (Math.abs(x) < 12.6) continue; // behind the LED wall it's hidden anyway
+      ribXs.push(x);
+    }
+    const ribIM = new THREE.InstancedMesh(ribGeo, ribMat, ribXs.length);
+    const rd = new THREE.Object3D();
+    ribXs.forEach((x, i) => {
+      rd.position.set(x, 8.2, -11.38);
+      rd.rotation.set(0, 0, 0);
+      rd.updateMatrix();
+      ribIM.setMatrixAt(i, rd.matrix);
+    });
+    ribIM.instanceMatrix.needsUpdate = true;
+    ribIM.frustumCulled = false;
+    this.group.add(ribIM);
+    this._disposables.push(ribGeo, ribMat);
 
     // ---- lattice truss (real triangular box truss, instanced chords + diagonals) ----
     const trussMat = new THREE.MeshStandardMaterial({
@@ -420,6 +448,41 @@ export class Stage {
     });
     this.trussMat = trussMat;
     this._buildTruss(trussMat);
+
+    // chain hoists: thin chains from the truss beams up into the rigging grid
+    // (with small motor blocks on the truss) — sells the "flown" look of the rig
+    const chainMat = new THREE.MeshStandardMaterial({ color: '#2b2d36', roughness: 0.45, metalness: 0.9, envMapIntensity: 0.6 });
+    const chainGeo = new THREE.CylinderGeometry(0.012, 0.012, 1, 5);
+    const motorGeo = new THREE.BoxGeometry(0.34, 0.28, 0.34);
+    const chainPts = [];
+    const motorPts = [];
+    for (const z of [-2.4, 4.6]) {
+      for (const x of [-8.8, -4.4, 0, 4.4, 8.8]) {
+        chainPts.push({ x, z });
+        motorPts.push({ x, z });
+      }
+    }
+    const chainIM = new THREE.InstancedMesh(chainGeo, chainMat, chainPts.length);
+    const motorIM = new THREE.InstancedMesh(motorGeo, chainMat, motorPts.length);
+    const cd = new THREE.Object3D();
+    chainPts.forEach((p, i) => {
+      const len = 6.4;
+      cd.position.set(p.x, 7.82 + len / 2, p.z);
+      cd.scale.set(1, len, 1);
+      cd.rotation.set(0, 0, 0);
+      cd.updateMatrix();
+      chainIM.setMatrixAt(i, cd.matrix);
+      cd.position.set(p.x, 7.98, p.z);
+      cd.scale.set(1, 1, 1);
+      cd.updateMatrix();
+      motorIM.setMatrixAt(i, cd.matrix);
+    });
+    chainIM.instanceMatrix.needsUpdate = true;
+    motorIM.instanceMatrix.needsUpdate = true;
+    chainIM.frustumCulled = false;
+    motorIM.frustumCulled = false;
+    this.group.add(chainIM, motorIM);
+    this._disposables.push(chainGeo, motorGeo, chainMat);
 
     // light rig: the moving heads / lasers / strobes now live in LightRig;
     // keep an empty lamps array for the low-end helpers
@@ -754,6 +817,39 @@ export class Stage {
       }
     }
 
+    const dummyB = new THREE.Object3D();
+    // crowd barrier: posts + two rails + a pulsing LED strip along the top
+    // (keeps the audience visually separated from the dance floor)
+    const barrier = new THREE.Group();
+    const barMat = new THREE.MeshStandardMaterial({ color: '#191b22', roughness: 0.45, metalness: 0.8, envMapIntensity: 0.5 });
+    const postGeo = new THREE.CylinderGeometry(0.028, 0.028, 1.02, 8);
+    const railGeo = new THREE.BoxGeometry(26, 0.035, 0.035);
+    const postXs = [];
+    for (let x = -13; x <= 13; x += 2.0) postXs.push(x);
+    const postIM = new THREE.InstancedMesh(postGeo, barMat, postXs.length);
+    postXs.forEach((x, i) => {
+      dummyB.position.set(x, 0.51, 6.2);
+      dummyB.updateMatrix();
+      postIM.setMatrixAt(i, dummyB.matrix);
+    });
+    postIM.instanceMatrix.needsUpdate = true;
+    postIM.frustumCulled = false;
+    barrier.add(postIM);
+    for (const yy of [0.55, 0.95]) {
+      const rail = new THREE.Mesh(railGeo, barMat);
+      rail.position.set(0, yy, 6.2);
+      barrier.add(rail);
+    }
+    const railLedGeo = new THREE.BoxGeometry(26, 0.022, 0.022);
+    const railLedMat = new THREE.MeshBasicMaterial({ color: '#7a6cff', toneMapped: false });
+    const railLed = new THREE.Mesh(railLedGeo, railLedMat);
+    railLed.position.set(0, 1.015, 6.2);
+    barrier.add(railLed);
+    this.barrier = barrier;
+    this.barrierLedMat = railLedMat;
+    this._disposables.push(postGeo, railGeo, barMat, railLedGeo, railLedMat);
+    this.group.add(barrier);
+
     const crowd = new THREE.Group();
     const dummy = new THREE.Object3D();
     const mkInstanced = (geo, mat, items, scaleFn) => {
@@ -887,6 +983,73 @@ export class Stage {
     this.group.add(this.particles);
     this.particleMat = mat;
     this._disposables.push(geo, mat);
+
+    // confetti burst: a second point cloud that falls under gravity and is
+    // re-kicked on drops.  Each point carries its own velocity + colour seed.
+    const CC = 420;
+    const cpos = new Float32Array(CC * 3);
+    const cseed = new Float32Array(CC * 3);
+    for (let i = 0; i < CC; i++) {
+      cpos[i * 3] = (Math.random() - 0.5) * 20;
+      cpos[i * 3 + 1] = 1.0 + Math.random() * 6.5;
+      cpos[i * 3 + 2] = (Math.random() - 0.5) * 12 - 1.0;
+      cseed[i * 3] = Math.random();
+      cseed[i * 3 + 1] = 0.35 + Math.random() * 0.5;
+      cseed[i * 3 + 2] = Math.random() * 6.28;
+    }
+    const cgeo = new THREE.BufferGeometry();
+    cgeo.setAttribute('position', new THREE.BufferAttribute(cpos, 3));
+    cgeo.setAttribute('aSeed', new THREE.BufferAttribute(cseed, 3));
+    const cmat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uDrop: { value: 0 },
+        uColA: { value: new THREE.Color('#ff2d75') },
+        uColB: { value: new THREE.Color('#8fd8ff') },
+        uSize: { value: 26.0 },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      },
+      vertexShader: /* glsl */ `
+        attribute vec3 aSeed;
+        uniform float uTime, uDrop, uSize, uPixelRatio;
+        varying float vKind;
+        void main() {
+          vKind = aSeed.x;
+          vec3 p = position;
+          // gravity: base height + fall phase; drops kick the cloud up (uDrop)
+          float fall = mod(aSeed.y + uTime * 0.22 * (0.6 + aSeed.y), 1.6);
+          p.y = 0.6 + (1.0 - fall) * 6.2 + uDrop * 1.4 * (0.4 + aSeed.y);
+          p.x += sin(uTime * 0.9 + aSeed.z) * 0.5 + (aSeed.x - 0.5) * 0.8;
+          p.z += cos(uTime * 0.7 + aSeed.z * 1.3) * 0.5;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          float size = uSize * (0.4 + aSeed.y) * (0.7 + uDrop * 0.9) / max(0.6, -mv.z);
+          gl_PointSize = clamp(size * uPixelRatio * 2.0, 1.0, 40.0 * uPixelRatio);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        precision highp float;
+        uniform vec3 uColA, uColB;
+        uniform float uDrop;
+        varying float vKind;
+        void main() {
+          vec2 d = gl_PointCoord - 0.5;
+          if (dot(d, d) > 0.25) discard;
+          float edge = smoothstep(0.25, 0.04, dot(d, d));
+          vec3 col = mix(uColA, uColB, vKind);
+          gl_FragColor = vec4(col * (0.55 + uDrop * 0.8), edge * 0.85);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    this.confetti = new THREE.Points(cgeo, cmat);
+    this.confetti.frustumCulled = false;
+    this.confetti.visible = false;
+    this.group.add(this.confetti);
+    this.confettiMat = cmat;
+    this._disposables.push(cgeo, cmat);
   }
 
   // -------------------------------------------------------------------------
@@ -929,10 +1092,22 @@ export class Stage {
     }
     for (const h of this.haze) h.mat.color.set(v.rim);
     if (this.wallStripMat) { this.wallStripMat.color.set(v.led[1]); this._wallStripBase = new THREE.Color(v.led[1]); }
+    if (this.riserLedMat) {
+      this._vibeRiserCol = new THREE.Color(v.led[1]);
+      this.riserLedMat.color.set(v.led[1]);
+    }
+    if (this.barrierLedMat) {
+      this._vibeBarrierCol = new THREE.Color(v.led[2]);
+      this.barrierLedMat.color.set(v.led[2]);
+    }
 
     if (this.particleMat) {
       this.particleMat.uniforms.uColor.value.set(v.led[0]);
       this.particleMat.uniforms.uColor2.value.set(v.led[2]);
+    }
+    if (this.confettiMat) {
+      this.confettiMat.uniforms.uColA.value.set(v.led[0]);
+      this.confettiMat.uniforms.uColB.value.set(v.led[2]);
     }
 
     // lights
@@ -1002,6 +1177,7 @@ export class Stage {
 
     // hide everything lying on the floor plane itself
     const hidden = [this.floorMesh, this.floorGrid, this.floorRing, this.floorRing2, this.lightPool].filter(Boolean);
+    for (const p of this.lightRig?.pools || []) if (p.mesh.visible) hidden.push(p.mesh);
     const prevVis = hidden.map((o) => o.visible);
     hidden.forEach((o) => { o.visible = false; });
     const prevShadowAuto = renderer.shadowMap.autoUpdate;
@@ -1139,6 +1315,7 @@ export class Stage {
     if (this.ledFrame) this.ledFrame.visible = !bd;
     for (const sc of this.screens || []) sc.group.visible = bd;
     if (this.crowd) this.crowd.visible = !bd;
+    if (this.barrier) this.barrier.visible = !bd;
     if (this.backdropMat) this.backdropMat.visible = !bd;
     // dancers move to the left / right slots
     this._dancerSlots = bd ? DANCER_SLOTS_BACKDROP : DANCER_SLOTS;
@@ -1181,6 +1358,9 @@ export class Stage {
           : shiftHue(store.get('outfitColor'), 0.32);
       const skin = shiftSkin(store.get('skinColor'), idx);
       const d = new Dancer({ outfit, skin, seed: slot.seed });
+      // slightly different heights / builds so the four don't look cloned
+      const hScale = [1.0, 0.965, 1.03, 0.94][idx % 4];
+      d.group.scale.set(hScale, hScale, hScale);
       d.baseX = slot.x;
       d.baseZ = slot.z;
       d.group.position.set(slot.x, 0, slot.z);
@@ -1253,6 +1433,8 @@ export class Stage {
   }
 
   onDrop() {
+    this._dropPulse = 1;
+    this._floorKick = Math.max(this._floorKick, 1);
     this._floorKick = 1;
     this._beatPulse = 1.4;
     for (const d of this.dancers) d.onDrop?.();
@@ -1275,6 +1457,7 @@ export class Stage {
 
     this._beatPulse = Math.max(0, this._beatPulse - dt * 2.2);
     this._floorKick = Math.max(0, this._floorKick - dt * 1.6);
+    this._dropPulse = Math.max(0, (this._dropPulse || 0) - dt * 0.9);
 
     const beat = this._beatPulse;
     const v = this.vibeDef || VIBES.neon;
@@ -1348,12 +1531,19 @@ export class Stage {
       l.coneMat.opacity = 0.02 + lampEnergy * 0.06 + beat * 0.025;
     });
 
-    // --- haze breathing ---
+    // --- haze breathing + slow drift (layered planes give parallax depth) ---
     for (let i = 0; i < this.haze.length; i++) {
       const h = this.haze[i];
-      h.mat.opacity = h.baseOpacity * (0.6 + this._bassAvg * 1.2 + beat * 0.8);
-      h.mesh.position.x = Math.sin(this._t * 0.08 + i * 2) * 1.2;
+      h.mat.opacity = h.baseOpacity * (0.55 + this._bassAvg * 1.2 + beat * 0.8);
+      h.mesh.position.x = Math.sin(this._t * 0.08 + i * 2) * 1.6;
+      h.mesh.position.y = 3.2 + Math.sin(this._t * 0.11 + i * 1.7) * 0.35;
+      h.mesh.rotation.z = Math.sin(this._t * 0.05 + i) * 0.06;
     }
+
+    // --- riser + barrier LED strips (vibe colour, bass/beat pulsed) ---
+    const edgePulse = 0.55 + this._bassAvg * 0.6 + beat * 0.5;
+    if (this.riserLedMat) this.riserLedMat.color.copy(this._vibeRiserCol || (this._vibeRiserCol = new THREE.Color())).multiplyScalar(edgePulse);
+    if (this.barrierLedMat) this.barrierLedMat.color.copy(this._vibeBarrierCol || (this._vibeBarrierCol = new THREE.Color())).multiplyScalar(0.5 + this._midAvg * 0.5 + beat * 0.45);
 
     // --- particles ---
     if (this.particles && this.particles.visible) {
@@ -1361,6 +1551,16 @@ export class Stage {
       pu.uTime.value = this._t;
       pu.uBass.value = this._bassAvg;
       pu.uBeat.value = beat;
+    }
+    // confetti shows on drops (and for a few seconds while it drifts down)
+    if (this.confetti) {
+      const dropOn = (this._dropPulse || 0) > 0.02 && !store.get('lowEnd') && store.get('particles') !== false && !this.projectorMode;
+      this.confetti.visible = dropOn;
+      if (dropOn) {
+        const cu = this.confettiMat.uniforms;
+        cu.uTime.value = this._t;
+        cu.uDrop.value = this._dropPulse || 0;
+      }
     }
 
     // --- club light rig (moving heads / lasers / strobes) ---

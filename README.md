@@ -123,8 +123,17 @@ the render frame rate:
   of stacks, dancers, LED wall and beams — half-float, oblique-clipped, fresnel + tile
   modulated, clamped HDR so it never blows out; off in low-end, dimmed in projector mode),
   tiled satin concrete floor with beat-reactive **light pool**, glowing dance-floor rings,
-  additive dust particles + haze layers, **bass-synced bobbing crowd** (instanced bodies,
-  heads and phones), side screens with ring/spoke/EQ shader in a physical frame + stand.
+  additive dust particles + drifting haze layers, **bass-synced bobbing crowd** (instanced
+  bodies, heads and phones) behind a crowd barrier with a pulsing LED rail, side screens
+  with ring/spoke/EQ shader in a physical frame + stand.
+- **Moving-head light pools**: every fixture projects a soft additive pool on the floor
+  where its beam actually lands (aim ray → floor intersection, spread from the cone radius),
+  coloured and pulsed with the fixture; hidden in the reflection pass and in low-end.
+- **Rigging**: chain hoists + motor blocks above both truss beams, glowing LED strip along
+  the riser edge, acoustic ribs on the back wall beside the LED wall, LED wash strips on the
+  side walls.
+- **Drop confetti**: a second additive point cloud (420 motes) that falls under gravity and
+  is kicked up by `drop` events (also feeds a stage-wide drop pulse → floor kick).
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts

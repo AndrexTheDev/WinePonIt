@@ -459,3 +459,28 @@ statisch und die Seitenwände blieben leer.
 - **Dancer-Dispose**: Hair-Shell-Geometrie, Head-Extras und Materialien werden freigegeben.
 - Perf: full 154 Calls / 140 655 Tris (Haupt-Pass; +1 Reflektions-Pass mit ~145 Calls),
   lowEnd 77 / 60 152; Backdrop-Play 427 Calls inkl. Reflektion.
+
+## v9 — Lichtpools, Rigging, Drop-Konfetti, Barrier
+
+**Anlass:** Gap-Analyse nach v8 — die Lichtkegel endeten im Nichts (kein Auftreffpunkt am
+Boden), die Truss hing ohne Aufhängung, das Publikum hatte keine Trennung zur Tanzfläche,
+Drops hatten keinen sichtbaren 3D-Burst.
+
+**Umsetzung (verifiziert: v6ui / v7check / v6beat / v9drop / v2perf → 0 Fehler):**
+- **Floor light pools (LightRig)**: pro Fixture (10) ein additives Radial-Sprite am Boden.
+  Zielrichtung = Head-Aim `(-sin(tilt)·sin(pan), -cos(tilt), -sin(tilt)·cos(pan))`; Schnitt
+  mit y = 0.03, Spread = `clamp(tHit·0.16, 1.4, 7.0)`, Skalierung ×2.6; Farbe = Fixture-Farbe,
+  Opacity `preset.beams·intensity·(0.22 + 0.30·energy + 0.30·kick + 0.25·drop)` (max 0.85).
+  Im Reflektions-Pass ausgeblendet, lowEnd → sichtbar = false.
+- **Rigging**: 10 Kettenzüge (InstancedMesh, 6.4 m Ketten + Motorklötze) über beiden
+  Trägern; **Riser-Kante** mit LED-Streifen (25.6 m, vibe/bass-gepulst); **Rückwand-Rippen**
+  (Acoustic-Fins, InstancedMesh) beidseits der LED-Wand.
+- **Crowd-Barriere**: 14 Pfosten + 2 Holme + LED-Holm (Instanced/Box, 26 m, boom-gepulst),
+  im Projektor-Modus mit ausgeblendet.
+- **Drop-Konfetti**: zweites Points-System (420) mit Gravitation (`mod`-Fallphase),
+  `uDrop`-Kick, Vibe-Farben; sichtbar bei `_dropPulse > 0.02` (nicht lowEnd, nicht
+  Projektor, particles an). `Stage.onDrop()` setzt `_dropPulse = 1` + `_floorKick ≥ 1`.
+- **Haze** driftet zusätzlich vertikal/rotiert (Parallax-Tiefe).
+- **Tänzer** mit leichter Größenvarianz ([1.0, 0.965, 1.03, 0.94]).
+- Perf: full 334 Calls / 218 103 Tris (+ Reflektions-Pass), lowEnd 85 / 61 088;
+  Arena-Setting mit 4 Tänzern: 421 Calls / 291 719 Tris inkl. Spiegelung.

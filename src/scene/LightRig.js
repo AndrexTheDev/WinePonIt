@@ -64,6 +64,7 @@ export const LIGHT_PRESET_DEFS = {
 };
 
 const _c = new THREE.Color();
+const _poolHitTmp = new THREE.Vector3();
 const _washKey = new THREE.Color();
 const _washFill = new THREE.Color();
 const _washRim = new THREE.Color();
@@ -88,6 +89,7 @@ export class LightRig {
     this._conColour = new THREE.Color();
 
     this._buildFixtures();
+    this._buildFloorPools();
     this._buildLasers();
     this._buildStrobes();
 
@@ -207,6 +209,43 @@ export class LightRig {
       this._curPan[i] = 0;
       this._curTilt[i] = f.row === 'back' ? -0.75 : 0.7;
     });
+  }
+
+  // A soft additive light pool on the floor for every fixture: a radial sprite
+  // that is positioned each frame where the beam actually hits the floor
+  // (ray from the head along its aim direction → y = 0.03) and scaled by the
+  // beam spread.  This is what makes the beams feel like they land somewhere.
+  _buildFloorPools() {
+    const cv = document.createElement('canvas');
+    cv.width = 128; cv.height = 128;
+    const ctx = cv.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.35, 'rgba(255,255,255,0.52)');
+    g.addColorStop(0.7, 'rgba(255,255,255,0.14)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(cv);
+    const geo = new THREE.PlaneGeometry(1, 1);
+    geo.rotateX(-Math.PI / 2);
+    this._ownedGeos.push(geo);
+    this._poolTex = tex;
+    this.pools = [];
+    for (const f of this.fixtures) {
+      const mat = new THREE.MeshBasicMaterial({
+        map: tex, transparent: true, opacity: 0.0, depthWrite: false,
+        blending: THREE.AdditiveBlending, toneMapped: false,
+        color: '#ffffff', fog: false,
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.y = 0.03;
+      mesh.visible = false;
+      mesh.renderOrder = 3;
+      this.group.add(mesh);
+      this._ownedMats.push(mat);
+      this.pools.push({ mesh, mat, fixture: f });
+    }
   }
 
   _buildLasers() {
@@ -395,6 +434,31 @@ export class LightRig {
         ? 0
         : preset.beamOpacity * 4.2 * intensity * (0.5 + energy * 0.75 + drop * 0.8);
       f.cone.visible = !this.lowEnd && preset.beams > 0.01;
+
+      // floor pool: where does the beam hit the floor? Aim direction from
+      // the pan/tilt rotations (head local -Y rotated by tilt then pan).
+      const pool = this.pools[i];
+      if (pool) {
+        // head-local aim is (0,-1,0); after X-rot by tilt then Y-rot by pan:
+        //   dir = (-sin(tilt)*sin(pan), -cos(tilt), -sin(tilt)*cos(pan))
+        const st = Math.sin(this._curTilt[i]);
+        const ct = Math.cos(this._curTilt[i]);
+        const sp = Math.sin(this._curPan[i]);
+        const cp = Math.cos(this._curPan[i]);
+        const dirY = -ct;
+        if (Math.abs(dirY) > 0.12) {
+          const tHit = (TRUSS_Y - 0.03) / Math.abs(dirY);
+          pool.mesh.position.set(f.x - st * sp * tHit, 0.03, f.z - st * cp * tHit);
+          // beam radius grows with distance (cone r 1.45 @ h 9.2 → 0.158)
+          const spread = Math.min(7.0, Math.max(1.4, tHit * 0.16));
+          pool.mesh.scale.set(spread * 2.6, 1, spread * 2.6);
+          pool.mat.color.copy(_c);
+          pool.mat.opacity = this.lowEnd ? 0 : Math.min(0.85, preset.beams * intensity * (0.22 + energy * 0.30 + kick * 0.30 + drop * 0.25));
+          pool.mesh.visible = !this.lowEnd && preset.beams > 0.01 && pool.mat.opacity > 0.01;
+        } else {
+          pool.mesh.visible = false;
+        }
+      }
     }
 
     // --- lasers ---
@@ -443,6 +507,7 @@ export class LightRig {
   }
 
   dispose() {
+    this._poolTex?.dispose?.();
     for (const u of this._unsubs) u?.();
     this._unsubs = [];
     for (const g of this._ownedGeos || []) g.dispose?.();
