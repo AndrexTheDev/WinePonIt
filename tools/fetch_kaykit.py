@@ -12,6 +12,7 @@ import base64
 import json
 import os
 import sys
+import time
 import urllib.request
 
 REPO = 'GeorgeQLe/assets-kaykit-3d-characters'
@@ -20,15 +21,25 @@ ANIM_PREFIX = PREFIX + 'Animations/gltf/Rig_Medium/Rig_Medium_'
 MANNEQUIN = PREFIX + 'Mannequin Character/characters/Mannequin_Medium.glb'
 
 
-def _get(url, raw=False):
-    req = urllib.request.Request(url)
-    req.add_header('Accept', 'application/vnd.github+json')
-    tok = os.environ.get('GITHUB_TOKEN')
-    if tok:
-        req.add_header('Authorization', 'Bearer ' + tok)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = r.read()
-    return data if raw else json.loads(data)
+def _get(url, raw=False, tries=5):
+    """GET with retries/backoff (GitHub rate limits + flaky runner networks)."""
+    tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    last = None
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url)
+            req.add_header('Accept', 'application/vnd.github+json')
+            if tok:
+                req.add_header('Authorization', 'Bearer ' + tok)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            return data if raw else json.loads(data)
+        except Exception as e:  # noqa: BLE001 - network/rate-limit errors
+            last = e
+            wait = 2 ** attempt
+            print(f'  retry {attempt + 1}/{tries} in {wait}s: {e}', file=sys.stderr)
+            time.sleep(wait)
+    raise last
 
 
 def main():

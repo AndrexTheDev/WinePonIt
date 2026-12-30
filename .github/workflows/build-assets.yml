@@ -56,6 +56,8 @@ jobs:
           sudo apt-get install -y -qq libxkbcommon0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxrandr2 libgl1 libegl1 libsm6 libice6 || true
 
       - name: Fetch CC0 KayKit animation + mannequin GLBs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/fetch_kaykit.py --out /tmp/kaykit
 
       - name: Build speaker cabinet + driver GLBs (headless Blender)
