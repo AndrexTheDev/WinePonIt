@@ -532,6 +532,9 @@ export class Stage {
     this.wallStripMat = stripMat;
     this._disposables.push(stripGeo, stripMat);
 
+    // ---- ground contact AO decals + back wall uplights ----
+    this._buildGroundAO();
+
     // ---- audience side: crowd silhouettes + backdrop ----
     this._buildAudience();
 
@@ -758,6 +761,109 @@ export class Stage {
       this.group.add(grp);
       this.screens.push({ mesh, mat, group: grp });
       this._disposables.push(mat);
+    }
+  }
+
+  // Contact-AO decal material: a soft radial dark gradient multiplied over the
+  // floor so objects look grounded.  One shared CanvasTexture.
+  _aoDecalMaterial(opacity = 0.62) {
+    if (!this._aoTex) {
+      const cv = document.createElement('canvas');
+      cv.width = 128; cv.height = 128;
+      const ctx = cv.getContext('2d');
+      const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 64);
+      g.addColorStop(0, 'rgba(0,0,0,0.92)');
+      g.addColorStop(0.45, 'rgba(0,0,0,0.55)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      this._aoTex = new THREE.CanvasTexture(cv);
+      this._aoTex.colorSpace = THREE.SRGBColorSpace;
+      this._disposables.push(this._aoTex);
+    }
+    return new THREE.MeshBasicMaterial({
+      map: this._aoTex, transparent: true, opacity, depthWrite: false,
+      color: '#000000', toneMapped: false,
+      polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+    });
+  }
+
+  // Ground AO decals under each stack + dancer (rebuilt with the layout), and
+  // 4 upward-pointing LED uplights at the foot of the back wall.
+  _buildGroundAO() {
+    this._aoGeo = new THREE.PlaneGeometry(1, 1);
+    this._aoGeo.rotateX(-Math.PI / 2);
+    this._disposables.push(this._aoGeo);
+    this._aoMat = this._aoDecalMaterial(0.85);
+    this._disposables.push(this._aoMat);
+    this.stackAO = [];
+    this.dancerAO = [];
+
+    // back wall uplights: 4 additive cones pointing up the wall
+    const upCv = document.createElement('canvas');
+    upCv.width = 64; upCv.height = 128;
+    const uc = upCv.getContext('2d');
+    const ug = uc.createLinearGradient(0, 128, 0, 0);
+    ug.addColorStop(0, 'rgba(255,255,255,0.85)');
+    ug.addColorStop(0.35, 'rgba(255,255,255,0.35)');
+    ug.addColorStop(1, 'rgba(255,255,255,0)');
+    uc.fillStyle = ug;
+    uc.fillRect(0, 0, 64, 128);
+    const upTex = new THREE.CanvasTexture(upCv);
+    const upGeo = new THREE.PlaneGeometry(3.4, 7.6);
+    this.uplightMat = new THREE.MeshBasicMaterial({
+      map: upTex, transparent: true, opacity: 0.5, depthWrite: false,
+      blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide,
+      color: '#7a6cff',
+    });
+    this.uplights = [];
+    for (const x of [-15.0, -10.6, 10.6, 15.0]) {
+      const m = new THREE.Mesh(upGeo, this.uplightMat);
+      m.position.set(x, 3.9, -11.42);
+      this.group.add(m);
+      this.uplights.push(m);
+    }
+    this._disposables.push(upTex, upGeo, this.uplightMat);
+  }
+
+  // dims/positions the AO decals for the current stack + dancer layout
+  _syncGroundAO() {
+    if (!this._aoGeo) return;
+    for (const a of this.stackAO) this.group.remove(a);
+    this.stackAO = [];
+    // speaker cables: a thin dark tube snaking from each stack base to the riser
+    for (const c of this.stackCables || []) {
+      this.group.remove(c);
+      c.geometry?.dispose();
+    }
+    this.stackCables = [];
+    if (!this._cableMat) {
+      this._cableMat = new THREE.MeshStandardMaterial({ color: '#0b0c11', roughness: 0.85, metalness: 0.05 });
+      this._disposables.push(this._cableMat);
+    }
+    for (const s of this.stacks) {
+      const p = s.group.position;
+      const zBack = -4.15;
+      const pts = [
+        new THREE.Vector3(p.x + 0.35, 0.16, p.z - 0.55),
+        new THREE.Vector3(p.x + 0.5, 0.05, p.z - 1.4),
+        new THREE.Vector3(p.x * 0.72, 0.045, (p.z + zBack) / 2 - 0.4),
+        new THREE.Vector3(p.x * 0.55, 0.05, zBack + 0.15),
+      ];
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 14, 0.025, 5, false), this._cableMat);
+      this.group.add(tube);
+      this.stackCables.push(tube);
+    }
+    for (const s of this.stacks) {
+      const p = s.group.position;
+      const sc = s.group.scale.x || 1;
+      const ao = new THREE.Mesh(this._aoGeo, this._aoMat);
+      ao.position.set(p.x, 0.022, p.z + 0.15);
+      ao.scale.set(3.4 * sc, 1, 2.4 * sc);
+      ao.renderOrder = 2;
+      this.group.add(ao);
+      this.stackAO.push(ao);
     }
   }
 
@@ -1052,6 +1158,26 @@ export class Stage {
     this._disposables.push(cgeo, cmat);
   }
 
+  _addDancerAO(idx) {
+    if (!this._aoGeo) return;
+    const ao = new THREE.Mesh(this._aoGeo, this._aoMat);
+    ao.position.y = 0.023;
+    ao.scale.set(1.5, 1, 1.5);
+    ao.renderOrder = 2;
+    this.group.add(ao);
+    this.dancerAO[idx] = ao;
+  }
+
+  // keep dancer AO decals under the dancers (they move in projector mode)
+  _syncDancerAO() {
+    for (let i = 0; i < this.dancers.length; i++) {
+      const d = this.dancers[i];
+      let ao = this.dancerAO[i];
+      if (!ao && this._aoGeo) { this._addDancerAO(i); ao = this.dancerAO[i]; }
+      if (ao) ao.position.set(d.baseX, 0.023, d.baseZ);
+    }
+  }
+
   // -------------------------------------------------------------------------
   // Vibe / palette
   // -------------------------------------------------------------------------
@@ -1100,6 +1226,7 @@ export class Stage {
       this._vibeBarrierCol = new THREE.Color(v.led[2]);
       this.barrierLedMat.color.set(v.led[2]);
     }
+    if (this.uplightMat) this.uplightMat.color.set(v.led[1]);
 
     if (this.particleMat) {
       this.particleMat.uniforms.uColor.value.set(v.led[0]);
@@ -1297,6 +1424,7 @@ export class Stage {
       }
     });
     this._applyVibe(this.vibe);
+    this._syncGroundAO();
   }
 
   // Rebuild the current speaker layout (used when low-end mode changes the stack budget)
@@ -1344,6 +1472,8 @@ export class Stage {
       const d = this.dancers.pop();
       this.group.remove(d.group);
       d.dispose();
+      const ao = this.dancerAO.pop();
+      if (ao) this.group.remove(ao);
     }
     while (this.dancers.length < want) {
       const slot = this._dancerSlots[this.dancers.length];
@@ -1361,6 +1491,7 @@ export class Stage {
       // slightly different heights / builds so the four don't look cloned
       const hScale = [1.0, 0.965, 1.03, 0.94][idx % 4];
       d.group.scale.set(hScale, hScale, hScale);
+      this._addDancerAO(idx);
       d.baseX = slot.x;
       d.baseZ = slot.z;
       d.group.position.set(slot.x, 0, slot.z);
@@ -1403,6 +1534,7 @@ export class Stage {
       for (const l of this.lamps) l.cone.visible = false;
       for (const h of this.haze) h.mesh.visible = false;
       if (this.particles) this.particles.visible = false;
+      for (const u of this.uplights || []) u.visible = false;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = 1.4;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 1.3 : 7;
       if (this.lightRig) this.lightRig.setLowEnd(true);
@@ -1411,6 +1543,7 @@ export class Stage {
       for (const l of this.lamps) l.cone.visible = true;
       for (const h of this.haze) h.mesh.visible = true;
       if (this.particles) this.particles.visible = store.get('particles');
+      for (const u of this.uplights || []) u.visible = true;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = this._ledBaseIntensity ?? 1;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? (w === this.stackWashes[0] ? 1.45 : 0.7) : 9;
       if (this.lightRig) this.lightRig.setLowEnd(false);
@@ -1499,6 +1632,7 @@ export class Stage {
       this.lightPoolMat.opacity = (0.045 + this._bassAvg * 0.07 + beat * 0.045) * pm;
     }
     if (!this.projectorMode && this.crowd && this.crowd.visible) this._updateCrowd(this._t, this._bassAvg, beat);
+    this._syncDancerAO();
     if (this.wallStripMat && this._wallStripBase) {
       this.wallStripMat.color.copy(this._wallStripBase).multiplyScalar(0.55 + this._bassAvg * 0.55 + beat * 0.45);
     }
@@ -1541,6 +1675,7 @@ export class Stage {
     }
 
     // --- riser + barrier LED strips (vibe colour, bass/beat pulsed) ---
+    if (this.uplightMat) this.uplightMat.opacity = 0.28 + this._bassAvg * 0.30 + beat * 0.26;
     const edgePulse = 0.55 + this._bassAvg * 0.6 + beat * 0.5;
     if (this.riserLedMat) this.riserLedMat.color.copy(this._vibeRiserCol || (this._vibeRiserCol = new THREE.Color())).multiplyScalar(edgePulse);
     if (this.barrierLedMat) this.barrierLedMat.color.copy(this._vibeBarrierCol || (this._vibeBarrierCol = new THREE.Color())).multiplyScalar(0.5 + this._midAvg * 0.5 + beat * 0.45);

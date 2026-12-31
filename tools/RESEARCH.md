@@ -484,3 +484,23 @@ Drops hatten keinen sichtbaren 3D-Burst.
 - **Tänzer** mit leichter Größenvarianz ([1.0, 0.965, 1.03, 0.94]).
 - Perf: full 334 Calls / 218 103 Tris (+ Reflektions-Pass), lowEnd 85 / 61 088;
   Arena-Setting mit 4 Tänzern: 421 Calls / 291 719 Tris inkl. Spiegelung.
+
+## v10 — Kontakt-AO, Uplights, Kabel
+
+**Anlass:** Gap-Analyse nach v9 — Objekte „schwebten" ohne Bodenschatten (die Shadow-Map
+allein reicht bei der glänzenden Bühne nicht), die Rückwand blieb hinter der LED-Wand leer,
+und die Boxentürme standen ohne sichtbare Verkabelung.
+
+**Umsetzung (verifiziert: v7check / v6beat / v2perf → 0 Fehler):**
+- **Kontakt-AO-Dekale**: gemeinsame 128²-Radialtextur (schwarz, Alpha) als
+  `MeshBasicMaterial` mit normalem Alpha-Blending (KEIN MultiplyBlending — das würde mit
+  schwarzer Quellfarbe das Ziel nullen), `depthWrite:false`, polygonOffset. Je Boxenturm ein
+  Dekal (3.4×2.4 · scale), je Tänzerin ein Dekal (1.5×1.5), das per `_syncDancerAO()` den
+  Slots folgt (auch im Projektor-Modus).
+- **Backwall-Uplights**: 4 additive Lichtfächer (PlaneGeometry + Gradient-Canvas) an der
+  Rückwand beidseits der LED-Wand, Vibe-Farbe, Opacity `0.28 + bass·0.30 + beat·0.26`,
+  lowEnd aus.
+- **Kabel**: CatmullRom-Tube (r 0.025, 14 Segmente) pro Turm vom Sockel zum Riser,
+  mit dem Layout neu gebaut.
+- Perf: full 200 Calls / 143 691 Tris (ohne Spiegel), lowEnd 90 / 61 374; Backdrop-Play
+  485 Calls inkl. Reflektion.

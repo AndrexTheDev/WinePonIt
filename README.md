@@ -134,6 +134,9 @@ the render frame rate:
   side walls.
 - **Drop confetti**: a second additive point cloud (420 motes) that falls under gravity and
   is kicked up by `drop` events (also feeds a stage-wide drop pulse → floor kick).
+- **Grounding & atmosphere**: soft contact-AO decals under every stack and dancer (follow the
+  layout/dancer slots), speaker cables snaking from each stack to the riser, four additive
+  LED uplights washing up the back wall (bass/beat pulsed, vibe colour).
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts
