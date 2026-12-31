@@ -148,7 +148,14 @@ the render frame rate:
 - **Ground fog**: large additive noise-fbm plane drifting just above the floor, edge-faded,
   bass-pulsed, off in low-end.
 - **Stack LED edge strips**: two thin emissive rails along each tower's vertical edges in the
-  palette colour, bass/kick pulsed (part of SpeakerStack, rebuilt with the layout).
+  palette colour, bass/kick pulsed (part of SpeakerStack, rebuilt with the layout); a dark
+  top cap plate + LED bar sized to the top level's own footprint closes each tower.
+- **Venue ceiling**: dark ceiling plane at y 14.25 with two rigging beams (the chain hoists
+  from the truss run up to them), so top-down / wide cameras sit inside a room.
+- **Rigging hardware**: every moving head hangs from a clamp bracket + hanger under the truss
+  chord instead of floating.
+- **Drop feedback**: the LED wall gets an expanding ring wave (`uDrop`), the dust motes burst
+  up and outward on drops, confetti kicks in; all fed by the stage-wide drop pulse.
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts

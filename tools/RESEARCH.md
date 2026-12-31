@@ -547,3 +547,27 @@ Glow-Emissive, keine Kontur.
   Box (wichtig: `Box3.setFromObject` liefert WELTkoordinaten → Gruppenposition abziehen),
   Farbe = Palette, Helligkeit `0.22 + bass·0.45 + kick·0.4 + drop·0.3`, dispose mit Stack.
 - Perf: full 186 Calls / 138 201 Tris, lowEnd 95 / 62 982.
+
+## v13 — Decke, Rigging-Details, Drop-Feedback
+
+**Anlass:** Gap-Analyse nach v12 — über der Truss war „nichts" (Topdown/Wide blickten in die
+Leere), die Moving Heads hingen ohne Schelle direkt unter der Truss, der LED-Wand fehlte
+eine Drop-Antwort, und die Turm-Spitzen endeten abrupt.
+
+**Umsetzung (verifiziert: v6ui / v7check / v6beat / v9drop / v2perf → 0 Fehler):**
+- **Decke + Rigging-Träger**: Plane 46×38 bei y 14.25 (sehr dunkel, env 0.08) + 2 Träger
+  (20×0.18×0.18) bei z −2.4 / 4.6, an denen die Kettenzüge enden (Kette 6.4 m ab y 7.82
+  → 14.22).
+- **Schelle + Hänger** pro Moving Head (`LightRig`): 0.30×0.10×0.16-Klemme bei y +0.23,
+  Hänger (Cylinder 0.30) bei y +0.42 — Fixture hängt jetzt physisch an der Truss.
+- **LED-Wand-Drop-Welle**: `uDrop`-Uniform; `dr = length((uv-0.5)·vec2(1,2.4))`,
+  `wave = smoothstep(0.12, 0.0, |dr − (1−uDrop)·0.9|)·uDrop`, additiv
+  `mix(uColB, vec3(1), 0.35)·wave·1.3`.
+- **Partikel-Burst**: `uDrop` verschiebt die Motes nach oben/außen
+  (`p.y += uDrop·(0.8+aSeed.y·1.6)`, x/z leicht).
+- **Turm-Deckplatte + LED-Balken** (`SpeakerStack` + `CabinetLibrary.buildStack` liefert
+  jetzt `top`-Footprint der obersten Ebene): Platte `capW×0.04×min(0.85, capD+0.25)` bei
+  `top.z + 0.03`, LED-Balken `capW−0.18` bei `top.z + 0.062` (vorher: ganze Stack-BBox-Breite
+  → zu breite Platten auf Tapered Towers).
+- Perf: full 369 Calls / 214 025 Tris (inkl. Spiegel), lowEnd 101 / 63 044;
+  Backdrop-Play 522 Calls.

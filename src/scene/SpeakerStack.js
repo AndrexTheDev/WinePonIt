@@ -71,10 +71,11 @@ export class SpeakerStack {
   async _build(shift) {
     const lib = this.library;
     if (!lib.loaded) await lib.load();
-    const { group, slots, height } = await lib.buildStack(this.stackId, shift);
+    const { group, slots, height, top } = await lib.buildStack(this.stackId, shift);
     this.stackBody = group;
     this.slots = slots;
     this.height = height;
+    this.top = top;
     this.group.add(group);
 
     // driver bank (instanced)
@@ -110,6 +111,23 @@ export class SpeakerStack {
       this.group.add(strip);
       this.edgeStrips.push(strip);
     }
+
+    // top cap plate with a small LED bar — sized to the TOP LEVEL's own
+    // footprint (the whole-stack bbox width was far too wide for tapered towers)
+    const capMat = new THREE.MeshStandardMaterial({ color: '#16181f', roughness: 0.5, metalness: 0.7, envMapIntensity: 0.4 });
+    const tp = top || { minX, maxX, z: maxY };
+    const capW = Math.max(0.3, tp.maxX - tp.minX + 0.05);
+    const capD = Math.max(0.3, (tp.maxZ ?? 0) - (tp.minZ ?? 0) + 0.1);
+    const capGeo = new THREE.BoxGeometry(capW, 0.04, Math.min(0.85, capD + 0.25));
+    const capMesh = new THREE.Mesh(capGeo, capMat);
+    capMesh.position.set((tp.minX + tp.maxX) / 2, tp.z + 0.03, 0.02);
+    this.group.add(capMesh);
+    const barGeo = new THREE.BoxGeometry(Math.max(0.2, capW - 0.18), 0.018, 0.03);
+    const barMesh = new THREE.Mesh(barGeo, edgeMat);
+    barMesh.position.set((tp.minX + tp.maxX) / 2, tp.z + 0.062, Math.min(0.3, capD / 2));
+    this.group.add(barMesh);
+    this._capGeos = [capGeo, barGeo];
+    this._capMat = capMat;
 
     this.setPalette(this.palette.getStyle());
 
@@ -206,6 +224,8 @@ export class SpeakerStack {
     for (const u of this._unsubs) u?.();
     this._unsubs = [];
     for (const s of this.edgeStrips || []) s.geometry?.dispose();
+    for (const g of this._capGeos || []) g.dispose?.();
+    this._capMat?.dispose?.();
     this.edgeMat?.dispose?.();
     if (this.bank) {
       this.bank.traverse((o) => {

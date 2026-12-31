@@ -160,6 +160,18 @@ export class LightRig {
       lens.position.z = 0.19;
       head.add(lens);
 
+      // clamp: a stubby bracket + short hanger connecting the fixture to the
+      // truss chord above it (the fixture used to float right under the beam)
+      const clampGeo = new THREE.BoxGeometry(0.30, 0.10, 0.16);
+      const clamp = new THREE.Mesh(clampGeo, trussMat);
+      clamp.position.set(0, 0.23, 0);
+      pan.add(clamp);
+      const hangGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.30, 6);
+      const hanger = new THREE.Mesh(hangGeo, trussMat);
+      hanger.position.set(0, 0.42, 0);
+      pan.add(hanger);
+      this._ownedGeos.push(clampGeo, hangGeo);
+
       // volumetric beam: soft gradient along the cone (bright at the lens,
       // falling off toward the floor) so beams read as light, not as flat
       // translucent triangles

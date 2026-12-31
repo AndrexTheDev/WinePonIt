@@ -335,6 +335,7 @@ export class Stage {
         uColB: { value: new THREE.Color('#7a6cff') },
         uColC: { value: new THREE.Color('#00e5ff') },
         uIntensity: { value: 1 },
+        uDrop: { value: 0 },
       },
       vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -346,7 +347,7 @@ export class Stage {
       fragmentShader: /* glsl */ `
         precision highp float;
         varying vec2 vUv;
-        uniform float uTime, uBass, uMid, uTreble, uBeat, uIntensity;
+        uniform float uTime, uBass, uMid, uTreble, uBeat, uIntensity, uDrop;
         uniform vec3 uColA, uColB, uColC;
 
         float hash(float n){ return fract(sin(n) * 43758.5453123); }
@@ -375,6 +376,11 @@ export class Stage {
 
           vec3 colOut = col * (on * (0.55 + lvl * 1.2) + sweep * 0.5 + 0.03) * grid;
           colOut += uColB * uBeat * 0.06 * (1.0 - uv.y);
+          // drop wave: a ring expanding from the centre of the wall
+          vec2 dc = (uv - vec2(0.5, 0.5)) * vec2(1.0, 2.4);
+          float dr = length(dc);
+          float wave = smoothstep(0.12, 0.0, abs(dr - (1.0 - uDrop) * 0.9)) * uDrop;
+          colOut += mix(uColB, vec3(1.0), 0.35) * wave * 1.3;
 
           // edge fade so the screen melts into the dark
           float edge = smoothstep(0.0, 0.14, uv.x) * smoothstep(1.0, 0.86, uv.x) * smoothstep(0.0, 0.18, uv.y) * smoothstep(1.0, 0.82, uv.y);
@@ -544,6 +550,24 @@ export class Stage {
     this.group.add(stripIM);
     this.wallStripMat = stripMat;
     this._disposables.push(stripGeo, stripMat);
+
+    // ---- ceiling + rigging beams (the chains end up here) ----
+    const ceilGeo = new THREE.PlaneGeometry(46, 38);
+    const ceilMat = new THREE.MeshStandardMaterial({
+      color: '#06070c', roughness: 0.96, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.08,
+    });
+    const ceil = new THREE.Mesh(ceilGeo, ceilMat);
+    ceil.rotation.x = Math.PI / 2;
+    ceil.position.set(0, 14.25, 0.5);
+    this.group.add(ceil);
+    const rbeamGeo = new THREE.BoxGeometry(20, 0.18, 0.18);
+    const rbeamMat = new THREE.MeshStandardMaterial({ color: '#191b22', roughness: 0.55, metalness: 0.7, envMapIntensity: 0.25 });
+    for (const z of [-2.4, 4.6]) {
+      const rb = new THREE.Mesh(rbeamGeo, rbeamMat);
+      rb.position.set(0, 14.1, z);
+      this.group.add(rb);
+    }
+    this._disposables.push(ceilGeo, ceilMat, rbeamGeo, rbeamMat);
 
     // ---- ground contact AO decals + back wall uplights ----
     this._buildGroundAO();
@@ -1211,10 +1235,11 @@ export class Stage {
         uColor2: { value: new THREE.Color('#8fd8ff') },
         uSize: { value: 22.0 },
         uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+        uDrop: { value: 0 },
       },
       vertexShader: /* glsl */ `
         attribute vec3 aSeed;
-        uniform float uTime, uBass, uBeat, uSize, uPixelRatio;
+        uniform float uTime, uBass, uBeat, uSize, uPixelRatio, uDrop;
         varying float vRand;
         void main() {
           vRand = aSeed.z;
@@ -1223,6 +1248,10 @@ export class Stage {
           p.x += sin(uTime * 0.28 + aSeed.x) * 0.6;
           p.y += sin(uTime * 0.42 + aSeed.x * 1.7) * 0.35 + uBass * 0.35 * aSeed.y;
           p.z += cos(uTime * 0.24 + aSeed.x * 2.3) * 0.5;
+          // drop burst: the motes get pushed up + outward from the stage centre
+          p.y += uDrop * (0.8 + aSeed.y * 1.6);
+          p.x += (aSeed.x - 3.14) * 0.12 * uDrop;
+          p.z += (aSeed.z - 0.5) * 0.9 * uDrop;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           float size = uSize * (0.35 + aSeed.y) * (1.0 + uBeat * 0.5) / max(0.6, -mv.z);
           gl_PointSize = clamp(size * uPixelRatio * 2.0, 1.0, 44.0 * uPixelRatio);
@@ -1778,6 +1807,7 @@ export class Stage {
     lu.uMid.value = this._midAvg;
     lu.uTreble.value = this._trebleAvg;
     lu.uBeat.value = beat;
+    lu.uDrop.value = this._dropPulse || 0;
     if (!store.get('lowEnd')) {
       lu.uIntensity.value = (this._ledBaseIntensity ?? 1) * (0.85 + this._bassAvg * 0.3);
     }
@@ -1879,6 +1909,7 @@ export class Stage {
       pu.uTime.value = this._t;
       pu.uBass.value = this._bassAvg;
       pu.uBeat.value = beat;
+      pu.uDrop.value = this._dropPulse || 0;
     }
     // confetti shows on drops (and for a few seconds while it drifts down)
     if (this.confetti) {

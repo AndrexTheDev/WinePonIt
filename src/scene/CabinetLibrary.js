@@ -261,7 +261,18 @@ export class CabinetLibrary {
     const built = await Promise.all(jobs);
     built.sort((a, b) => a.idx - b.idx);
     for (const b of built) group.add(b.g);
-    return { group, slots, height };
+    // top level footprint (for the tower cap plate / LED bar)
+    const topLvl = levels[levels.length - 1];
+    let topMinX = 0, topMaxX = 0, topMinZ = 0, topMaxZ = 0;
+    for (const it of topLvl.items) {
+      const x0 = it.x || 0, w = it.w || 0.6, d = it.d || 0.5;
+      topMinX = Math.min(topMinX, x0 - w / 2);
+      topMaxX = Math.max(topMaxX, x0 + w / 2);
+      topMinZ = Math.min(topMinZ, (topLvl.z || 0) - d / 2);
+      topMaxZ = Math.max(topMaxZ, (topLvl.z || 0) + d / 2);
+    }
+    const top = { minX: topMinX, maxX: topMaxX, minZ: topMinZ, maxZ: topMaxZ, z: height };
+    return { group, slots, height, top };
   }
 
   // Instanced driver bank: one InstancedMesh per driver variant × part.
