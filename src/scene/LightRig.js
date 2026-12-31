@@ -64,6 +64,7 @@ export const LIGHT_PRESET_DEFS = {
 };
 
 const _c = new THREE.Color();
+const _white = new THREE.Color('#ffffff');
 const _poolHitTmp = new THREE.Vector3();
 const _washKey = new THREE.Color();
 const _washFill = new THREE.Color();
@@ -89,6 +90,7 @@ export class LightRig {
     this._conColour = new THREE.Color();
 
     this._buildFixtures();
+    this._buildTubeLights();
     this._buildFloorPools();
     this._buildLasers();
     this._buildStrobes();
@@ -234,6 +236,24 @@ export class LightRig {
     });
   }
 
+  // Tube lights on the truss: 4 slim LED bars hanging under the beams — a
+  // classic club look that also brightens the dark truss line.
+  _buildTubeLights() {
+    const geo = new THREE.BoxGeometry(0.07, 0.07, 1.05);
+    const mat = new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false });
+    this._ownedGeos.push(geo);
+    this._ownedMats.push(mat);
+    this.tubes = [];
+    for (const [x, z] of [[-6.0, -2.25], [-2.4, -2.25], [2.4, -2.25], [6.0, -2.25]]) {
+      const tube = new THREE.Mesh(geo, mat);
+      tube.position.set(x, TRUSS_Y - 0.30, z);
+      tube.rotation.y = Math.PI / 2;
+      this.group.add(tube);
+      this.tubes.push({ mesh: tube, i: this.tubes.length });
+    }
+    this.tubeMat = mat;
+  }
+
   // A soft additive light pool on the floor for every fixture: a radial sprite
   // that is positioned each frame where the beam actually hits the floor
   // (ray from the head along its aim direction → y = 0.03) and scaled by the
@@ -366,6 +386,7 @@ export class LightRig {
     this.lowEnd = on;
     for (const f of this.fixtures) f.cone.visible = !on;
     for (const l of this.lasers) l.seg.visible = !on;
+    for (const t of this.tubes || []) t.mesh.visible = !on;
   }
 
   // --- per-frame ------------------------------------------------------------
@@ -481,6 +502,21 @@ export class LightRig {
         } else {
           pool.mesh.visible = false;
         }
+      }
+    }
+
+    // --- tube lights: slow colour chase in the vibe palette, bass pulsed ---
+    if (this.tubes && this.tubeMat) {
+      const v = this.vibeDef || {};
+      const base = _washKey.set(v.lamp || '#ff2d75');
+      const base2 = _washFill.set(v.rim || '#00e5ff');
+      const lvl = Math.min(1, 0.55 + energy * 0.5 + kick * 0.45 + drop * 0.5) * preset.beams;
+      for (const t of this.tubes) {
+        const ph = (tt * 0.35 + t.i * 0.25) % 1;
+        _c.copy(base).lerp(base2, ph)
+          .lerp(_white, 0.25);
+        t.mesh.material.color.copy(_c).multiplyScalar(Math.max(0.12, lvl * intensity));
+        t.mesh.visible = !this.lowEnd && preset.beams > 0.01;
       }
     }
 

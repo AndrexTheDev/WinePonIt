@@ -572,6 +572,7 @@ export class Stage {
     // ---- ground contact AO decals + back wall uplights ----
     this._buildGroundAO();
     this._buildMirrorBall();
+    this._buildBallSpots();
 
     // ---- audience side: crowd silhouettes + backdrop ----
     this._buildAudience();
@@ -882,6 +883,77 @@ export class Stage {
     this.mirrorBall = ball;
     this.mirrorBallMat = mat;
     this._disposables.push(geo, mat, chainGeo, chainMat);
+  }
+
+  // Disco-ball light specks: glowing points scattered over ceiling + walls as
+  // if thrown by the mirror ball.  One Points object; the pattern rotates
+  // around the ball's axis and twinkles.
+  _buildBallSpots() {
+    const COUNT = 150;
+    const pos = new Float32Array(COUNT * 3);
+    const seed = new Float32Array(COUNT * 3);
+    for (let i = 0; i < COUNT; i++) {
+      // upper hemisphere shell around the ball (0, 5.35, -2.4)
+      // scatter inside the venue volume: ceiling + upper walls remain visible
+      pos[i * 3] = (Math.random() - 0.5) * 29;
+      pos[i * 3 + 1] = 3.2 + Math.random() * 10.4;
+      pos[i * 3 + 2] = -10.8 + Math.random() * 14.5;
+      seed[i * 3] = Math.random() * 6.283;
+      seed[i * 3 + 1] = 0.5 + Math.random() * 0.9;
+      seed[i * 3 + 2] = Math.random();
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 3));
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uSparkle: { value: 0.5 },
+        uColA: { value: new THREE.Color('#ffd9ec') },
+        uColB: { value: new THREE.Color('#8fd8ff') },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      },
+      vertexShader: /* glsl */ `
+        attribute vec3 aSeed;
+        uniform float uTime, uSparkle, uPixelRatio;
+        varying float vSeed;
+        void main() {
+          vSeed = aSeed.z;
+          // slow orbital drift around the ball (kept inside the room)
+          float ang = uTime * 0.09 + aSeed.x * 0.2;
+          vec3 p = position;
+          p.x += sin(ang * 1.7 + aSeed.z * 6.28) * 1.2;
+          p.z += cos(ang * 1.4 + aSeed.z * 6.28) * 1.0;
+          p.y += sin(ang * 2.3) * 0.4;
+          // twinkle: each speck fades in/out with its own phase
+          float tw = sin(uTime * (1.2 + aSeed.y) + aSeed.x * 2.0) * 0.5 + 0.5;
+          float vSize = (2.6 + aSeed.y * 4.2) * (0.45 + tw) * uSparkle;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_PointSize = clamp(vSize * uPixelRatio * 34.0 / max(1.0, -mv.z), 1.5, 26.0 * uPixelRatio);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        precision highp float;
+        uniform vec3 uColA, uColB;
+        varying float vSeed;
+        void main() {
+          vec2 d = gl_PointCoord - 0.5;
+          float r = dot(d, d);
+          if (r > 0.25) discard;
+          float a = smoothstep(0.25, 0.0, r);
+          vec3 col = mix(uColA, uColB, vSeed);
+          gl_FragColor = vec4(col * a * 3.2, a);
+        }
+      `,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
+    this.group.add(pts);
+    this.ballSpots = pts;
+    this.ballSpotsMat = mat;
+    this._disposables.push(geo, mat);
   }
 
   // Ground AO decals under each stack + dancer (rebuilt with the layout), and
@@ -1421,6 +1493,7 @@ export class Stage {
     if (this.uplightMat) this.uplightMat.color.set(v.led[1]);
     if (this.groundFogMat) this.groundFogMat.uniforms.uColor.value.set(v.led[1]);
     if (this.mirrorBallU) { this.mirrorBallU.uColA.value.set(v.led[0]); this.mirrorBallU.uColB.value.set(v.led[2]); }
+    if (this.ballSpotsMat) { this.ballSpotsMat.uniforms.uColA.value.set(v.led[0]); this.ballSpotsMat.uniforms.uColB.value.set(v.led[2]); }
 
     if (this.particleMat) {
       this.particleMat.uniforms.uColor.value.set(v.led[0]);
@@ -1647,6 +1720,7 @@ export class Stage {
     if (this.crowd) this.crowd.visible = !bd;
     if (this.barrier) this.barrier.visible = !bd;
     if (this.mirrorBall) this.mirrorBall.visible = !bd;
+    if (this.ballSpots) this.ballSpots.visible = !bd;
     if (this.backdropMat) this.backdropMat.visible = !bd;
     // dancers move to the left / right slots
     this._dancerSlots = bd ? DANCER_SLOTS_BACKDROP : DANCER_SLOTS;
@@ -1739,6 +1813,7 @@ export class Stage {
       if (this.particles) this.particles.visible = false;
       for (const u of this.uplights || []) u.visible = false;
       if (this.groundFog) this.groundFog.visible = false;
+      if (this.ballSpots) this.ballSpots.visible = false;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = 1.4;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 1.3 : 7;
       if (this.lightRig) this.lightRig.setLowEnd(true);
@@ -1749,6 +1824,7 @@ export class Stage {
       if (this.particles) this.particles.visible = store.get('particles');
       for (const u of this.uplights || []) u.visible = true;
       if (this.groundFog) this.groundFog.visible = true;
+      if (this.ballSpots) this.ballSpots.visible = !this.projectorMode;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = this._ledBaseIntensity ?? 1;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? (w === this.stackWashes[0] ? 1.45 : 0.7) : 9;
       if (this.lightRig) this.lightRig.setLowEnd(false);
@@ -1882,6 +1958,11 @@ export class Stage {
 
     // --- riser + barrier LED strips (vibe colour, bass/beat pulsed) ---
     if (this.uplightMat) this.uplightMat.opacity = 0.28 + this._bassAvg * 0.30 + beat * 0.26;
+    if (this.ballSpotsMat) {
+      const bu = this.ballSpotsMat.uniforms;
+      bu.uTime.value = this._t;
+      bu.uSparkle.value = 0.55 + this._bassAvg * 0.8 + beat * 0.9 + (this._dropPulse || 0) * 0.5;
+    }
     if (this.mirrorBall) {
       this.mirrorBall.rotation.y += dt * 0.22;
       this.mirrorBall.position.y = 5.35 + Math.sin(this._t * 0.9) * 0.05;

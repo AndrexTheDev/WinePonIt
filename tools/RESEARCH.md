@@ -571,3 +571,25 @@ eine Drop-Antwort, und die Turm-Spitzen endeten abrupt.
   → zu breite Platten auf Tapered Towers).
 - Perf: full 369 Calls / 214 025 Tris (inkl. Spiegel), lowEnd 101 / 63 044;
   Backdrop-Play 522 Calls.
+
+## v14 — Disco-Ball-Specks, Wristbands, Tube-Lights
+
+**Anlass:** Gap-Analyse nach v13 — der Spiegelball warf keine Lichtpunkte, die Tänzer haderten
+ohne Accessoires, die Truss war abends eine dunkle Linie.
+
+**Umsetzung (verifiziert: v6ui / v7check / v2perf → 0 Fehler):**
+- **Ball-Specks** (`Stage._buildBallSpots`): 150 Punkte im Raumvolumen
+  (x ±14.5, y 3.2–13.6, z −10.8…3.7 — bewusst INNERHALB der Wände/Decke; der erste Entwurf
+  streute auf einer Kugelschale und landete hinter der Wand). Additiver Points-Shader:
+  Orbit-Drift (`sin/cos` mit aSeed), Twinkle `sin(uTime·(1.2+aSeed.y)+aSeed.x·2)`,
+  `gl_PointSize` mit `uSparkle` (0.55 + bass·0.8 + beat·0.9 + drop·0.5), Farbe mix Vibe
+  led[0]/led[2]. Projektor-Modus + lowEnd aus.
+- **Wristbands** (`DancerGLB._decorateWrists`): Torus (0.085/0.022) an den Bones `wrist.l`/`wrist.r`
+  (Namen im Rig: `wrist.l`, `wrist.r`), Basis = Outfit-Farbe mit 35 % Weiß; `update()` skaliert
+  die Farbe mit `0.45 + beatPulse·0.9 + bass·0.35 + dropPulse·0.6` (ohne Audio 0.18);
+  `setOutfit()` zieht die Farbe nach; Geometrie wird in `dispose()` freigegeben.
+- **Tube-Lights** (`LightRig._buildTubeLights`): 4 Balken (0.07×0.07×1.05) unter dem hinteren
+  Träger bei x −6.0/−2.4/2.4/6.0, Rotation 90°; Farb-Chase `mix(v.lamp, v.rim, (tt·0.35+i·0.25)%1)`
+  mit 25 % Weiß, Helligkeit `preset.beams·intensity·(0.55+energy·0.5+kick·0.45+drop·0.5)`;
+  lowEnd aus.
+- Perf: full 375 Calls / 214 697 Tris (inkl. Spiegel), lowEnd 103 / 63 380.

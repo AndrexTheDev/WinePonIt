@@ -35,6 +35,8 @@ async function loadTemplate(url) {
   return _template;
 }
 
+const _wristTmp = new THREE.Color();
+
 export class DancerGLB {
   constructor({ outfit = '#ff2d75', skin = '#c98d5a', seed = 0 } = {}) {
     this.seed = seed;
@@ -99,6 +101,7 @@ export class DancerGLB {
     // chibi mannequin → give each dancer a hair style + eyes attached to the
     // head bone (so they follow all animations) and shrink the oversized head
     this._decorateHead(root, matHair, skinCol, seed);
+    this._decorateWrists(root);
 
     this.mixer = new THREE.AnimationMixer(root);
     this.clips = {};
@@ -228,6 +231,30 @@ export class DancerGLB {
     g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
   }
 
+  // Glowing wristbands on both wrists (club classic): thin torus rings bound
+  // to the wrist bones so they follow every animation; brightness pulses with
+  // the beat (driven from update()).
+  _decorateWrists(root) {
+    const wl = root.getObjectByName('wristl') || root.getObjectByName('wrist.l');
+    const wr = root.getObjectByName('wristr') || root.getObjectByName('wrist.r');
+    if (!wl && !wr) return;
+    this._wristBase = new THREE.Color(this._outfitHex).lerp(new THREE.Color('#ffffff'), 0.35);
+    const mat = new THREE.MeshBasicMaterial({ color: this._wristBase.clone(), toneMapped: false });
+    this._wristMat = mat;
+    if (this._ownedMats) this._ownedMats.push(mat);
+    const geo = new THREE.TorusGeometry(0.085, 0.022, 6, 14);
+    for (const bone of [wl, wr]) {
+      if (!bone) continue;
+      const ring = new THREE.Mesh(geo, mat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.02;
+      ring.scale.setScalar(1.0);
+      ring.frustumCulled = false;
+      bone.add(ring);
+    }
+    this._wristGeo = geo;
+  }
+
   // --- style / mixer control -------------------------------------------------
 
   _startSequence(styleName) {
@@ -279,6 +306,7 @@ export class DancerGLB {
 
   setOutfit(hex) {
     this._outfitHex = hex;
+    if (this._wristBase) this._wristBase.set(hex).lerp(new THREE.Color('#ffffff'), 0.35);
     if (!this.mats) return;
     this.mats.outfit.color.set(hex);
     this.mats.outfitDark.color.set(hex).multiplyScalar(0.45);
@@ -329,6 +357,10 @@ export class DancerGLB {
       this._applyRoot();
       return;
     }
+    if (this._wristMat) {
+      const lvl = playing ? 0.45 + this.beatPulse * 0.9 + bass * 0.35 + this.dropPulse * 0.6 : 0.18;
+      if (this._wristBase) this._wristMat.color.copy(this._wristBase).multiplyScalar(lvl);
+    }
     if (this._styleBlend < 1) this._styleBlend = Math.min(1, this._styleBlend + dt / 0.3);
 
     // Tempo: energy + bass nudge the clip rate.  Without audio the dancer
@@ -360,6 +392,8 @@ export class DancerGLB {
       this._hairShell.geometry?.dispose();
       this._hairShell = null;
     }
+    this._wristGeo?.dispose?.();
+    this._wristGeo = null;
     if (this._headExtra) {
       this._headExtra.traverse((o) => { if (o.isMesh) o.geometry?.dispose(); });
       this._headExtra = null;

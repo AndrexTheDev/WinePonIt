@@ -156,6 +156,13 @@ the render frame rate:
   chord instead of floating.
 - **Drop feedback**: the LED wall gets an expanding ring wave (`uDrop`), the dust motes burst
   up and outward on drops, confetti kicks in; all fed by the stage-wide drop pulse.
+- **Ball light specks**: 150 additive points scattered through the venue volume as if thrown
+  by the mirror ball — drifting orbit + individual twinkle (bass/beat/drop driven, vibe
+  colours), hidden in projector mode and low-end.
+- **Wristbands**: glowing tori on both wrist bones of every dancer (outfit colour, brightened),
+  brightness follows the beat/bass/drop — the light follows every arm animation.
+- **Truss tube lights**: 4 slim LED bars under the back truss with a slow vibe-colour chase,
+  bass pulsed, off in low-end.
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts
