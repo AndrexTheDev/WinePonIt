@@ -93,6 +93,24 @@ export class SpeakerStack {
       e.phases = e.base.map((b, i) => ((b.x * 7.3 + b.y * 3.1 + i * 1.7) % 6.283));
     }
 
+    // LED accent strips along both vertical edges of the tower (pulsing with
+    // the palette colour — reads as a lit speaker column in the dark)
+    // NOTE: Box3.setFromObject is in WORLD space — subtract the stack's own
+    // group position so the strips sit flush on the tower (local coords).
+    const bb = new THREE.Box3().setFromObject(group);
+    const gp = this.group.position;
+    const minX = bb.min.x - gp.x, maxX = bb.max.x - gp.x, maxY = bb.max.y - gp.y;
+    const edgeMat = new THREE.MeshBasicMaterial({ color: this.palette.clone(), toneMapped: false });
+    const edgeGeo = new THREE.BoxGeometry(0.018, Math.max(0.5, maxY - 0.12), 0.018);
+    this.edgeMat = edgeMat;
+    this.edgeStrips = [];
+    for (const ex of [minX - 0.012, maxX + 0.012]) {
+      const strip = new THREE.Mesh(edgeGeo, edgeMat);
+      strip.position.set(ex, (maxY + 0.1) / 2, 0.02);
+      this.group.add(strip);
+      this.edgeStrips.push(strip);
+    }
+
     this.setPalette(this.palette.getStyle());
 
     this.ready = true;
@@ -113,6 +131,7 @@ export class SpeakerStack {
 
   setPalette(hex) {
     this.palette.set(hex);
+    if (this.edgeMat) this.edgeMat.color.copy(this.palette);
     // rings are drawn with the shared glow material (see Stage); colors come from it
   }
 
@@ -163,6 +182,12 @@ export class SpeakerStack {
       }
     }
 
+    // --- LED edge strips: brightness follows the bass + kick ---
+    if (this.edgeMat) {
+      const lvl = 0.22 + this.bass * 0.45 + kick * 0.4 + drop * 0.3;
+      this.edgeMat.color.copy(this.palette).multiplyScalar(lvl);
+    }
+
     // --- stack micro-bounce + sway + kick tilt (relative to Stage-set base) ---
     if (this._baseY === undefined) this._baseY = this.group.position.y;
     if (this._baseZ === undefined) this._baseZ = this.group.position.z;
@@ -180,6 +205,8 @@ export class SpeakerStack {
   dispose() {
     for (const u of this._unsubs) u?.();
     this._unsubs = [];
+    for (const s of this.edgeStrips || []) s.geometry?.dispose();
+    this.edgeMat?.dispose?.();
     if (this.bank) {
       this.bank.traverse((o) => {
         if (o.isInstancedMesh) o.dispose?.();

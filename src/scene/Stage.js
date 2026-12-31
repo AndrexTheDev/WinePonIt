@@ -547,11 +547,13 @@ export class Stage {
 
     // ---- ground contact AO decals + back wall uplights ----
     this._buildGroundAO();
+    this._buildMirrorBall();
 
     // ---- audience side: crowd silhouettes + backdrop ----
     this._buildAudience();
 
-    // particles: floating dust/confetti motes, spawned around the stage
+    // ground fog layer + particles
+    this._buildGroundFog();
     this._buildParticles();
   }
 
@@ -799,6 +801,63 @@ export class Stage {
       color: '#000000', toneMapped: false,
       polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
     });
+  }
+
+  // Mirror ball hanging under the back truss centre: faceted metal sphere that
+  // picks up the club IBL highlights, slowly turning; hidden in projector mode
+  // (the centre column stays free for the real DJ).
+  _buildMirrorBall() {
+    // faceted sphere; each face gets a random "tile" value so the ball can
+    // twinkle like a real disco ball (the club IBL alone is too dark to read)
+    let geo = new THREE.IcosahedronGeometry(0.62, 3);
+    if (geo.index) geo = geo.toNonIndexed();
+    const pos = geo.attributes.position;
+    const tiles = new Float32Array(pos.count);
+    for (let f = 0; f < pos.count / 3; f++) {
+      const r = Math.random();
+      tiles[f * 3] = r; tiles[f * 3 + 1] = r; tiles[f * 3 + 2] = r;
+    }
+    geo.setAttribute('aTile', new THREE.BufferAttribute(tiles, 1));
+
+    const mat = new THREE.MeshStandardMaterial({
+      color: '#dfe6f2', metalness: 1.0, roughness: 0.10, envMapIntensity: 3.0, flatShading: true,
+    });
+    const mu = { uSparkle: { value: 0.4 }, uTime: { value: 0 }, uColA: { value: new THREE.Color('#ff2d75') }, uColB: { value: new THREE.Color('#8fd8ff') } };
+    this.mirrorBallU = mu;
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uSparkle = mu.uSparkle;
+      shader.uniforms.uTime = mu.uTime;
+      shader.uniforms.uColA = mu.uColA;
+      shader.uniforms.uColB = mu.uColB;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute float aTile;\nvarying float vTile;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTile = aTile;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `#include <common>
+          varying float vTile;
+          uniform float uSparkle, uTime;
+          uniform vec3 uColA, uColB;`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          // per-tile twinkle: tiles flash in a drifting phase pattern
+          float tw = sin(uTime * 3.1 + vTile * 40.0) * 0.5 + 0.5;
+          float hi = smoothstep(0.55, 1.0, tw) * step(0.35, vTile);
+          vec3 spCol = mix(mix(uColA, uColB, vTile), vec3(1.0), 0.45);
+          totalEmissiveRadiance += spCol * hi * uSparkle * (0.35 + 0.65 * pow(vTile, 2.0));`);
+    };
+    mat.customProgramCacheKey = () => 'wp-mirrorball-v1';
+
+    const ball = new THREE.Mesh(geo, mat);
+    ball.position.set(0, 5.35, -2.4);
+    this.group.add(ball);
+    // chain from the truss down to the ball
+    const chainGeo = new THREE.CylinderGeometry(0.018, 0.018, 1.45, 6);
+    const chainMat = new THREE.MeshStandardMaterial({ color: '#2b2d36', roughness: 0.45, metalness: 0.9, envMapIntensity: 0.6 });
+    const chain = new THREE.Mesh(chainGeo, chainMat);
+    chain.position.set(0, 6.85, -2.4);
+    this.group.add(chain);
+    this.mirrorBall = ball;
+    this.mirrorBallMat = mat;
+    this._disposables.push(geo, mat, chainGeo, chainMat);
   }
 
   // Ground AO decals under each stack + dancer (rebuilt with the layout), and
@@ -1072,6 +1131,61 @@ export class Stage {
     ca.phoneIM.instanceMatrix.needsUpdate = true;
   }
 
+  // Drifting ground fog: a big plane just above the floor with scrolling fbm
+  // noise, additive and low opacity, faded out at the edges and in low-end.
+  _buildGroundFog() {
+    const geo = new THREE.PlaneGeometry(34, 14, 1, 1);
+    geo.rotateX(-Math.PI / 2);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Color('#7a6cff') },
+        uOpacity: { value: 0.07 },
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        precision highp float;
+        uniform float uTime, uOpacity;
+        uniform vec3 uColor;
+        varying vec2 vUv;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float n(vec2 p){
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x),
+                     mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y);
+        }
+        float fbm(vec2 p){
+          float v = 0.0, a = 0.5;
+          for (int i = 0; i < 4; i++) { v += a * n(p); p = p * 2.03 + vec2(11.3, 7.1); a *= 0.5; }
+          return v;
+        }
+        void main() {
+          vec2 p = vUv * vec2(6.0, 2.6) + vec2(uTime * 0.035, uTime * 0.011);
+          float f = fbm(p) * 0.75 + fbm(p * 2.1 - uTime * 0.02) * 0.25;
+          float edge = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x)
+                     * smoothstep(0.0, 0.22, vUv.y) * smoothstep(1.0, 0.78, vUv.y);
+          float a = smoothstep(0.35, 0.85, f) * edge * uOpacity;
+          gl_FragColor = vec4(uColor * a, 1.0);
+        }
+      `,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(0, 0.32, 0.4);
+    mesh.renderOrder = 4;
+    this.group.add(mesh);
+    this.groundFog = mesh;
+    this.groundFogMat = mat;
+    this._disposables.push(geo, mat);
+  }
+
   _buildParticles() {
     const COUNT = 550;
     const pos = new Float32Array(COUNT * 3);
@@ -1276,6 +1390,8 @@ export class Stage {
       this.barrierLedMat.color.set(v.led[2]);
     }
     if (this.uplightMat) this.uplightMat.color.set(v.led[1]);
+    if (this.groundFogMat) this.groundFogMat.uniforms.uColor.value.set(v.led[1]);
+    if (this.mirrorBallU) { this.mirrorBallU.uColA.value.set(v.led[0]); this.mirrorBallU.uColB.value.set(v.led[2]); }
 
     if (this.particleMat) {
       this.particleMat.uniforms.uColor.value.set(v.led[0]);
@@ -1501,6 +1617,7 @@ export class Stage {
     for (const sc of this.screens || []) sc.group.visible = bd;
     if (this.crowd) this.crowd.visible = !bd;
     if (this.barrier) this.barrier.visible = !bd;
+    if (this.mirrorBall) this.mirrorBall.visible = !bd;
     if (this.backdropMat) this.backdropMat.visible = !bd;
     // dancers move to the left / right slots
     this._dancerSlots = bd ? DANCER_SLOTS_BACKDROP : DANCER_SLOTS;
@@ -1592,6 +1709,7 @@ export class Stage {
       for (const h of this.haze) h.mesh.visible = false;
       if (this.particles) this.particles.visible = false;
       for (const u of this.uplights || []) u.visible = false;
+      if (this.groundFog) this.groundFog.visible = false;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = 1.4;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 1.3 : 7;
       if (this.lightRig) this.lightRig.setLowEnd(true);
@@ -1601,6 +1719,7 @@ export class Stage {
       for (const h of this.haze) h.mesh.visible = true;
       if (this.particles) this.particles.visible = store.get('particles');
       for (const u of this.uplights || []) u.visible = true;
+      if (this.groundFog) this.groundFog.visible = true;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = this._ledBaseIntensity ?? 1;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? (w === this.stackWashes[0] ? 1.45 : 0.7) : 9;
       if (this.lightRig) this.lightRig.setLowEnd(false);
@@ -1733,9 +1852,26 @@ export class Stage {
 
     // --- riser + barrier LED strips (vibe colour, bass/beat pulsed) ---
     if (this.uplightMat) this.uplightMat.opacity = 0.28 + this._bassAvg * 0.30 + beat * 0.26;
+    if (this.mirrorBall) {
+      this.mirrorBall.rotation.y += dt * 0.22;
+      this.mirrorBall.position.y = 5.35 + Math.sin(this._t * 0.9) * 0.05;
+      this.mirrorBall.scale.setScalar(1 + beat * 0.025);
+      if (this.mirrorBallMat) this.mirrorBallMat.envMapIntensity = 2.0 + this._bassAvg * 0.9 + beat * 0.7;
+      if (this.mirrorBallU) {
+        this.mirrorBallU.uTime.value = this._t;
+        this.mirrorBallU.uSparkle.value = 0.35 + this._bassAvg * 0.9 + beat * 1.1 + (this._dropPulse || 0) * 0.8;
+      }
+    }
     const edgePulse = 0.55 + this._bassAvg * 0.6 + beat * 0.5;
     if (this.riserLedMat) this.riserLedMat.color.copy(this._vibeRiserCol || (this._vibeRiserCol = new THREE.Color())).multiplyScalar(edgePulse);
     if (this.barrierLedMat) this.barrierLedMat.color.copy(this._vibeBarrierCol || (this._vibeBarrierCol = new THREE.Color())).multiplyScalar(0.5 + this._midAvg * 0.5 + beat * 0.45);
+
+    // --- ground fog ---
+    if (this.groundFogMat && this.groundFog.visible) {
+      const gu = this.groundFogMat.uniforms;
+      gu.uTime.value = this._t;
+      gu.uOpacity.value = 0.055 + this._bassAvg * 0.08 + beat * 0.05;
+    }
 
     // --- particles ---
     if (this.particles && this.particles.visible) {

@@ -522,3 +522,28 @@ standen ohne Fußplatten.
   (Amp ×1.5 für erhobene Arme, rotatorisches Wippen ±0.10/±0.08).
 - **Truss-Füße**: 4 Grundplatten (0.72×0.06×0.72) unter den Türmen, receiveShadow.
 - Perf: full 217 Calls / 163 061 Tris, lowEnd 91 / 62 934.
+
+## v12 — Disco-Ball, Bodennebel, Turm-LED-Kanten
+
+**Anlass:** Gap-Analyse nach v11 — der Bühnenraum hatte keinen zentralen Blickfang unter der
+Truss, der Boden wirkte trotz Spiegelung „trocken", die Türme hatten nur die driver-eigene
+Glow-Emissive, keine Kontur.
+
+**Umsetzung (verifiziert: v6ui / v7check / v2perf → 0 Fehler):**
+- **Spiegelball** (`Stage._buildMirrorBall`): Icosahedron r 0.62 (Detail 3, non-indexed,
+  flatShading, metalness 1.0, roughness 0.10, env 3.0) bei (0, 5.35, −2.4) + Kette zur
+  Truss. Pro Fläche ein Zufalls-`aTile`-Attribut; `onBeforeCompile` (cache key
+  `wp-mirrorball-v1`) injiziert nach `emissivemap_fragment`:
+  `tw = 0.5+0.5·sin(uTime·3.1 + vTile·40)`, `hi = smoothstep(0.55,1.0,tw)·step(0.35,vTile)`,
+  `totalEmissiveRadiance += spCol·hi·uSparkle·(0.35+0.65·vTile²)` mit
+  `spCol = mix(mix(uColA,uColB,vTile), vec3(1), 0.45)`. `uSparkle = 0.35 + bass·0.9 + beat·1.1
+  + drop·0.8`, Vibe-Farben. Rotation y +0.22/s, Schwebe ±0.05, Scale-Puls mit Beat.
+  Projektor-Modus: ausgeblendet (DJ-Mitte bleibt frei).
+  Achtung: GLSL1 kennt kein `.lerp()` auf vec3 → `mix()` verwenden (Shader-Fehler behoben).
+- **Bodennebel** (`_buildGroundFog`): 34×14-Plane bei y 0.32, 4-Oktaven-fbm über zwei
+  driftende Ebenen, Kanten-Fade, additiv, `uOpacity = 0.055 + bass·0.08 + beat·0.05`,
+  Vibe-Farbe, lowEnd aus.
+- **Turm-LED-Kanten** (`SpeakerStack`): 2 Leisten (0.018×H×0.018) an min/max X der lokalen
+  Box (wichtig: `Box3.setFromObject` liefert WELTkoordinaten → Gruppenposition abziehen),
+  Farbe = Palette, Helligkeit `0.22 + bass·0.45 + kick·0.4 + drop·0.3`, dispose mit Stack.
+- Perf: full 186 Calls / 138 201 Tris, lowEnd 95 / 62 982.

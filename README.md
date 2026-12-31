@@ -142,6 +142,13 @@ the render frame rate:
   skips AO decals, cables, particles, crowd and barrier (cheaper + cleaner reflection).
 - **Crowd silhouette**: instanced arms (some raised to the light, animated with the bob)
   flanking bodies, heads and phone lights; the barrier LED rail sits in front of them.
+- **Mirror ball**: faceted chrome sphere hanging under the back truss centre, twinkling with
+  per-tile emissive sparkle (bass/beat/drop driven, vibe colours, shader patched via
+  onBeforeCompile), slow rotation + sway; hidden in projector mode.
+- **Ground fog**: large additive noise-fbm plane drifting just above the floor, edge-faded,
+  bass-pulsed, off in low-end.
+- **Stack LED edge strips**: two thin emissive rails along each tower's vertical edges in the
+  palette colour, bass/kick pulsed (part of SpeakerStack, rebuilt with the layout).
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts
