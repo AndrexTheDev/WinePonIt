@@ -170,9 +170,14 @@ export class LightRig {
         },
         vertexShader: /* glsl */ `
           varying vec2 vUv;
+          varying vec3 vN;
+          varying vec3 vV;
           void main() {
             vUv = uv;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vN = normalize(normalMatrix * normal);
+            vV = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
           }
         `,
         fragmentShader: /* glsl */ `
@@ -180,10 +185,16 @@ export class LightRig {
           uniform vec3 uColor;
           uniform float uOpacity;
           varying vec2 vUv;
+          varying vec3 vN;
+          varying vec3 vV;
           void main() {
             // ConeGeometry uv.y: 1 at the apex (lamp), 0 at the mouth (floor)
             float along = pow(clamp(vUv.y, 0.0, 1.0), 2.1);
-            float a = along * uOpacity;
+            // soft volumetric falloff toward the silhouette: bright in the
+            // centre of the cone, fading at its edges (no hard triangle edges)
+            float facing = abs(dot(normalize(vN), normalize(vV)));
+            float soft = 0.30 + 0.70 * pow(facing, 1.7);
+            float a = along * uOpacity * soft;
             gl_FragColor = vec4(uColor * a, 1.0);
           }
         `,

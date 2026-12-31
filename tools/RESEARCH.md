@@ -504,3 +504,21 @@ und die Boxentürme standen ohne sichtbare Verkabelung.
   mit dem Layout neu gebaut.
 - Perf: full 200 Calls / 143 691 Tris (ohne Spiegel), lowEnd 90 / 61 374; Backdrop-Play
   485 Calls inkl. Reflektion.
+
+## v11 — Weiche Strahlkanten, Publikum mit Armen, Reflexions-Cleanup
+
+**Anlass:** Gap-Analyse nach v10 — die Kegel hatten harte Silhouettenkanten, das Publikum
+bestand nur aus „Kegeln + Kugeln", die Spiegelung zeigte AO/Deko-Kleinkram, Truss-Türme
+standen ohne Fußplatten.
+
+**Umsetzung (verifiziert: v6ui / v7check / v2perf → 0 Fehler):**
+- **Kegel-Shader (LightRig)**: `facing = |dot(N, V)|` in View-Space, `soft = 0.30 + 0.70·facing^1.7`,
+  Alpha = `along·uOpacity·soft` → Strahlen leuchten in der Mitte und blenden an der Kante
+  weich ab (kein hartes Dreieck mehr).
+- **Reflexions-Pass**: zusätzlich ausgeblendet: AO-Dekale (Stacks/Tänzer), Kabel, Partikel,
+  Konfetti, Crowd, Barrier → weniger Draws, saubereres Spiegelbild.
+- **Crowd**: 84 Arme (Cylinder r 0.030/0.038, L 0.42, InstancedMesh) an den Schultern, ~40 %
+  erhoben (Winkel −sx·0.24, rx −0.18), Rest locker seitlich; bewegen sich mit dem Bob
+  (Amp ×1.5 für erhobene Arme, rotatorisches Wippen ±0.10/±0.08).
+- **Truss-Füße**: 4 Grundplatten (0.72×0.06×0.72) unter den Türmen, receiveShadow.
+- Perf: full 217 Calls / 163 061 Tris, lowEnd 91 / 62 934.

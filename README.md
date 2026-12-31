@@ -136,7 +136,12 @@ the render frame rate:
   is kicked up by `drop` events (also feeds a stage-wide drop pulse → floor kick).
 - **Grounding & atmosphere**: soft contact-AO decals under every stack and dancer (follow the
   layout/dancer slots), speaker cables snaking from each stack to the riser, four additive
-  LED uplights washing up the back wall (bass/beat pulsed, vibe colour).
+  LED uplights washing up the back wall (bass/beat pulsed, vibe colour), truss foot plates.
+- **Volumetric beams**: the moving-head cones use a facing-based falloff (bright through the
+  centre, fading at the silhouette) instead of a flat translucent shell; the mirror pass
+  skips AO decals, cables, particles, crowd and barrier (cheaper + cleaner reflection).
+- **Crowd silhouette**: instanced arms (some raised to the light, animated with the bob)
+  flanking bodies, heads and phone lights; the barrier LED rail sits in front of them.
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts

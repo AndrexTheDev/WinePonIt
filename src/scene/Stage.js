@@ -484,6 +484,19 @@ export class Stage {
     this.group.add(chainIM, motorIM);
     this._disposables.push(chainGeo, motorGeo, chainMat);
 
+    // truss foot plates: heavy base plates + bolt pads under the four towers
+    const footGeo = new THREE.BoxGeometry(0.72, 0.06, 0.72);
+    const footMat = new THREE.MeshStandardMaterial({ color: '#181a21', roughness: 0.5, metalness: 0.8, envMapIntensity: 0.4 });
+    for (const x of [-8.8, 8.8]) {
+      for (const z of [-2.4, 4.6]) {
+        const plate = new THREE.Mesh(footGeo, footMat);
+        plate.position.set(x, 0.03, z);
+        plate.receiveShadow = true;
+        this.group.add(plate);
+      }
+    }
+    this._disposables.push(footGeo, footMat);
+
     // light rig: the moving heads / lasers / strobes now live in LightRig;
     // keep an empty lamps array for the low-end helpers
     this.lamps = [];
@@ -891,13 +904,15 @@ export class Stage {
     this.backdropMat = backdropMat;
     this._disposables.push(backdropGeo, backdropMat, tex);
 
-    // crowd: dark silhouettes in three depth rows — instanced (3 draw calls total)
+    // crowd: dark silhouettes in three depth rows — instanced meshes (bodies,
+    // heads, arms, phones) so the crowd reads as people, not bowling pins
     const bodyGeo = new THREE.CylinderGeometry(0.17, 0.24, 1.05, 7);
     const headGeo = new THREE.SphereGeometry(0.125, 8, 8);
+    const armGeo = new THREE.CylinderGeometry(0.030, 0.038, 0.42, 5);
     const crowdMat = new THREE.MeshStandardMaterial({ color: '#0b0b13', roughness: 1, metalness: 0, envMapIntensity: 0.05 });
     const phoneMat = new THREE.MeshBasicMaterial({ color: '#cfe9ff', toneMapped: false });
     const phoneGeo = new THREE.SphereGeometry(0.035, 6, 6);
-    this._disposables.push(bodyGeo, headGeo, crowdMat, phoneMat, phoneGeo);
+    this._disposables.push(bodyGeo, headGeo, armGeo, crowdMat, phoneMat, phoneGeo);
 
     // deterministic pseudo-random so the crowd doesn't reshuffle on rebuild
     let seed = 1337;
@@ -907,6 +922,7 @@ export class Stage {
     };
     const bodies = [];
     const heads = [];
+    const arms = [];
     const phones = [];
     for (let row = 0; row < 3; row++) {
       const z = 7.4 + row * 1.5;
@@ -917,6 +933,18 @@ export class Stage {
         const bz = z + (rnd() - 0.5) * 0.4;
         bodies.push({ x, y: h * 0.52, z: bz, sy: h });
         heads.push({ x, y: h * 1.06 + 0.16, z: bz });
+        // arms: some raised to the light (a real audience gesture), other relaxed
+        // (cylinder is centred → anchor at the shoulder, slightly tilted outward)
+        const raised = rnd() < 0.4;
+        for (const sx of [-1, 1]) {
+          arms.push({
+            x: x + sx * (raised ? 0.26 : 0.245),
+            y: raised ? h * 1.10 : h * 0.60,
+            z: bz + (raised ? -0.03 : 0.02),
+            rz: raised ? -sx * 0.24 : -sx * 0.10,
+            rx: raised ? -0.18 : 0.04,
+          });
+        }
         if (rnd() < 0.3) {
           phones.push({ x: x + (rnd() - 0.5) * 0.3, y: h + 0.55 + rnd() * 0.25, z: bz - 0.15 });
         }
@@ -975,15 +1003,25 @@ export class Stage {
     };
     const bodyIM = mkInstanced(bodyGeo, crowdMat, bodies, (d, it) => d.scale.set(1, it.sy, 1));
     const headIM = mkInstanced(headGeo, crowdMat, heads);
+    const armIM = mkInstanced(armGeo, crowdMat, arms, (d, it) => {
+      d.rotation.set(it.rx, 0, it.rz);
+      d.scale.set(1, 1, 1);
+    });
     const phoneIM = mkInstanced(phoneGeo, phoneMat, phones);
 
-    // per-person phase for the bass-synced crowd bob (phones bob along)
+    // per-person phase for the bass-synced crowd bob (arms + phones bob along)
     bodies.forEach((b, i) => { b.phase = rnd() * Math.PI * 2; b.baseY = b.y; });
     heads.forEach((h, i) => { h.phase = bodies[i] ? bodies[i].phase : rnd() * 6.28; h.baseY = h.y; });
+    arms.forEach((a, i) => {
+      const bi = Math.floor(i / 2);
+      a.phase = bodies[bi] ? bodies[bi].phase : rnd() * 6.28;
+      a.baseY = a.y;
+      a.idx = bi;
+    });
     phones.forEach((p, i) => { p.phase = rnd() * Math.PI * 2; p.baseY = p.y; });
 
     this.crowd = crowd;
-    this._crowdAnim = { bodyIM, headIM, phoneIM, bodies, heads, phones, dummy: new THREE.Object3D() };
+    this._crowdAnim = { bodyIM, headIM, armIM, phoneIM, bodies, heads, arms, phones, dummy: new THREE.Object3D() };
     this.group.add(crowd);
   }
 
@@ -1012,6 +1050,17 @@ export class Stage {
       ca.headIM.setMatrixAt(i, d.matrix);
     });
     ca.headIM.instanceMatrix.needsUpdate = true;
+    if (ca.armIM) {
+      ca.arms.forEach((a, i) => {
+        const dy = Math.sin(t * 3.1 + a.phase) * amp * (a.rz !== 0 && Math.abs(a.rz) > 0.25 ? 1.5 : 1.0);
+        d.position.set(a.x, a.baseY + dy, a.z);
+        d.rotation.set(a.rx + Math.sin(t * 3.1 + a.phase) * 0.10, 0, a.rz + Math.sin(t * 2.3 + a.phase) * 0.08);
+        d.scale.set(1, 1, 1);
+        d.updateMatrix();
+        ca.armIM.setMatrixAt(i, d.matrix);
+      });
+      ca.armIM.instanceMatrix.needsUpdate = true;
+    }
     ca.phones.forEach((p, i) => {
       const dy = Math.sin(t * 3.1 + p.phase) * amp * 1.4 + Math.sin(t * 6.0 + p.phase) * 0.02;
       d.position.set(p.x + Math.sin(t * 1.9 + p.phase) * 0.03, p.baseY + dy, p.z);
@@ -1302,9 +1351,17 @@ export class Stage {
     pm.elements[10] = clip.z + 1.0;
     pm.elements[14] = clip.w;
 
-    // hide everything lying on the floor plane itself
+    // hide everything lying on the floor plane itself + everything that should
+    // not show up in the mirror (AO decals, tiny cables, particles, crowd)
     const hidden = [this.floorMesh, this.floorGrid, this.floorRing, this.floorRing2, this.lightPool].filter(Boolean);
     for (const p of this.lightRig?.pools || []) if (p.mesh.visible) hidden.push(p.mesh);
+    for (const a of this.stackAO || []) if (a.visible) hidden.push(a);
+    for (const a of this.dancerAO || []) if (a && a.visible) hidden.push(a);
+    for (const c of this.stackCables || []) if (c.visible) hidden.push(c);
+    if (this.particles?.visible) hidden.push(this.particles);
+    if (this.confetti?.visible) hidden.push(this.confetti);
+    if (this.crowd?.visible) hidden.push(this.crowd);
+    if (this.barrier?.visible) hidden.push(this.barrier);
     const prevVis = hidden.map((o) => o.visible);
     hidden.forEach((o) => { o.visible = false; });
     const prevShadowAuto = renderer.shadowMap.autoUpdate;
