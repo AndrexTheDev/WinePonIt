@@ -65,7 +65,7 @@ export function toast(msg, ms = 2200) {
   toastTimer = setTimeout(() => el.classList.remove('on'), ms);
 }
 
-export function initUI({ audio, stage, cameraDirector, postfx }) {
+export function initUI({ audio, stage, cameraDirector, postfx, exporter }) {
   // =========================================================================
   // Generic bindings
   // =========================================================================
@@ -404,6 +404,32 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
     });
     store.subscribe('customTower', renderTower);
     renderTower();
+  }
+
+  // ---- export: PNG snapshot + WebM clip (v18) ----
+  const btnSnap = $('btn-snap');
+  const btnRec = $('btn-rec');
+  if (btnSnap && exporter) {
+    btnSnap.addEventListener('click', () => {
+      exporter.requestSnapshot();
+      toast('Snapshot gespeichert');
+    });
+  }
+  if (btnRec && exporter) {
+    if (!exporter.canRecord()) {
+      btnRec.disabled = true;
+      btnRec.title = 'MediaRecorder / captureStream nicht verfügbar';
+    }
+    const syncRec = (on) => {
+      btnRec.textContent = on ? '■ Aufnahme stoppen' : 'Clip aufnehmen';
+      btnRec.classList.toggle('active', !!on);
+      toast(on ? 'Aufnahme läuft' : 'Clip gespeichert');
+    };
+    exporter.onStateChange(syncRec);
+    btnRec.addEventListener('click', () => {
+      if (exporter.recording) exporter.stop();
+      else if (!exporter.start()) toast('Aufnahme nicht verfügbar');
+    });
   }
 
   // ---- reference image → tower palette (v17) ----
