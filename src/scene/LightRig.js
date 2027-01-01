@@ -244,7 +244,11 @@ export class LightRig {
     this._ownedGeos.push(geo);
     this._ownedMats.push(mat);
     this.tubes = [];
-    for (const [x, z] of [[-6.0, -2.25], [-2.4, -2.25], [2.4, -2.25], [6.0, -2.25]]) {
+    const spots = [
+      [-6.0, -2.25], [-2.4, -2.25], [2.4, -2.25], [6.0, -2.25],
+      [-4.4, 4.75], [0.0, 4.75], [4.4, 4.75],
+    ];
+    for (const [x, z] of spots) {
       const tube = new THREE.Mesh(geo, mat);
       tube.position.set(x, TRUSS_Y - 0.30, z);
       tube.rotation.y = Math.PI / 2;

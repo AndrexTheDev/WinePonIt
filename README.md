@@ -161,8 +161,14 @@ the render frame rate:
   colours), hidden in projector mode and low-end.
 - **Wristbands**: glowing tori on both wrist bones of every dancer (outfit colour, brightened),
   brightness follows the beat/bass/drop — the light follows every arm animation.
-- **Truss tube lights**: 4 slim LED bars under the back truss with a slow vibe-colour chase,
-  bass pulsed, off in low-end.
+- **Truss tube lights**: 7 slim LED bars — 4 under the back truss, 3 under the front truss —
+  with a slow vibe-colour chase, bass pulsed, off in low-end.
+- **VU side columns**: two tall vertical LED columns flanking the LED wall (inside the stage
+  box, x ±11.05) — 26 stacked segments lit from the bottom by bass/beat/drop, with an idle
+  level of ~35 % so they stay readable without audio, pixel mask, sparkle dots and additive
+  glow; hidden in low-end.
+- **Confetti cannons**: two dark barrels on the riser flanks (x ±5.0) that tilt up on a drop;
+  a coloured flash ring (vibe colour, `led[0]`) snaps to full opacity on the drop pulse.
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts

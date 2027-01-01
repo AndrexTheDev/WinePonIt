@@ -593,3 +593,29 @@ ohne Accessoires, die Truss war abends eine dunkle Linie.
   mit 25 % Weiß, Helligkeit `preset.beams·intensity·(0.55+energy·0.5+kick·0.45+drop·0.5)`;
   lowEnd aus.
 - Perf: full 375 Calls / 214 697 Tris (inkl. Spiegel), lowEnd 103 / 63 380.
+
+## v15 — VU-Säulen, Konfetti-Kanonen, Front-Tube-Lights
+
+**Anlass:** Gap-Analyse nach v14 — die LED-Wand hatte keine vertikale Entsprechung an den
+Seiten, Drops kündigten sich nur über Konfetti/Partikel an, und der vordere Träger lag im
+Dunkeln.
+
+**Umsetzung (verifiziert: v6ui / v7check / v6beat / v9drop / v2perf → 0 Fehler):**
+- **VU-Säulen** (`Stage._buildSideColumns`): zwei Plane-Geometrien 0.95 × 8.4 bei
+  (±11.05, 4.35, −8.3), renderOrder 2, additiver Shader mit 26 Segmenten,
+  `lvl = idle(0.34 + 0.06·sin(uTime·1.1 + sn·6)) + uBass·0.60 + uBeat·0.10 + uDrop·0.12`,
+  `lit = step(sn, lvl)` (füllt von unten), Pixel-Maske `fract(uv.x·4)`,
+  `bright = (0.45 + 0.70·sn)·(0.62 + uBass·0.8 + uBeat·0.6)`, Sparkle-Dots
+  `step(0.986, hash(seg·12.7 + floor(uTime·8)))`, Kanten-Fade, Farbe mix vibe led[0]/led[2].
+  Aus in lowEnd, in `_applyProjector` explizit an/aus.
+- **Konfetti-Kanonen** (`Stage._buildCannons`): 2 × (Cylinder 0.15/0.19×0.62 + Torus-Ring
+  0.165/0.028 @ y 0.33), Basis (±5.0, 0.52, −3.80), `rotation.z = ∓0.42`;
+  Ring-Opacity `min(1, drop·1.6)`, Kanone hebt sich um `max(0, drop·0.12)`; Ring-Farbe
+  = `v.led[0]` aus `_applyVibe` (Guard `_vibeCannonCol`).
+- **7 Tube-Lights** (`LightRig._buildTubeLights`): zusätzlich zum hinteren Träger drei Balken
+  vorn bei x −4.4 / 0.0 / 4.4 (z 4.75), gleiche Chase-Logik.
+- Sichtbarkeitskontrolle: Wide-Kamera-Frustum endet bei ~|x| 9 in z −4; die Kanonen lagen
+  bei x ±11.6 komplett außerhalb (Projektion x −532/1812 px) → auf ±5.0 verschoben; die
+  Säulen lagen bei ±13.35 außerhalb → 11.05, Breite 0.62 → 0.95.
+- Perf: full 387 Calls / 215 569 Tris (v2dbg, inkl. Spiegel), lowEnd 107 / 63 812;
+  Backdrop-Play 555 Calls (v6beat).

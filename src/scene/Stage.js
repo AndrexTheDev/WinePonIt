@@ -573,6 +573,8 @@ export class Stage {
     this._buildGroundAO();
     this._buildMirrorBall();
     this._buildBallSpots();
+    this._buildSideColumns();
+    this._buildCannons();
 
     // ---- audience side: crowd silhouettes + backdrop ----
     this._buildAudience();
@@ -697,6 +699,84 @@ export class Stage {
     mkInstanced(tubeGeo, chords);
     mkInstanced(diagGeo, diags);
     this.trussCounts = { chords: chords.length, diags: diags.length };
+  }
+
+  // Two tall vertical VU LED columns flanking the LED wall: stacked segment
+  // bars lit from the bottom by bass with beat flashes and sparkle dots.
+  _buildSideColumns() {
+    const makeMat = () => new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 }, uBass: { value: 0 }, uBeat: { value: 0 }, uDrop: { value: 0 },
+        uColA: { value: new THREE.Color('#ff2d75') }, uColB: { value: new THREE.Color('#00e5ff') },
+      },
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+      `,
+      fragmentShader: /* glsl */ `
+        precision highp float;
+        varying vec2 vUv;
+        uniform float uTime, uBass, uBeat, uDrop;
+        uniform vec3 uColA, uColB;
+        float hash(float n){ return fract(sin(n) * 43758.5453); }
+        void main() {
+          vec2 uv = vUv;
+          float nSeg = 26.0;
+          float seg = floor(uv.y * nSeg);
+          float f = fract(uv.y * nSeg);
+          float sn = seg / nSeg;
+          // without audio the bar idles at ~35 % so the graphic stays readable
+          float idle = 0.34 + 0.06 * sin(uTime * 1.1 + sn * 6.0);
+          float lvl = idle + uBass * 0.60 + uBeat * 0.10 + uDrop * 0.12;
+          float lit = step(sn, lvl);
+          float mx = fract(uv.x * 4.0);
+          float px = step(0.10, mx) * step(mx, 0.90) * step(0.14, f) * step(f, 0.86);
+          float bright = (0.45 + 0.70 * sn) * (0.62 + uBass * 0.8 + uBeat * 0.6);
+          vec3 col = mix(uColB, uColA, sn) * lit * px * bright;
+          float spark = step(0.986, hash(seg * 12.7 + floor(uTime * 8.0))) * px * (0.35 + uBeat * 1.2 + uDrop);
+          col += uColA * spark;
+          float edge = smoothstep(0.0, 0.12, uv.x) * smoothstep(1.0, 0.88, uv.x);
+          gl_FragColor = vec4(col * edge * 1.25, 1.0);
+        }
+      `,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    });
+    const geo = new THREE.PlaneGeometry(0.95, 8.4, 1, 1);
+    this.sideColumns = [];
+    for (const sx of [-1, 1]) {
+      const mat = makeMat();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(sx * 11.05, 4.35, -8.3);
+      mesh.renderOrder = 2;
+      this.group.add(mesh);
+      this.sideColumns.push({ mesh, mat });
+      this._disposables.push(mat);
+    }
+    this._disposables.push(geo);
+  }
+
+  // Confetti cannons on the riser flanks: twin barrels with a flash ring that
+  // fires on drops.
+  _buildCannons() {
+    const barrelMat = new THREE.MeshStandardMaterial({ color: '#15161d', roughness: 0.5, metalness: 0.75, envMapIntensity: 0.4 });
+    const barrelGeo = new THREE.CylinderGeometry(0.15, 0.19, 0.62, 12);
+    const ringGeo = new THREE.TorusGeometry(0.165, 0.028, 6, 14);
+    const ringMat = new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false, transparent: true, opacity: 0 });
+    this.cannons = [];
+    for (const sx of [-1, 1]) {
+      const g = new THREE.Group();
+      const barrel = new THREE.Mesh(barrelGeo, barrelMat);
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.33;
+      g.add(barrel, ring);
+      g.position.set(sx * 5.0, 0.52, -3.80);
+      g.rotation.z = -sx * 0.42;
+      this.group.add(g);
+      this.cannons.push({ group: g, ring, baseY: 0.52 });
+    }
+    this.cannonRingMat = ringMat;
+    this._disposables.push(barrelGeo, ringGeo, barrelMat, ringMat);
   }
 
   // Two large VJ screens left + right of the stage for the projector backdrop.
@@ -1494,6 +1574,11 @@ export class Stage {
     if (this.groundFogMat) this.groundFogMat.uniforms.uColor.value.set(v.led[1]);
     if (this.mirrorBallU) { this.mirrorBallU.uColA.value.set(v.led[0]); this.mirrorBallU.uColB.value.set(v.led[2]); }
     if (this.ballSpotsMat) { this.ballSpotsMat.uniforms.uColA.value.set(v.led[0]); this.ballSpotsMat.uniforms.uColB.value.set(v.led[2]); }
+    for (const c of this.sideColumns || []) {
+      c.mat.uniforms.uColA.value.set(v.led[0]);
+      c.mat.uniforms.uColB.value.set(v.led[2]);
+    }
+    if (this.cannonRingMat) this.cannonRingMat.color.set(v.led[0]);
 
     if (this.particleMat) {
       this.particleMat.uniforms.uColor.value.set(v.led[0]);
@@ -1814,6 +1899,7 @@ export class Stage {
       for (const u of this.uplights || []) u.visible = false;
       if (this.groundFog) this.groundFog.visible = false;
       if (this.ballSpots) this.ballSpots.visible = false;
+      for (const c of this.sideColumns || []) c.mesh.visible = false;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = 1.4;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? 1.3 : 7;
       if (this.lightRig) this.lightRig.setLowEnd(true);
@@ -1825,6 +1911,7 @@ export class Stage {
       for (const u of this.uplights || []) u.visible = true;
       if (this.groundFog) this.groundFog.visible = true;
       if (this.ballSpots) this.ballSpots.visible = !this.projectorMode;
+      for (const c of this.sideColumns || []) c.mesh.visible = true;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = this._ledBaseIntensity ?? 1;
       for (const w of this.stackWashes || []) w.intensity = w.isDirectionalLight ? (w === this.stackWashes[0] ? 1.45 : 0.7) : 9;
       if (this.lightRig) this.lightRig.setLowEnd(false);
@@ -1958,6 +2045,21 @@ export class Stage {
 
     // --- riser + barrier LED strips (vibe colour, bass/beat pulsed) ---
     if (this.uplightMat) this.uplightMat.opacity = 0.28 + this._bassAvg * 0.30 + beat * 0.26;
+    for (const c of this.sideColumns || []) {
+      const u = c.mat.uniforms;
+      u.uTime.value = this._t;
+      u.uBass.value = this._bassAvg;
+      u.uBeat.value = beat;
+      u.uDrop.value = this._dropPulse || 0;
+    }
+    if (this.cannonRingMat) {
+      const dp = this._dropPulse || 0;
+      this.cannonRingMat.opacity = Math.min(1, dp * 1.6);
+      if (this._vibeCannonCol) this._vibeCannonRing = this._vibeCannonCol;
+      for (const cn of this.cannons) {
+        cn.group.position.y = cn.baseY + Math.max(0, dp * 0.12);
+      }
+    }
     if (this.ballSpotsMat) {
       const bu = this.ballSpotsMat.uniforms;
       bu.uTime.value = this._t;
