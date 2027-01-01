@@ -442,3 +442,14 @@ body.projector #panel.peek {
 body.projector { cursor: none; }
 body.projector.ui-visible { cursor: default; }
 body.projector #toast { opacity: 0 !important; }
+
+/* v17 — reference-image palette swatches */
+.ref-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: -2px;
+  margin-right: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}

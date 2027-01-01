@@ -538,6 +538,10 @@ export class LightRig {
     }
     if (this.laserMat) {
       this.laserMat.opacity = Math.min(1, laserAmt * (0.55 + kick * 0.45 + drop * 0.5));
+      // v17: lasers pick up the vibe's rim/led colour (tinted toward white)
+      const tint = (v.led && v.led[2]) || v.rim || '#2fe6ff';
+      _c.set(tint).lerp(_white, 0.25);
+      this.laserMat.color.copy(_c);
     }
 
     // --- strobes ---

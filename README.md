@@ -176,6 +176,14 @@ the render frame rate:
   a per-phone twinkle phase plus bass/beat pulse makes the screens flicker independently.
 - **Ground-fog drop wave**: the ground fog shader gets a `uDrop` ring that expands outward
   from the floor centre on drops (fog brightens inside the ring).
+- **Reference image → tower palette** (`src/ui/refPalette.js`): upload any image in the
+  tower builder — the canvas pixels are downscaled to 48², binned into a colour histogram
+  (vivid colours weighted higher), greedily merged into up to 3 dominant colours, and each
+  is mapped to the nearest cabinet scheme (`accent` hex, redmean distance). The panel shows
+  the colour swatches + scheme names; **Vorschläge übernehmen** writes the suggestions into
+  the custom tower (per level, cycling) or into the colour picker when no tower is built.
+- **Laser tint**: the laser fans now take the vibe's `led[2]` colour (25 % toward white)
+  instead of a fixed green→cyan gradient, so they match Neon / Sunset / Ice / Mono.
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts
@@ -284,7 +292,7 @@ tools/reports/              CI reports (runner → branch return channel)
 - Character choice is the neutral KayKit mannequin; KayKit adventurers / Quaternius clips can be
   swapped in via `tools/blender/merge_kaykit.py` (see `tools/RESEARCH.md`).
 - Tower builder is live in the panel (kind × scheme per level, persisted, 26 kinds × 35 schemes).
-  Loading the user's own reference images to pick colours automatically is the remaining idea.
+  Reference images can now suggest colours (`refPalette.js`: dominant colours → nearest scheme).
 - The v6 pro cabinets are **studies** of Funktion-One (Res 2 / F-series: fully horn-loaded
   3-way tops, horn-loaded bass) and Void Acoustics (Air Motion: sculpted conical fibreglass
   horns on an open steel skeleton frame; Hyperfold / Incubus-style folded bass and 21″ subs),

@@ -193,6 +193,13 @@
                 <button type="button" id="towerReset" class="btn">Reset</button>
               </div>
               <div id="towerPreview" class="tower-preview mono small"></div>
+              <div class="row">
+                <label class="btn small file-drop" for="towerRefInput"><span>Referenzbild → Palette</span>
+                  <input id="towerRefInput" type="file" accept="image/*" hidden />
+                </label>
+                <button type="button" id="towerRefApply" class="btn small" disabled>Vorschläge übernehmen</button>
+              </div>
+              <div id="towerRefOut" class="tower-preview mono small"></div>
             </details>
             <div class="row">
               <label class="lbl">Partikel</label>

@@ -1,5 +1,6 @@
 // UI controller: binds the static HTML panel to the store / audio engine,
 // and drives the HUD + beat visualizer from the render loop (via ui.tick).
+import { extractDominantColours, suggestSchemes, rgbToHex } from './refPalette.js';
 import {
   store,
   CAMERA_PRESETS,
@@ -404,6 +405,58 @@ export function initUI({ audio, stage, cameraDirector, postfx }) {
     store.subscribe('customTower', renderTower);
     renderTower();
   }
+
+  // ---- reference image → tower palette (v17) ----
+  const refInput = $('towerRefInput');
+  const refOut = $('towerRefOut');
+  const refApply = $('towerRefApply');
+  let refSuggest = [];
+  const refSchemes = () => stage?.library?.manifest?.schemes || {};
+  refInput?.addEventListener('change', () => {
+    const f = refInput.files && refInput.files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const cols = extractDominantColours(img, { maxColours: 3 });
+      refSuggest = suggestSchemes(cols, refSchemes(), 3);
+      if (refOut) {
+        refOut.innerHTML = '';
+        cols.forEach((c, i) => {
+          const hex = rgbToHex(c);
+          const chip = document.createElement('span');
+          chip.className = 'ref-swatch';
+          chip.style.background = hex;
+          chip.title = hex;
+          refOut.appendChild(chip);
+          const lab = document.createElement('span');
+          lab.textContent = `${hex} → ${refSuggest[i] || '–'}${i < cols.length - 1 ? '  ·  ' : ''}`;
+          refOut.appendChild(lab);
+        });
+        if (!cols.length) refOut.textContent = 'Keine Farben erkannt (Bild zu dunkel?).';
+      }
+      if (refApply) refApply.disabled = !refSuggest.length;
+      if (refSuggest.length) toast('Palette erkannt: ' + refSuggest.join(', '));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      toast('Bild konnte nicht gelesen werden.');
+    };
+    img.src = url;
+  });
+  refApply?.addEventListener('click', () => {
+    if (!refSuggest.length) return;
+    const tw = store.get('customTower') || [];
+    if (tw.length) {
+      const next = tw.map((l, i) => ({ ...l, scheme: refSuggest[i % refSuggest.length] }));
+      store.set('customTower', next);
+      toast('Turm-Palette übernommen');
+    } else if (towerScheme) {
+      towerScheme.value = refSuggest[0];
+      toast('Farbe gesetzt: ' + refSuggest[0]);
+    }
+  });
   bindCheck('particles', 'particles');
   const lowEndEl = $('lowEnd');
   if (lowEndEl) {
