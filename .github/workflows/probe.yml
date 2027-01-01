@@ -1,0 +1,32 @@
+name: probe
+on:
+  push:
+    paths:
+      - '.github/workflows/probe.yml'
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe runner capabilities
+        run: |
+          {
+          echo "== blender preinstalled =="; which blender || true
+          echo "== python =="; python3 --version; pip --version
+          echo "== node =="; node --version; npm --version
+          echo "== cpu/mem =="; nproc; free -h | head -2
+          echo "== disk =="; df -h / | tail -1
+          echo "== net blender =="; curl -sI https://download.blender.org/release/Blender4.2/ | head -1
+          echo "== xvfb =="; which xvfb-run Xvfb || true
+          echo "== gpu =="; ls /dev/dri 2>/dev/null || echo "no dri"
+          } > /tmp/probe.txt 2>&1
+          mkdir -p tools/reports && cp /tmp/probe.txt tools/reports/probe.txt
+          cat /tmp/probe.txt
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/reports/probe.txt
+          git diff --cached --quiet || (git commit -m "ci: probe report [skip ci]" && git push)

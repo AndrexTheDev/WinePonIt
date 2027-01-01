@@ -1,0 +1,107 @@
+name: build-assets
+
+# Rebuilds every generated 3D asset on the GitHub Actions runner:
+#   * speaker cabinet + driver GLBs  (headless Blender 4.2 LTS, tools/blender/build_assets.py)
+#   * dancer rig GLB                 (headless Blender, tools/blender/merge_kaykit.py)
+#   * soft-renderer preview PNGs     (tools/blender/preview_assets.py, numpy rasterizer)
+# The runner commits the outputs + reports back to the branch (the sandbox
+# cannot reach Actions logs/artifacts, so the branch is the return channel).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/blender/**'
+      - 'tools/fetch_kaykit.py'
+      - '.github/workflows/build-assets.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-assets-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BLENDER_VERSION: '4.2.23'
+  BLENDER_SERIES: 'Blender4.2'
+
+jobs:
+  build-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender download
+        uses: actions/cache@v4
+        with:
+          path: ~/blender-dl
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Install Blender ${{ env.BLENDER_VERSION }} LTS (headless)
+        run: |
+          set -euo pipefail
+          BL="$HOME/blender-dl/blender-${BLENDER_VERSION}-linux-x64"
+          if [ ! -x "$BL/blender" ]; then
+            mkdir -p "$HOME/blender-dl"
+            URL="https://download.blender.org/release/${BLENDER_SERIES}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+            echo "downloading $URL"
+            curl -fsSL --retry 3 -o /tmp/blender.tar.xz "$URL"
+            tar -xJf /tmp/blender.tar.xz -C "$HOME/blender-dl"
+          fi
+          "$BL/blender" --version | head -3
+          # Blender needs a handful of X/GL runtime libs even in -b mode
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxkbcommon0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxrandr2 libgl1 libegl1 libsm6 libice6 || true
+
+      - name: Fetch CC0 KayKit animation + mannequin GLBs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/fetch_kaykit.py --out /tmp/kaykit
+
+      - name: Build speaker cabinet + driver GLBs (headless Blender)
+        run: |
+          set -euo pipefail
+          BL="$HOME/blender-dl/blender-${BLENDER_VERSION}-linux-x64/blender"
+          "$BL" -b --factory-startup --python-exit-code 1 \
+            -P tools/blender/build_assets.py -- --out public/models 2>&1 | tee /tmp/build_assets.log
+          grep -E "^\[build_assets\]" /tmp/build_assets.log
+
+      - name: Build dancer rig GLB (mannequin + 30 clips, headless Blender)
+        run: |
+          set -euo pipefail
+          BL="$HOME/blender-dl/blender-${BLENDER_VERSION}-linux-x64/blender"
+          "$BL" -b --factory-startup --python-exit-code 1 \
+            -P tools/blender/merge_kaykit.py -- \
+            --mannequin /tmp/kaykit/Mannequin_Medium.glb \
+            --anims /tmp/kaykit \
+            --out public/models/dancers/dancer_rig.glb 2>&1 | tee /tmp/merge_kaykit.log
+          grep -E "^\[merge\]" /tmp/merge_kaykit.log
+
+      - name: Soft-renderer previews (numpy, no GPU)
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet numpy pillow || python3 -m pip install --quiet --break-system-packages numpy pillow
+          python3 tools/blender/preview_assets.py --out docs/models
+
+      - name: Validate GLBs + write CI report
+        run: |
+          set -euo pipefail
+          mkdir -p tools/reports
+          python3 tools/blender/ci_report.py > tools/reports/build_assets.txt
+          cat tools/reports/build_assets.txt
+
+      - name: Commit generated assets + reports back to the branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/models docs/models tools/reports/build_assets.txt
+          if git diff --cached --quiet; then
+            echo "assets unchanged"
+          else
+            git commit -m "ci: rebuild 3D assets (cabinets, drivers, dancer rig, previews) [skip ci]"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME" || true
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi

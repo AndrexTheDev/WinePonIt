@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07060f" />
+    <title>WinePonIt — Dancehall Visualizer</title>
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage-canvas"></canvas>
+
+      <!-- ============ HUD ============ -->
+      <header id="hud">
+        <div class="hud-left">
+          <div class="brand">
+            <span class="brand-mark">WP</span>
+            <span class="brand-name">WinePonIt</span>
+          </div>
+          <div class="hud-track" id="hud-track">
+            <span id="hud-source" class="pill">kein Audio</span>
+            <span id="hud-filename" class="track-name">Datei laden oder Mikro nutzen</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="stat"><label>BPM</label><b id="hud-bpm">—</b></div>
+          <div class="stat"><label>CAM</label><b id="hud-cam">Film</b></div>
+          <div class="stat"><label>FPS</label><b id="hud-fps">60</b></div>
+          <button id="btn-toggle-panel" class="ghost" title="Steuerung zeigen/verstecken (H)">Panel</button>
+        </div>
+      </header>
+
+      <!-- ============ Beat visualizer ============ -->
+      <div id="beat-viz" aria-hidden="true">
+        <div class="beat-bar"><i id="bar-bass"></i></div>
+        <div class="beat-bar"><i id="bar-mid"></i></div>
+        <div class="beat-bar"><i id="bar-treble"></i></div>
+        <span id="beat-dot" class="beat-dot"></span>
+      </div>
+
+      <!-- ============ Control panel ============ -->
+      <aside id="panel">
+        <div class="panel-scroll">
+          <!-- AUDIO -->
+          <section class="card">
+            <h2>Audio</h2>
+            <div class="row">
+              <label class="btn primary file-drop" for="file-input">
+                <span>Datei laden</span>
+                <input id="file-input" type="file" accept="audio/*" hidden />
+              </label>
+              <button id="btn-mic" class="btn">Mikro</button>
+            </div>
+            <div class="row">
+              <button id="btn-play" class="btn big">▶ Play</button>
+              <button id="btn-stop" class="btn">■ Stop</button>
+            </div>
+            <div class="row">
+              <input id="seek" type="range" min="0" max="1000" value="0" step="1" />
+              <span id="time" class="mono small">0:00 / 0:00</span>
+            </div>
+            <div class="row">
+              <label class="lbl">Volume</label>
+              <input id="volume" type="range" min="0" max="1" step="0.01" />
+              <span id="volume-val" class="mono small">90%</span>
+            </div>
+            <div class="row">
+              <label class="lbl">Sensitivität</label>
+              <input id="sensitivity" type="range" min="0.5" max="2.2" step="0.01" />
+              <span id="sensitivity-val" class="mono small">1.0</span>
+            </div>
+            <p class="hint">Track per Drag &amp; Drop auf die Bühne ziehen geht auch. Audio bleibt lokal im Browser.</p>
+          </section>
+
+          <!-- CAMERA -->
+          <section class="card">
+            <h2>Kamera</h2>
+            <div id="camera-buttons" class="chips"></div>
+            <div class="row">
+              <label class="lbl">Cut alle</label>
+              <input id="cutEvery" type="range" min="2" max="16" step="1" />
+              <span id="cutEvery-val" class="mono small">4 Beats</span>
+            </div>
+            <p class="hint">Im Auto-Modus schneidet der Director auf Downbeats und Drops.</p>
+          </section>
+
+          <!-- EFFECTS -->
+          <section class="card">
+            <h2>Effekte &amp; Vibe</h2>
+            <div id="vibe-buttons" class="chips"></div>
+            <div class="row">
+              <label class="lbl">Bloom</label>
+              <input id="bloom" type="range" min="0" max="2" step="0.01" />
+            </div>
+            <div class="row">
+              <label class="lbl">Chromatik</label>
+              <input id="chroma" type="range" min="0" max="1" step="0.01" />
+            </div>
+            <div class="row">
+              <label class="lbl">Filmkorn</label>
+              <input id="grain" type="range" min="0" max="0.5" step="0.005" />
+            </div>
+            <div class="row">
+              <label class="lbl">Vignette</label>
+              <input id="vignette" type="range" min="0" max="1" step="0.01" />
+            </div>
+            <div class="row">
+              <label class="lbl">Kamera-Kick</label>
+              <input id="cameraKick" type="range" min="0" max="2" step="0.05" />
+              <span id="cameraKick-val" class="mono small">1.0</span>
+            </div>
+            <div class="row">
+              <label class="lbl">Boxen-Kick</label>
+              <input id="coneKick" type="range" min="0" max="2" step="0.05" />
+              <span id="coneKick-val" class="mono small">1.0</span>
+            </div>
+          </section>
+
+          <!-- LIGHT RIG -->
+          <section class="card">
+            <h2>Club-Licht</h2>
+            <div id="lightPreset-buttons" class="chips"></div>
+            <div class="row">
+              <label class="lbl">Intensität</label>
+              <input id="lightIntensity" type="range" min="0" max="2" step="0.05" />
+              <span id="lightIntensity-val" class="mono small">1.0</span>
+            </div>
+            <div class="row">
+              <label class="lbl">Moving Heads</label>
+              <input id="movingHeads" type="checkbox" />
+              <label class="lbl" style="min-width:0;margin-left:12px">Laser</label>
+              <input id="laser" type="checkbox" />
+            </div>
+            <p class="hint">Muster wechseln auf Downbeats, Strobe auf Beat/Drop.</p>
+          </section>
+
+          <!-- DANCERS -->
+          <section class="card">
+            <h2>Tänzer</h2>
+            <div class="row">
+              <label class="lbl">Anzahl</label>
+              <div class="seg" id="dancerCount-seg">
+                <button data-val="1">1</button>
+                <button data-val="2">2</button>
+                <button data-val="3">3</button>
+                <button data-val="4">4</button>
+              </div>
+            </div>
+            <div class="row">
+              <label class="lbl">Stil</label>
+              <select id="danceStyle"></select>
+            </div>
+            <div class="row">
+              <label class="lbl">Energie</label>
+              <input id="danceEnergy" type="range" min="0.3" max="2" step="0.01" />
+              <span id="danceEnergy-val" class="mono small">1.0</span>
+            </div>
+            <div class="row">
+              <label class="lbl">Outfit</label>
+              <input id="outfitColor" type="color" />
+              <label class="lbl">Haut</label>
+              <input id="skinColor" type="color" />
+            </div>
+          </section>
+
+          <!-- STAGE -->
+          <section class="card">
+            <h2>Bühne</h2>
+            <div class="row">
+              <label class="lbl">Projektor-Modus</label>
+              <input id="projectorMode" type="checkbox" />
+            </div>
+            <p class="hint">16:9-Backdrop für einen echten DJ davor: dunkle Mitte, LED-Wände links/rechts, große Türme, Tänzer links/rechts. HUD blendet sich aus (H zeigt das Panel).</p>
+            <div id="speakerLayout-buttons" class="chips"></div>
+            <div class="row">
+              <label class="lbl">Gehäuse-Look</label>
+            </div>
+            <div id="cabFinish-buttons" class="chips"></div>
+            <details class="tower-builder">
+              <summary>Turm-Baukasten (eigener Boxenturm)</summary>
+              <div class="row">
+                <label class="lbl">Box</label>
+                <select id="towerKind"></select>
+              </div>
+              <div class="row">
+                <label class="lbl">Farbe</label>
+                <select id="towerScheme"></select>
+              </div>
+              <div class="row">
+                <button type="button" id="towerAdd" class="btn">+ Ebene</button>
+                <button type="button" id="towerUndo" class="btn">Ebene weg</button>
+                <button type="button" id="towerReset" class="btn">Reset</button>
+              </div>
+              <div id="towerPreview" class="tower-preview mono small"></div>
+              <div class="row">
+                <label class="btn small file-drop" for="towerRefInput"><span>Referenzbild → Palette</span>
+                  <input id="towerRefInput" type="file" accept="image/*" hidden />
+                </label>
+                <button type="button" id="towerRefApply" class="btn small" disabled>Vorschläge übernehmen</button>
+              </div>
+              <div id="towerRefOut" class="tower-preview mono small"></div>
+            </details>
+            <div class="row">
+              <label class="lbl">Partikel</label>
+              <input id="particles" type="checkbox" />
+            </div>
+            <div class="row">
+              <label class="lbl">Low-End-Modus</label>
+              <input id="lowEnd" type="checkbox" />
+            </div>
+          </section>
+
+          <!-- PRESETS -->
+          <section class="card">
+            <h2>Presets</h2>
+            <div class="row">
+              <select id="preset-list"></select>
+              <button id="btn-preset-load" class="btn small">Laden</button>
+            </div>
+            <div class="row">
+              <input id="preset-name" type="text" placeholder="Name (z.B. Peak-Time)" />
+              <button id="btn-preset-save" class="btn small">Speichern</button>
+            </div>
+            <p class="hint">Layout wird automatisch im Browser gespeichert.</p>
+          </section>
+
+          <footer class="panel-foot">
+            <span class="mono small">Tasten: 1–7 Kamera · Space Play · H Panel · M Mikro · P Projektor · F Vollbild</span>
+          </footer>
+        </div>
+      </aside>
+
+      <!-- ============ Overlays ============ -->
+      <div id="drop-indicator">Track ablegen zum Laden</div>
+      <div id="toast"></div>
+      <div id="fatal" class="overlay-msg"></div>
+      <div id="context-lost" class="overlay-msg">WebGL-Kontext verloren – wird wiederhergestellt…</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
