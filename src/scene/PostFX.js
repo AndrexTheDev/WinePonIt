@@ -4,6 +4,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { DofPass } from './DofPass.js';
 import { store } from '../state.js';
 
 // Combined "film" pass: chromatic aberration, grain, vignette, scanline/CRT, letterbox, beat flash.
@@ -83,11 +84,13 @@ const FilmShader = {
 };
 
 export class PostFX {
-  constructor(renderer, scene, camera) {
+  constructor(renderer, scene, camera, cameraDirector = null) {
     this.renderer = renderer;
     this.scene = scene;
     this.camera = camera;
+    this.cameraDirector = cameraDirector;
     this.enabled = true;
+    this._focusDist = 6.0;
 
     const size = renderer.getSize(new THREE.Vector2());
     const pr = renderer.getPixelRatio();
@@ -111,6 +114,11 @@ export class PostFX {
     this.output = new OutputPass();
     this.composer.addPass(this.output);
 
+    // depth of field (bokeh) — between display-space passes, off by default
+    this.dof = new DofPass(scene, camera, { focus: 6.0, aperture: 0.0012, maxblur: 0.01 });
+    this.dof.enabled = false;
+    this.composer.addPass(this.dof);
+
     this.film = new ShaderPass(FilmShader);
     this.composer.addPass(this.film);
 
@@ -124,6 +132,7 @@ export class PostFX {
     this.composer.setPixelRatio(pr);
     this.composer.setSize(w, h);
     this.bloom.setSize(w * pr, h * pr);
+    this.dof.setSize(w * pr, h * pr);
     this.film.uniforms.uRes.value.set(w * pr, h * pr);
   }
 
@@ -163,6 +172,20 @@ export class PostFX {
     u.uScan.value = vibe === 'mono' ? 0.35 : 0.0;
     u.uLetterbox.value = vibe === 'sunset' ? 1.0 : 0.0;
     this.film.enabled = !lowEnd && (chroma > 0.005 || grain > 0.005 || vignette > 0.005 || u.uScan.value > 0 || u.uLetterbox.value > 0 || this._flash > 0.01);
+
+    // ---- depth of field (v19): focus follows the camera's look-at target ----
+    const dof = Math.max(0, Math.min(1, store.get('dof') ?? 0));
+    this.dof.enabled = !lowEnd && dof > 0.01;
+    if (this.dof.enabled) {
+      const target = this.cameraDirector?._currentTarget;
+      if (target) {
+        this._focusDist = this.camera.position.distanceTo(target);
+      }
+      const du = this.dof.uniforms;
+      du.focus.value = this._focusDist;
+      du.aperture.value = 0.0012 * dof;
+      du.maxblur.value = 0.012 * dof;
+    }
   }
 
   render() {
