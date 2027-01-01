@@ -272,6 +272,7 @@ export function initUI({ audio, stage, cameraDirector, postfx, exporter }) {
   bindRange('chroma', 'chroma', (v) => v.toFixed(2));
   bindRange('grain', 'grain', (v) => v.toFixed(3));
   bindRange('vignette', 'vignette', (v) => v.toFixed(2));
+  bindRange('dof', 'dof', (v) => v.toFixed(2));
   bindRange('cameraKick', 'cameraKick', (v) => v.toFixed(2));
   bindRange('coneKick', 'coneKick', (v) => v.toFixed(2));
 

@@ -115,7 +115,7 @@ const bus = audio.bus;
 
 const stage = new Stage(scene, bus);
 const cameraDirector = new CameraDirector(camera);
-const postfx = new PostFX(renderer, scene, camera);
+const postfx = new PostFX(renderer, scene, camera, cameraDirector);
 
 // ---- bus wiring -----------------------------------------------------------
 bus.on('beat', (e) => {

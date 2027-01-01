@@ -12,7 +12,6 @@ const DEFAULTS = {
 
   // ---- camera ----
   camera: 'film', // film | phone | wide | close | topdown | backdrop | auto
-  autoDirector: false,
   cutEvery: 4, // beats between auto cuts
 
   // ---- effects ----
