@@ -686,3 +686,30 @@ clip pipeline yet"); außerdem wurde PR #1 (v6–v17) nach dem Merge sauber auf 
 - Getestet bei 960×540 (Software-Renderer: bei 1280×720 kamen in 4 s nur ~3 Frames, Clip
   leer). Snapshot ohne UI-Overlay gesichtet.
 - Perf unverändert: full 388–389 Calls / 215 571 Tris, lowEnd 107 / 63 812; Backdrop 555 Calls.
+
+## v19 — echte Tiefenschärfe (DOF)
+
+**Anlass:** Store-Audit: der Key `dof` („depth-of-field strength") war seit Phase 1 deklariert,
+aber nirgends implementiert; `autoDirector` war ein toter Key ohne jeden Leser. Außerdem war
+die Sandbox neu (node_modules + Testtools fehlten) — Playwright-Umgebung neu aufgebaut
+(`npm ci`; `@sparticuz/chromium` 158: `al2023.tar.br`/`fonts.tar.br` nach /tmp entpackt,
+LD_LIBRARY_PATH/FONTCONFIG_PATH gesetzt).
+
+**Umsetzung (verifiziert: v6ui / v7check / v6beat / v9drop / v2perf → 0 Fehler; v19dof: 0 Fehler):**
+- `src/scene/DofPass.js` (neu): eigener Pass nach dem Muster von three's `BokehPass`, aber
+  mit helfer-bewusstem Depth-Pass — vor dem Depth-Rendering werden Points/Lines/Sprites und
+  alles mit `depthWrite === false` ausgeblendet (Haze, Bodennebel, Pools, Beam-Kegel,
+  Partikel, Konfetti, Spots), sonst würden große transparente Quads die Tiefe verfälschen.
+  `render()` nutzt `scene.overrideMaterial` + weißen Clear, danach Bokeh-Composite mit
+  `tColor` aus dem readBuffer; `setSize()` setzt aspect + Depth-RT; `dispose()`.
+- `PostFX`: `DofPass` zwischen OutputPass und Film-Pass eingehängt (display space),
+  `enabled` nur wenn `dof > 0.01` und nicht lowEnd; Fokus = `camera.position.distanceTo(
+  cameraDirector._currentTarget)` je Frame (folgt so jedem Kamera-Preset), `aperture =
+  0.0012·dof`, `maxblur = 0.012·dof`; `setSize()` gibt die Größe weiter.
+- `main.js`: `new PostFX(renderer, scene, camera, cameraDirector)`.
+- UI: Slider „Tiefenschärfe" (`#dof`, 0–1, Label `#dof-val`) unter Vignette; `bindRange`.
+- Aufräumen: toter Key `autoDirector` aus `state.js` entfernt.
+- Messung: Film-Kamera Fokus 7.71 m; `dof=1` → Hintergrund (Türme, LED-Wand) sichtbar
+  weichgezeichnet, Tänzerin scharf; `dof=0` → Pass deaktiviert, Bild wie v18.
+- Perf unverändert (DOF aus): full 389 Calls / 215 571 Tris, lowEnd 107 / 63 812;
+  Backdrop-Play 521 Calls (Testaufbau ohne Audio-Datei, daher andere Zahl als v18).

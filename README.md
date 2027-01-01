@@ -222,9 +222,14 @@ every beat, and a jolt + roll on drops (`onBeat` / `onDrop` → `kickPulse` / `d
 ### Effects (`src/scene/PostFX.js`, EffectComposer)
 - **UnrealBloom** (linear HDR, before tone mapping)
 - **ACES filmic tone mapping + sRGB** (OutputPass)
+- **Depth of field** (`src/scene/DofPass.js`, three's BokehShader): focus distance follows
+  the camera's look-at target every frame, aperture/maxblur scale with the **Tiefenschärfe**
+  slider; the depth pass skips helper geometry (points/lines and everything with
+  `depthWrite: false` — haze, fog, pools, beams, particles) so overlays never poison the
+  depth; off at 0 and in low-end.
 - **Film pass** (display space): chromatic aberration, film grain, vignette, flash on drops,
   optional letterbox (sunset) and CRT scanlines (mono)
-- All amounts are panel sliders (Bloom, Chromatik, Filmkorn, Vignette)
+- All amounts are panel sliders (Bloom, Chromatik, Filmkorn, Vignette, Tiefenschärfe)
 
 ### Performance / low-end
 - `lowEnd` mode: pixel ratio 1, post-processing off, 2 stacks, no haze/particles/lamp cones,
@@ -278,7 +283,8 @@ src/scene/LightRig.js       club light rig: 10 moving heads, 3 laser fans, 4 str
 src/scene/DancerGLB.js      KayKit mannequin dancer: SkeletonUtils clone, AnimationMixer, clip sequences
 src/scene/Dancer.js         (Phase 1 procedural dancer — kept as fallback, no longer imported)
 src/scene/CameraDirector.js 7 camera presets + auto director + beat/drop impulses
-src/scene/PostFX.js         bloom + film pass (chroma/grain/vignette/scanlines/letterbox)
+src/scene/PostFX.js         bloom + DOF + film pass (chroma/grain/vignette/scanlines/letterbox)
+src/scene/DofPass.js        depth-of-field pass (bokeh shader, helper-aware depth pass)
 src/ui/controls.js          panel bindings, HUD, beat visualizer, keyboard, drag & drop
 src/ui/refPalette.js        reference-image → dominant colours → nearest cabinet scheme
 src/core/Exporter.js        PNG frame snapshot + WebM clip recording (MediaRecorder)
