@@ -396,7 +396,8 @@ dance styles must be curated sequences of the closest movements.
 
 * **User-assembled towers**: shipped — the tower builder composes `customTower`
   (`[{kind, scheme}, …]`) bottom→top from all 26 kinds × 35 schemes.
-  Still open: image → palette (canvas colour extraction → nearest scheme).
+  Image → palette shipped in v17 (`src/ui/refPalette.js`: canvas histogram → dominant
+  colours → nearest scheme by accent hex).
 * **Lights**: presets are data (`LIGHT_PRESET_DEFS` in `LightRig.js`); adding a
   look is one object (patterns, colour mode, beam/laser/strobe amounts). A manual
   per-fixture override or DMX/Art-Net bridge is not implemented.
@@ -642,3 +643,24 @@ Dunkeln.
   `smoothstep(0.12, 0, |rad − (1−uDrop)·1.15|)·uDrop` hebt Nebel + additiven Ring an;
   gespeist aus `_dropPulse`.
 - Perf: full 389 Calls / 215 571 Tris, lowEnd 107 / 63 812; Backdrop-Play 557 Calls.
+
+## v17 — Referenzbild-Palette, Laser-Vibe-Tint
+
+**Anlass:** Der letzte offene Punkt aus README/RESEARCH („image → palette") + Laser-Fans
+hatten eine feste Grün→Cyan-Farbe, die in Sunset/Mono nicht zur Szene passte.
+
+**Umsetzung (verifiziert: v6ui / v7check / v6beat / v9drop / v2perf → 0 Fehler; v17pal: 0 Fehler):**
+- `src/ui/refPalette.js` (neu, DOM-frei bis auf 2D-Canvas): `hexToRgb`, `rgbToHex`,
+  `colourDist` (redmean), `extractDominantColours(image, {maxColours})` — Bild auf 48²
+  herunterskaliert, Pixel in 4-Bit-RGB-Bins mit Gewicht `0.2 + saturation·1.1` (Near-Black
+  < 0.06 Helligkeit ignoriert), gieriges Mergen (Distanz < 56), Top-N; `nearestScheme`
+  (nächster `accent`-Hex), `suggestSchemes` (max 3, dedupliziert).
+- UI (`index.html` Turm-Baukasten + `controls.js`): Datei-Input „Referenzbild → Palette",
+  Swatch+Schema-Ausgabe in `#towerRefOut`, Button „Vorschläge übernehmen" → schreibt die
+  Schemata zyklisch in `customTower` (oder in den Farb-Picker, wenn kein Turm gebaut ist);
+  CSS `.ref-swatch`.
+- Tests: rotes Bild → `gl_red`; grün→gelb-Verlauf → `amber / blacktop / yard_g`
+  (3 Ebenen sub18/mid12/top12 danach amber/blacktop/yard_g).
+- Laser-Tint (`LightRig.update`): `laserMat.color = lerp(v.led[2], white, 0.25)` statt fixem
+  Farbverlauf; Opacity unverändert.
+- Perf unverändert: full 389 Calls / 215 571 Tris, lowEnd 107 / 63 812; Backdrop-Play 557 Calls.
