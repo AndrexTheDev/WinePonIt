@@ -4,16 +4,24 @@
 // the frame loop (the drawing buffer is only valid in that tick because the
 // renderer runs with preserveDrawingBuffer: false).
 //
-// Clip: canvas.captureStream(30) fed into MediaRecorder (vp9 → vp8 → webm).
-// Canvas-only stream (no audio track) — the track plays separately.
+// Clip: canvas.captureStream(30) fed into MediaRecorder (vp9/vp8 + opus).
+// When the AudioEngine has a context, its master-mix MediaStream (from
+// createMediaStreamDestination) is merged in as the audio track so the .webm
+// contains sound; without a context the clip is video-only.
 
-function pickMime() {
+function pickMime(withAudio = false) {
   if (typeof MediaRecorder === 'undefined') return '';
-  const candidates = [
-    'video/webm;codecs=vp9',
-    'video/webm;codecs=vp8',
-    'video/webm',
-  ];
+  const candidates = withAudio
+    ? [
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm',
+      ]
+    : [
+        'video/webm;codecs=vp9',
+        'video/webm;codecs=vp8',
+        'video/webm',
+      ];
   for (const m of candidates) {
     try {
       if (MediaRecorder.isTypeSupported(m)) return m;
@@ -40,21 +48,23 @@ function download(blob, filename) {
 }
 
 export class Exporter {
-  constructor(renderer) {
+  constructor(renderer, audio = null) {
     this.renderer = renderer;
     this.canvas = renderer.domElement;
+    this.audio = audio;
     this._snapPending = false;
     this.recording = false;
     this._recorder = null;
     this._stream = null;
     this._chunks = [];
     this._mime = '';
-    this.lastExport = null; // { type, name, size } — also used by tests
+    this.hasAudio = false;
+    this.lastExport = null; // { type, name, size, audio } — also used by tests
     this._onStateChange = null;
   }
 
   canRecord() {
-    return typeof MediaRecorder !== 'undefined' && typeof this.canvas.captureStream === 'function' && !!pickMime();
+    return typeof MediaRecorder !== 'undefined' && typeof this.canvas.captureStream === 'function' && !!pickMime(false);
   }
 
   onStateChange(fn) {
@@ -86,17 +96,29 @@ export class Exporter {
 
   start() {
     if (this.recording) return false;
-    const mime = pickMime();
-    if (!mime || typeof this.canvas.captureStream !== 'function') return false;
+    if (typeof this.canvas.captureStream !== 'function') return false;
+    let audioStream = null;
     try {
-      this._stream = this.canvas.captureStream(30);
-      this._recorder = new MediaRecorder(this._stream, { mimeType: mime, videoBitsPerSecond: 8_000_000 });
+      audioStream = this.audio?.getRecordStream?.() || null;
+    } catch (_) {
+      audioStream = null;
+    }
+    const audioTracks = audioStream ? audioStream.getAudioTracks() : [];
+    const withAudio = audioTracks.length > 0;
+    const mime = pickMime(withAudio) || pickMime(false);
+    if (!mime) return false;
+    try {
+      const stream = this.canvas.captureStream(30);
+      for (const t of audioTracks) stream.addTrack(t);
+      this._recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8_000_000 });
+      this._stream = stream;
     } catch (_) {
       this._stream = null;
       this._recorder = null;
       return false;
     }
     this._mime = mime;
+    this.hasAudio = withAudio;
     this._chunks = [];
     // explicitly-pushed frames (headless / throttled tabs don't auto-push)
     this._track = this._stream.getVideoTracks ? this._stream.getVideoTracks()[0] : null;
@@ -109,7 +131,7 @@ export class Exporter {
       if (blob.size) {
         const name = `wineponit-${stamp()}.webm`;
         download(blob, name);
-        this.lastExport = { type: blob.type, name, size: blob.size };
+        this.lastExport = { type: blob.type, name, size: blob.size, audio: this.hasAudio };
       }
       this._stream?.getTracks().forEach((t) => t.stop());
       this._stream = null;

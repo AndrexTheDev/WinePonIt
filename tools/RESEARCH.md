@@ -713,3 +713,23 @@ LD_LIBRARY_PATH/FONTCONFIG_PATH gesetzt).
   weichgezeichnet, Tänzerin scharf; `dof=0` → Pass deaktiviert, Bild wie v18.
 - Perf unverändert (DOF aus): full 389 Calls / 215 571 Tris, lowEnd 107 / 63 812;
   Backdrop-Play 521 Calls (Testaufbau ohne Audio-Datei, daher andere Zahl als v18).
+
+## v20 — Clip-Aufnahme mit Tonspur (Master-Mix als MediaStream)
+
+**Anlass:** v18 hatte als dokumentierte Grenze „canvas-only WebM (no audio track)" — der
+Export-Punkt im README. Jetzt: der Web-Audio-Master-Mix wird in die Aufnahme gemischt.
+
+**Umsetzung (verifiziert: v6ui / v7check / v6beat / v9drop / v2perf → 0 Fehler; v20rec: 0 Fehler):**
+- `AudioEngine.getRecordStream()`: legt bei Bedarf `ctx.createMediaStreamDestination()` an,
+  verbindet `masterGain → dest` (einmalig, lazy) und liefert `dest.stream`; `null`, solange
+  es keinen AudioContext gibt. Kein doppelter Audio-Ausgang (dest ist stumm, nur Capture).
+- `Exporter(renderer, audio)` (main.js übergibt `audio`): `start()` holt `getRecordStream()`,
+  hängt dessen Audio-Tracks an den Canvas-Stream (`stream.addTrack`), wählt den MIME mit
+  Opus (`video/webm;codecs=vp9,opus` → `vp8,opus` → `webm`) und merkt sich `hasAudio`;
+  `lastExport` trägt jetzt `audio: true/false`. Ohne AudioContext bleibt alles wie v18
+  (`video/webm;codecs=vp9`, `audio:false`).
+- Panel-Hinweis aktualisiert („…mit Ton, sobald Audio läuft").
+- Test `v20rec.mjs` (960×540): ohne Audio 109 KB WebM (`V_VP9`, kein Opus); mit AudioContext
+  + Test-Oszillator am Master 303 KB WebM mit `OpusHead`/`A_OPUS`/`V_VP9`, `hasAudio:true`,
+  Mime `vp9,opus`.
+- Perf unverändert: full 387 Calls / 214 731 Tris, lowEnd 107 / 63 812; Backdrop-Play 554 Calls.

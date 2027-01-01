@@ -186,11 +186,13 @@ the render frame rate:
   instead of a fixed green→cyan gradient, so they match Neon / Sunset / Ice / Mono.
 - **Export** (`src/core/Exporter.js`, panel → Export): **PNG-Snapshot** saves the current
   WebGL frame (grabbed right after the next render, no UI overlay), **Clip aufnehmen**
-  records the canvas via `captureStream(30)` + `MediaRecorder` (vp9 → vp8 → webm, canvas
-  only, no audio track) and downloads a `.webm` when stopped; button falls back to
-  disabled with a tooltip where the APIs are missing. Frames are pushed explicitly
-  (`track.requestFrame()`) in the render loop so recording also works in headless /
-  throttled tabs.
+  records the canvas via `captureStream(30)` + `MediaRecorder` and downloads a `.webm` when
+  stopped. Once an AudioContext exists, the master mix is tapped through
+  `createMediaStreamDestination()` and merged into the recorded stream as an **audio track**
+  (vp9/vp8 + opus, `A_OPUS`), so the clip has sound; before any audio context the clip is
+  video-only (vp9). Button falls back to disabled with a tooltip where the APIs are missing.
+  Frames are pushed explicitly (`track.requestFrame()`) in the render loop so recording also
+  works in headless / throttled tabs.
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts
@@ -316,8 +318,9 @@ tools/reports/              CI reports (runner → branch return channel)
   mode); there is no DMX / Art-Net output and no per-fixture manual override yet.
 - Projector mode is a 16:9 composition preset: the centre column is kept dark for a real DJ,
   but there is no automatic camera calibration for the projector's aspect ratio/keystone.
-- Video export is canvas-only WebM (no audio track, no MP4); the clip length is limited by
-  browser memory since chunks are assembled in RAM before download.
+- Video export is WebM (vp9/vp8 + opus when an audio context exists, otherwise video-only);
+  no MP4. The clip length is limited by browser memory since chunks are assembled in RAM
+  before download. Microphone input is not merged into the clip (the mic is analysis-only).
 - Mobile is usable via the mic + low-end mode but not optimised beyond that.
 - Microphone input needs HTTPS or localhost (browser rule).
 - Tempo/tempo-lock: BPM appears after ~2 s of consistent beat (worklet autocorrelation) or

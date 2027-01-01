@@ -167,7 +167,7 @@ applySize();
 // ---------------------------------------------------------------------------
 // UI
 // ---------------------------------------------------------------------------
-const exporter = new Exporter(renderer);
+const exporter = new Exporter(renderer, audio);
 const ui = initUI({ audio, stage, cameraDirector, postfx, exporter });
 
 // ---------------------------------------------------------------------------

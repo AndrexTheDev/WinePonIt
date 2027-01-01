@@ -215,6 +215,23 @@ export class AudioEngine {
     if (this.audioEl && isFinite(seconds)) this.audioEl.currentTime = seconds;
   }
 
+  // MediaStream carrying the master mix (for the clip recorder).  The context
+  // is created lazily on the first capture attempt; null before that.
+  getRecordStream() {
+    if (!this.ctx) return null;
+    if (!this.masterGain) return null;
+    if (!this._recordDest) {
+      try {
+        this._recordDest = this.ctx.createMediaStreamDestination();
+        this.masterGain.connect(this._recordDest);
+      } catch (_) {
+        this._recordDest = null;
+        return null;
+      }
+    }
+    return this._recordDest.stream;
+  }
+
   setVolume(v) {
     if (this.masterGain) this.masterGain.gain.value = v;
     if (this.audioEl) this.audioEl.volume = v > 0 ? 1 : 0;
