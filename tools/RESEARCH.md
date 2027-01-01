@@ -619,3 +619,26 @@ Dunkeln.
   Säulen lagen bei ±13.35 außerhalb → 11.05, Breite 0.62 → 0.95.
 - Perf: full 387 Calls / 215 569 Tris (v2dbg, inkl. Spiegel), lowEnd 107 / 63 812;
   Backdrop-Play 555 Calls (v6beat).
+
+## v16 — Kamera-Feinschliff, Follow-Spot, Handy-Twinkle, Drop-Nebelwelle
+
+**Anlass:** Screenshot-Audit aller Kameras (Close, Top-Down, Projektor) + Preset-Checks.
+- Close: das Gesicht wurde oben angeschnitten (Orbit-Radius 2.9, fov 34) → Radius 3.5,
+  fov 36, Ziel y 1.28; `pos` entsprechend [2.25, 1.45, 3.45].
+- Top-Down: die Kamera hing auf y 6.2 direkt über dem Kopf (Kopf füllte die Mitte, Ringe
+  sprengten den Frame) → y 11.2 (unter der Decke 14.25, frei von Ketten), fov 44, Drift-Radius 0.8.
+- VU-Säulen von |x| 11.05 auf 10.3 (klebten am Wide-Bildrand).
+
+**Umsetzung (verifiziert: v7check / v6ui / v6beat / v9drop / v2perf → 0 Fehler):**
+- **Follow-Spot-Pool** (`Stage._buildFollowSpot`): 3.6-m-Radialdecal (Canvas 128², additiv,
+  `led[2]`), folgt `dancers[0].baseX/baseZ` in `update()`, Skalierung
+  `1 + bass·0.14 + beat·0.10 + drop·0.30`, Opacity `(projector ? 0.10 : 0.15) + bass·0.15 + beat·0.12`;
+  lowEnd aus, in Reflektions-Hide-Liste, `renderOrder` 2.
+- **Handy-Twinkle**: `phoneIM.setColorAt(i, …)` je Handy (Instanzfarbe); `_updateCrowd` schreibt
+  `tw = min(1.8, 0.78 + 0.24·sin(t·2.3 + phase·2) + bass·0.55 + beat·0.65)` → einzelne
+  Bildschirme flackern phasenversetzt statt im Block (Basis 0.78 statt 0.38, weil ohne Audio
+  die Handys sonst fast dunkel waren).
+- **Ground-Fog-Drop-Welle**: `uDrop`-Uniform im Fog-Shader; Ring
+  `smoothstep(0.12, 0, |rad − (1−uDrop)·1.15|)·uDrop` hebt Nebel + additiven Ring an;
+  gespeist aus `_dropPulse`.
+- Perf: full 389 Calls / 215 571 Tris, lowEnd 107 / 63 812; Backdrop-Play 557 Calls.

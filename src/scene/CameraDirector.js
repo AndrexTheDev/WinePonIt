@@ -67,28 +67,30 @@ const PRESETS = {
   },
   close: {
     label: 'Close',
-    pos: [1.9, 1.35, 2.9],
-    target: [0.0, 1.2, 0.5],
-    fov: 34,
+    pos: [2.25, 1.45, 3.45],
+    target: [0.0, 1.28, 0.5],
+    fov: 36,
     transition: 0.5,
     motion(t, s, beat) {
-      // slow orbit around the centre dancer, subtle beat kick-in
+      // slow orbit around the centre dancer, subtle beat kick-in (radius leaves
+      // headroom above the head so the face is never cropped)
       const a = t * 0.22;
-      const r = 2.9 - beat * 0.18;
-      s.pos.set(Math.sin(a) * r, 1.35 + Math.sin(t * 0.5) * 0.12, 0.5 + Math.cos(a) * r);
-      s.target.set(0, 1.2 + Math.sin(t * 0.4) * 0.03, 0.5);
-      s.fov = 34 - beat * 1.5;
+      const r = 3.5 - beat * 0.18;
+      s.pos.set(Math.sin(a) * r, 1.45 + Math.sin(t * 0.5) * 0.12, 0.5 + Math.cos(a) * r);
+      s.target.set(0, 1.28 + Math.sin(t * 0.4) * 0.03, 0.5);
+      s.fov = 36 - beat * 1.5;
     },
   },
   topdown: {
     label: 'Top-Down',
-    pos: [0.0, 6.2, 1.1],
+    pos: [0.0, 11.2, 1.1],
     target: [0.0, 0.2, 0.3],
-    fov: 52,
+    fov: 44,
     transition: 0.7,
     motion(t, s) {
-      // hover below the truss, slowly circling the dance floor
-      s.pos.set(Math.sin(t * 0.12) * 0.7, 6.2, 1.1 + Math.cos(t * 0.12) * 0.7);
+      // high above the dance floor (under the ceiling, clear of the chains),
+      // slowly circling: rings, floor and stacks stay inside the frame
+      s.pos.set(Math.sin(t * 0.12) * 0.8, 11.2, 1.1 + Math.cos(t * 0.12) * 0.8);
       s.target.set(0, 0.2, 0.3);
       s.roll = t * 0.04;
     },

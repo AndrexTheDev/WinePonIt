@@ -575,6 +575,7 @@ export class Stage {
     this._buildBallSpots();
     this._buildSideColumns();
     this._buildCannons();
+    this._buildFollowSpot();
 
     // ---- audience side: crowd silhouettes + backdrop ----
     this._buildAudience();
@@ -746,7 +747,7 @@ export class Stage {
     for (const sx of [-1, 1]) {
       const mat = makeMat();
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(sx * 11.05, 4.35, -8.3);
+      mesh.position.set(sx * 10.3, 4.35, -8.3);
       mesh.renderOrder = 2;
       this.group.add(mesh);
       this.sideColumns.push({ mesh, mat });
@@ -777,6 +778,34 @@ export class Stage {
     }
     this.cannonRingMat = ringMat;
     this._disposables.push(barrelGeo, ringGeo, barrelMat, ringMat);
+  }
+
+  // Soft follow-spot pool under the lead dancer: a radial additive decal that
+  // tracks dancer 0's slot and pulses with bass / beat / drop (vibe colour).
+  _buildFollowSpot() {
+    const cv = document.createElement('canvas');
+    cv.width = 128; cv.height = 128;
+    const ctx = cv.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,0.92)');
+    g.addColorStop(0.4, 'rgba(255,255,255,0.42)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(cv);
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex, transparent: true, opacity: 0.16, depthWrite: false,
+      blending: THREE.AdditiveBlending, toneMapped: false, color: '#00e5ff', fog: false,
+    });
+    const geo = new THREE.PlaneGeometry(3.6, 3.6);
+    geo.rotateX(-Math.PI / 2);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(0, 0.02, 0.75);
+    mesh.renderOrder = 2;
+    this.group.add(mesh);
+    this.followSpot = mesh;
+    this.followSpotMat = mat;
+    this._disposables.push(geo, mat, tex);
   }
 
   // Two large VJ screens left + right of the stage for the projector backdrop.
@@ -1243,6 +1272,10 @@ export class Stage {
       d.scale.set(1, 1, 1);
     });
     const phoneIM = mkInstanced(phoneGeo, phoneMat, phones);
+    // per-phone glow (instance colour) so each screen can twinkle on its own
+    const pcBase = new THREE.Color('#cfe9ff');
+    phones.forEach((p, i) => phoneIM.setColorAt(i, pcBase));
+    if (phoneIM.instanceColor) phoneIM.instanceColor.needsUpdate = true;
 
     // per-person phase for the bass-synced crowd bob (arms + phones bob along)
     bodies.forEach((b, i) => { b.phase = rnd() * Math.PI * 2; b.baseY = b.y; });
@@ -1296,15 +1329,22 @@ export class Stage {
       });
       ca.armIM.instanceMatrix.needsUpdate = true;
     }
-    ca.phones.forEach((p, i) => {
-      const dy = Math.sin(t * 3.1 + p.phase) * amp * 1.4 + Math.sin(t * 6.0 + p.phase) * 0.02;
-      d.position.set(p.x + Math.sin(t * 1.9 + p.phase) * 0.03, p.baseY + dy, p.z);
-      d.rotation.set(0, 0, 0);
-      d.scale.set(1, 1, 1);
-      d.updateMatrix();
-      ca.phoneIM.setMatrixAt(i, d.matrix);
-    });
-    ca.phoneIM.instanceMatrix.needsUpdate = true;
+    if (ca.phoneIM) {
+      ca.phones.forEach((p, i) => {
+        const dy = Math.sin(t * 3.1 + p.phase) * amp * 1.4 + Math.sin(t * 6.0 + p.phase) * 0.02;
+        d.position.set(p.x + Math.sin(t * 1.9 + p.phase) * 0.03, p.baseY + dy, p.z);
+        d.rotation.set(0, 0, 0);
+        d.scale.set(1, 1, 1);
+        d.updateMatrix();
+        ca.phoneIM.setMatrixAt(i, d.matrix);
+        // screen glow: individual twinkle + bass/beat pulse
+        const tw = Math.min(1.8, 0.78 + 0.24 * Math.sin(t * 2.3 + p.phase * 2.0) + bass * 0.55 + beat * 0.65);
+        _phoneCol.copy(_phoneBase).multiplyScalar(tw);
+        ca.phoneIM.setColorAt(i, _phoneCol);
+      });
+      ca.phoneIM.instanceMatrix.needsUpdate = true;
+      if (ca.phoneIM.instanceColor) ca.phoneIM.instanceColor.needsUpdate = true;
+    }
   }
 
   // Drifting ground fog: a big plane just above the floor with scrolling fbm
@@ -1317,6 +1357,7 @@ export class Stage {
         uTime: { value: 0 },
         uColor: { value: new THREE.Color('#7a6cff') },
         uOpacity: { value: 0.07 },
+        uDrop: { value: 0 },
       },
       vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -1327,7 +1368,7 @@ export class Stage {
       `,
       fragmentShader: /* glsl */ `
         precision highp float;
-        uniform float uTime, uOpacity;
+        uniform float uTime, uOpacity, uDrop;
         uniform vec3 uColor;
         varying vec2 vUv;
         float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -1347,7 +1388,10 @@ export class Stage {
           float f = fbm(p) * 0.75 + fbm(p * 2.1 - uTime * 0.02) * 0.25;
           float edge = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x)
                      * smoothstep(0.0, 0.22, vUv.y) * smoothstep(1.0, 0.78, vUv.y);
-          float a = smoothstep(0.35, 0.85, f) * edge * uOpacity;
+          // drop ring: a bright wave expanding outward from the floor centre
+          float rad = length((vUv - vec2(0.5, 0.5)) * vec2(2.0, 1.0));
+          float ring = smoothstep(0.12, 0.0, abs(rad - (1.0 - uDrop) * 1.15)) * uDrop;
+          float a = (smoothstep(0.35, 0.85, f) * (0.85 + ring * 2.0) + ring * 0.55) * edge * uOpacity;
           gl_FragColor = vec4(uColor * a, 1.0);
         }
       `,
@@ -1572,6 +1616,7 @@ export class Stage {
     }
     if (this.uplightMat) this.uplightMat.color.set(v.led[1]);
     if (this.groundFogMat) this.groundFogMat.uniforms.uColor.value.set(v.led[1]);
+    if (this.followSpotMat) this.followSpotMat.color.set(v.led[2]);
     if (this.mirrorBallU) { this.mirrorBallU.uColA.value.set(v.led[0]); this.mirrorBallU.uColB.value.set(v.led[2]); }
     if (this.ballSpotsMat) { this.ballSpotsMat.uniforms.uColA.value.set(v.led[0]); this.ballSpotsMat.uniforms.uColB.value.set(v.led[2]); }
     for (const c of this.sideColumns || []) {
@@ -1656,7 +1701,7 @@ export class Stage {
 
     // hide everything lying on the floor plane itself + everything that should
     // not show up in the mirror (AO decals, tiny cables, particles, crowd)
-    const hidden = [this.floorMesh, this.floorGrid, this.floorRing, this.floorRing2, this.lightPool].filter(Boolean);
+    const hidden = [this.floorMesh, this.floorGrid, this.floorRing, this.floorRing2, this.lightPool, this.followSpot].filter(Boolean);
     for (const p of this.lightRig?.pools || []) if (p.mesh.visible) hidden.push(p.mesh);
     for (const a of this.stackAO || []) if (a.visible) hidden.push(a);
     for (const a of this.dancerAO || []) if (a && a.visible) hidden.push(a);
@@ -1898,6 +1943,7 @@ export class Stage {
       if (this.particles) this.particles.visible = false;
       for (const u of this.uplights || []) u.visible = false;
       if (this.groundFog) this.groundFog.visible = false;
+      if (this.followSpot) this.followSpot.visible = false;
       if (this.ballSpots) this.ballSpots.visible = false;
       for (const c of this.sideColumns || []) c.mesh.visible = false;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = 1.4;
@@ -1910,6 +1956,7 @@ export class Stage {
       if (this.particles) this.particles.visible = store.get('particles');
       for (const u of this.uplights || []) u.visible = true;
       if (this.groundFog) this.groundFog.visible = true;
+      if (this.followSpot) this.followSpot.visible = true;
       if (this.ballSpots) this.ballSpots.visible = !this.projectorMode;
       for (const c of this.sideColumns || []) c.mesh.visible = true;
       if (this.ledMat) this.ledMat.uniforms.uIntensity.value = this._ledBaseIntensity ?? 1;
@@ -2002,6 +2049,12 @@ export class Stage {
     }
     if (!this.projectorMode && this.crowd && this.crowd.visible) this._updateCrowd(this._t, this._bassAvg, beat);
     this._syncDancerAO();
+    if (this.followSpot) {
+      const lead = this.dancers[0];
+      this.followSpot.position.set(lead ? lead.baseX : 0, 0.021, lead ? lead.baseZ : 0.75);
+      this.followSpot.scale.setScalar(1 + this._bassAvg * 0.14 + beat * 0.10 + (this._dropPulse || 0) * 0.3);
+      this.followSpotMat.opacity = (this.projectorMode ? 0.10 : 0.15) + this._bassAvg * 0.15 + beat * 0.12;
+    }
     if (this.wallStripMat && this._wallStripBase) {
       this.wallStripMat.color.copy(this._wallStripBase).multiplyScalar(0.55 + this._bassAvg * 0.55 + beat * 0.45);
     }
@@ -2084,6 +2137,7 @@ export class Stage {
       const gu = this.groundFogMat.uniforms;
       gu.uTime.value = this._t;
       gu.uOpacity.value = 0.055 + this._bassAvg * 0.08 + beat * 0.05;
+      gu.uDrop.value = this._dropPulse || 0;
     }
 
     // --- particles ---
@@ -2172,6 +2226,8 @@ export class Stage {
 }
 
 const _white = new THREE.Color('#ffffff');
+const _phoneBase = new THREE.Color('#cfe9ff');
+const _phoneCol = new THREE.Color();
 
 // small colour helpers ------------------------------------------------------
 function shiftHue(hex, amt) {

@@ -169,6 +169,13 @@ the render frame rate:
   glow; hidden in low-end.
 - **Confetti cannons**: two dark barrels on the riser flanks (x ±5.0) that tilt up on a drop;
   a coloured flash ring (vibe colour, `led[0]`) snaps to full opacity on the drop pulse.
+- **Follow-spot pool**: a soft additive radial decal (3.6 m, vibe `led[2]`) under the lead
+  dancer that tracks her slot, grows with bass/beat and brightens on drops; off in low-end,
+  skipped in the mirror pass.
+- **Phone-light twinkle**: every raised phone in the crowd has its own instance colour —
+  a per-phone twinkle phase plus bass/beat pulse makes the screens flicker independently.
+- **Ground-fog drop wave**: the ground fog shader gets a `uDrop` ring that expands outward
+  from the floor centre on drops (fog brightens inside the ring).
 - **Lighting / PBR**: a procedural **dark club environment** is PMREM-filtered into an
   image-based lighting map (coloured light strips on black) so the clear-coated gloss
   lacquers, chrome dust caps and steel frames pick up real reflections; the key spot casts
