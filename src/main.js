@@ -7,6 +7,7 @@ import { Stage } from './scene/Stage.js';
 import { CameraDirector } from './scene/CameraDirector.js';
 import { PostFX } from './scene/PostFX.js';
 import { initUI } from './ui/controls.js';
+import { Exporter } from './core/Exporter.js';
 
 // ---------------------------------------------------------------------------
 // Restore persisted settings (camera, effects, dancers, layout...)
@@ -166,7 +167,8 @@ applySize();
 // ---------------------------------------------------------------------------
 // UI
 // ---------------------------------------------------------------------------
-const ui = initUI({ audio, stage, cameraDirector, postfx });
+const exporter = new Exporter(renderer);
+const ui = initUI({ audio, stage, cameraDirector, postfx, exporter });
 
 // ---------------------------------------------------------------------------
 // Render loop
@@ -222,6 +224,7 @@ function frame(now) {
     stage.renderFloorReflection(renderer, camera);
     postfx.render();
   }
+  exporter.afterRender();
   const drawCalls = renderer.info.render.calls;
   const triangles = renderer.info.render.triangles;
 
@@ -264,4 +267,4 @@ for (const key of Object.keys(store.state)) {
 window.addEventListener('beforeunload', () => saveLast());
 
 // expose for debugging / console tinkering
-window.__wineponit = { store, audio, stage, cameraDirector, postfx, renderer, scene, camera, ui, perfGuard };
+window.__wineponit = { store, audio, stage, cameraDirector, postfx, renderer, scene, camera, ui, perfGuard, exporter };

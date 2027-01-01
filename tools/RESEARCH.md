@@ -664,3 +664,25 @@ hatten eine feste Grün→Cyan-Farbe, die in Sunset/Mono nicht zur Szene passte.
 - Laser-Tint (`LightRig.update`): `laserMat.color = lerp(v.led[2], white, 0.25)` statt fixem
   Farbverlauf; Opacity unverändert.
 - Perf unverändert: full 389 Calls / 215 571 Tris, lowEnd 107 / 63 812; Backdrop-Play 557 Calls.
+
+## v18 — PNG-Snapshot + WebM-Clip-Export
+
+**Anlass:** Letzter offener Punkt aus README/RESEARCH („no video export / MediaRecorder
+clip pipeline yet"); außerdem wurde PR #1 (v6–v17) nach dem Merge sauber auf `main` gezogen
+(`2ed028d`).
+
+**Umsetzung (verifiziert: v6ui / v7check / v6beat / v9drop / v2perf → 0 Fehler; v18exp2: PNG 1.06 MB + WebM 71 KB):**
+- `src/core/Exporter.js` (neu): `requestSnapshot()` setzt ein Flag, `afterRender()` (direkt
+  nach `postfx.render()` / `renderer.render()` im Frame-Loop) ruft `canvas.toBlob('image/png')`
+  → Download `wineponit-<stamp>.png`; `start()`/`stop()` umschließen
+  `canvas.captureStream(30)` + `MediaRecorder` mit MIME-Fallback (`vp9 → vp8 → webm`),
+  `videoBitsPerSecond` 8 Mbit/s, `start(250)`-Timeslices; beim Stop werden die Chunks zu
+  einem Blob (`wineponit-<stamp>.webm`) → Download; `canRecord()` prüft die APIs.
+- Wichtig: Headless/gedrosselte Tabs pushen keine Canvas-Frames von selbst →
+  `afterRender()` ruft `track.requestFrame()` je Frame; ohne das blieben die Chunks leer.
+- UI: neue Karte „Export" (Buttons `#btn-snap` / `#btn-rec`, Label wechselt auf
+  „■ Aufnahme stoppen", disabled + Tooltip ohne MediaRecorder); `toast` für Feedback.
+- `window.__wineponit.exporter` freigelegt; `lastExport = {type, name, size}` für Tests.
+- Getestet bei 960×540 (Software-Renderer: bei 1280×720 kamen in 4 s nur ~3 Frames, Clip
+  leer). Snapshot ohne UI-Overlay gesichtet.
+- Perf unverändert: full 388–389 Calls / 215 571 Tris, lowEnd 107 / 63 812; Backdrop 555 Calls.
