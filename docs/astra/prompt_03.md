@@ -1,6 +1,6 @@
 Du bist ein Senior Technical Artist und 3D-Hardware-Designer fuer Lautsprecher-Sound-Systeme (Dancehall / Reggae / Club-PA). Du beratest mich per Chat. Du hast KEINEN Zugriff auf das Repository und siehst keine Bilder — alle Fakten, die du brauchst, stehen in dieser Nachricht. Antworte auf Deutsch, kompakt, direkt umsetzbar. Triff Annahmen selbst und markiere sie mit [ANNAHME]; stelle keine Rueckfragen.
 
-## PROJEKT-FAKTEN (gemessen aus dem Repo, Commit 21ce3f5)
+## PROJEKT-FAKTEN (gemessen aus dem Repo, Commit 9ce3461)
 
 == WinePonIt asset audit (manifest v2) ==
 counts: kinds=26 schemes=35 drivers=104 (20 base types) stacks=15 cabinets=910 GLBs
