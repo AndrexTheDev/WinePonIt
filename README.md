@@ -68,6 +68,11 @@ the render frame rate:
   **Gehäuse-Look** chips (`auto` / `Matt` / `Hochglanz` / `Stahl`), and the Void-Acoustics-style
   **open skeleton frame** for the conical-horn tops (`skeleton: true` → rails, spine, mounting
   bosses, outrigger base, exposed bolts instead of a box).
+- **External review loop**: `docs/ASTRA_WORKFLOW.md` describes the copy-paste review cycle with
+  ChatGPT Astra (agent writes the prompt → user pastes it → user pastes the answer back →
+  agent implements + measures). `tools/blender/astra_prompt.py` builds the self-contained
+  prompts from measured facts (`asset_audit.py`), `check_assets.py` is a 4 s pure-python gate
+  (910 cabinet pairs + 104 drivers, budget/determinism/colour checks) to run before every CI build.
 - **Drivers are separate + instanced** (`public/models/drivers/*.glb`, **104 variants**):
   `driver18/15/12/10_{gold|white|dark}` (plus `driver21_*` 21″ cone),
   `horn_{sm|md|lg|sq|cell|fh|mid8|hf}_{red|green|yellow|dark|gold}` (bass/mid/HF horn mouths),
@@ -293,7 +298,10 @@ src/core/Exporter.js        PNG frame snapshot + WebM clip recording (MediaRecor
 src/ui/styles.css           dark glass VJ panel styling (responsive)
 public/models/              generated GLBs + manifest.json (Blender pipeline output, committed)
 docs/models/                soft-rendered preview PNGs of every cabinet / stack / driver
-tools/blender/              build_assets.py, cabgen.py, glib.py, merge_kaykit.py, preview_assets.py, softrender.py, ci_report.py
+docs/ASTRA_WORKFLOW.md      copy-paste review workflow with an external reviewer (ChatGPT Astra)
+docs/astra/                 ready-to-paste prompt snapshots (prompt_01..05.md, generated)
+tools/blender/              build_assets.py, cabgen.py, glib.py, merge_kaykit.py, preview_assets.py, softrender.py, ci_report.py,
+                            check_assets.py (fast asset gates), asset_audit.py (fact digest), astra_prompt.py (prompt generator)
 tools/RESEARCH.md           research log: reference→geometry grammar, CC0 asset sources, pipeline notes
 tools/reports/              CI reports (runner → branch return channel)
 .github/workflows/          probe.yml, build-assets.yml (downloads Blender 4.2 LTS, rebuilds + commits assets)

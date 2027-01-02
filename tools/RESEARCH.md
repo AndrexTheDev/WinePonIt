@@ -733,3 +733,41 @@ Export-Punkt im README. Jetzt: der Web-Audio-Master-Mix wird in die Aufnahme gem
   + Test-Oszillator am Master 303 KB WebM mit `OpusHead`/`A_OPUS`/`V_VP9`, `hasAudio:true`,
   Mime `vp9,opus`.
 - Perf unverändert: full 387 Calls / 214 731 Tris, lowEnd 107 / 63 812; Backdrop-Play 554 Calls.
+
+## v21 — Externer Review-Workflow (ChatGPT Astra per Copy-Paste)
+
+**Anlass:** Der User kann ChatGPT Astra nur per Text/Code füttern (keine Dateien,
+keine Bilder). Statt Ad-hoc-Fragen gibt es jetzt eine dokumentierte, wiederholbare
+Schleife: Fakten messen → Prompt bauen → User kopiert hin und zurück → Agent
+extrahiert konkrete Parameter → Umsetzung + Messung → CI/PR → Feedback-Prompt.
+
+**Neue Werkzeuge (alle reines Python, kein Blender/numpy):**
+- `tools/blender/asset_audit.py` — erzeugt den Faktenblock für Prompts aus dem
+  aktuellen Checkout (Zählung 26/35/104/15/910, Größen, Tris min/median/max,
+  Budget 4000, Tris-Kosten aller Hardware-Helfer, 20 Treiber-Basistypen mit
+  Teilen + Parametern, Kind-Flags inkl. DEAD-Flags, Layouts, Finishes, Stack-
+  Höhen; `--prompt` ergänzt Palette C als Hex + glib-API; `--short` nur Kopf).
+- `tools/blender/astra_prompt.py` — Prompt-Bibliothek 01–06/99 (Kritik+Roadmap,
+  Woofer, Hörner, Hardware/Budget, Dark-Light-Lesbarkeit, freie Frage, Feedback).
+  Jeder Prompt bettet Rolle + gemessene Fakten + Aufgabe + harte Grenzen +
+  Antwortformat ein (~14–17 k Zeichen). Snapshots in `docs/astra/prompt_0*.md`.
+- `tools/blender/check_assets.py` — schnelle Gates vor jedem CI-Lauf: baut alle
+  910 (kind, scheme)-Paare und 104 Treiber-Varianten, prüft ≤ 4000 Tris,
+  Determinismus (Hash-Vergleich), Farben aus Palette C, Treiber-Slots innerhalb
+  der Gehäuse-Fläche, Stack-Referenzen, Manifest-Zählung → **OK in 4 s**.
+- `.github/workflows/build-assets.yml`: neuer erster Schritt „Fast asset gates"
+  (`check_assets.py`) vor dem Blender-Download.
+- `docs/ASTRA_WORKFLOW.md` — Rollen, 7-Schritt-Loop, Prompt-Bibliothek,
+  Antwort-Protokoll, Scorecard (7 Kriterien), harte Gates, Leitplanken.
+
+**Befunde aus der Bestandsaufnahme für Runde 01** (in den Prompt eingebettet):
+Kugelecken fix 0.115 m (152 Tris/Ecke = 608, 32–82 % kleiner Kabinette);
+runde Treiber segs 12–20; Hörner als gerade `frustum_quads`; DEAD-Flags `pro`
+(7 Kinds) und `steel_grille` (1); nur 3/35 Schemes mit glow-Mesh; nur sub18 mit
+Kabeln; `tweeter_c`-Kapseln überlappen/ragen über die Gehäusehöhe;
+`line_pro`-Treiber überlappen rechteckig.
+
+**Verifikation:** `check_assets.py` RESULT OK (910 Paare, 104 Treiber,
+130 Hash-Vergleiche, 15 Stacks, Manifest 910/104); `preview_assets.py` → 145 PNGs
+in 21 s, byte-identisch zu `docs/models/`; `astra_prompt.py --list` + alle
+Prompts 01–05 erzeugen fehlerfrei (~13,9–15,4 k Zeichen); CI-Lauf siehe unten.
