@@ -770,4 +770,7 @@ Kabeln; `tweeter_c`-Kapseln überlappen/ragen über die Gehäusehöhe;
 **Verifikation:** `check_assets.py` RESULT OK (910 Paare, 104 Treiber,
 130 Hash-Vergleiche, 15 Stacks, Manifest 910/104); `preview_assets.py` → 145 PNGs
 in 21 s, byte-identisch zu `docs/models/`; `astra_prompt.py --list` + alle
-Prompts 01–05 erzeugen fehlerfrei (~13,9–15,4 k Zeichen); CI-Lauf siehe unten.
+Prompts 01–05 erzeugen fehlerfrei (~13,9–15,4 k Zeichen); CI-Lauf `53279466787`
+(`build-assets.yml` auf Push `db5bbee`) **success** inkl. neuem Schritt „Fast asset
+gates“ (50 s; Blender-Build + Previews + `ci_report.py` unverändert grün, keine
+Asset-Änderung -> kein Bot-Commit).
